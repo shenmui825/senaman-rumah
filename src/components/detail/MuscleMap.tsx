@@ -7,14 +7,14 @@ const SUPPORT = 'color-mix(in srgb, var(--color-muscle) 45%, var(--color-figure)
 const COLORS = [SUPPORT, 'var(--color-muscle)']
 
 const VIEWS = [
-  { type: 'anterior', label: 'Depan' },
-  { type: 'posterior', label: 'Belakang' },
+  { type: 'anterior', side: 'front', label: 'Depan' },
+  { type: 'posterior', side: 'back', label: 'Belakang' },
 ] as const
 
 const names = (muscles: Exercise['primary']) => muscles.map((m) => MUSCLES[m]).join(', ')
 
 export function MuscleMap({ exercise }: { exercise: Exercise }) {
-  const { name, primary, secondary } = exercise
+  const { name, primary, secondary, muscleArt } = exercise
   const data = [
     { name, muscles: primary, frequency: 2 },
     { name, muscles: secondary, frequency: 1 },
@@ -28,14 +28,18 @@ export function MuscleMap({ exercise }: { exercise: Exercise }) {
         }`}
         className="flex justify-evenly"
       >
-        {VIEWS.map(({ type, label }) => (
-          <figure key={type} className="w-28">
-            <Model
-              type={type}
-              data={data}
-              bodyColor="var(--color-figure)"
-              highlightedColors={COLORS}
-            />
+        {VIEWS.map(({ type, side, label }) => (
+          <figure key={type} className={muscleArt ? 'w-32' : 'w-28'}>
+            {muscleArt ? (
+              <img src={import.meta.env.BASE_URL + muscleArt[side]} alt="" className="w-full" />
+            ) : (
+              <Model
+                type={type}
+                data={data}
+                bodyColor="var(--color-figure)"
+                highlightedColors={COLORS}
+              />
+            )}
             <figcaption className="mt-2 text-center font-display text-base font-semibold text-muted uppercase">
               {label}
             </figcaption>

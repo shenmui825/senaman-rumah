@@ -28,6 +28,8 @@ export type Exercise = {
   animation: string | null
   /** What the player shows. Defaults to the 3D mannequin. */
   media?: Media
+  /** Drawings to show instead of the built-in muscle map. Paths under public/. */
+  muscleArt?: { front: string; back: string }
   videoUrl?: string
 }
 

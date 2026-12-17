@@ -27,6 +27,7 @@ No backend, no login: all user data stays on the device.
   Three.js mannequin.
 - Backward Lunge shows a photo cropped from 03-latihan.png in the player, also at the user's
   request. Its 3D animation is still there: remove `media` from the exercise to use it again.
+  Its muscle map (`muscleArt`) is the drawing from 05-butiran.png.
 - Focus card photos in `public/img/focus/` were cropped from 01-pilih-fokus.png at the user's
   request. Replace a file there to change one; a missing one falls back to built-in artwork.
 - "Tonton video" shows only when the exercise has a `videoUrl`.

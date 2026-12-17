@@ -39,8 +39,10 @@ for (const [index, e] of exercises.entries()) {
   if (!e.preparation?.length) fail('missing "preparation"')
   if (!e.tips?.length) fail('missing "tips"')
   if (e.animation === undefined) fail('missing "animation" (use null if there is none)')
-  if (e.media && e.media.type !== '3d' && !existsSync(new URL(`../public/${e.media.src}`, import.meta.url)))
-    fail(`no file public/${e.media.src}`)
+  const files = Object.values(e.muscleArt ?? {})
+  if (e.media && e.media.type !== '3d') files.push(e.media.src)
+  for (const file of files)
+    if (!existsSync(new URL(`../public/${file}`, import.meta.url))) fail(`no file public/${file}`)
   if (e.animation && !animations[e.animation]) fail(`no animation "${e.animation}" in animations.json`)
 }
 
