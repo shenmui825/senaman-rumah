@@ -30,11 +30,18 @@ export type PlayerState = {
   finished: number
 }
 
-export type PlayerContext = { items: SessionItem[]; level: Level; kg?: number }
+export type PlayerContext = {
+  items: SessionItem[]
+  level: Level
+  kg?: number
+  /** Seconds chosen by the user, instead of the level's rest and the usual lead-in. */
+  rest?: number
+  ready?: number
+}
 
-export function phaseLength(state: PlayerState, { items, level }: PlayerContext) {
-  if (state.phase === 'ready') return READY_SECONDS
-  if (state.phase === 'rest') return restSeconds(level) + state.extraRest
+export function phaseLength(state: PlayerState, { items, level, rest, ready }: PlayerContext) {
+  if (state.phase === 'ready') return ready || READY_SECONDS
+  if (state.phase === 'rest') return (rest || restSeconds(level)) + state.extraRest
   if (state.phase === 'work') return workSeconds(items[state.position])
   return Infinity
 }

@@ -1,4 +1,4 @@
-import { CalendarDays } from 'lucide-react'
+import { CalendarDays, Settings } from 'lucide-react'
 import { NavLink } from 'react-router'
 import { DumbbellIcon, ProgressIcon } from './icons'
 
@@ -6,6 +6,7 @@ const TABS = [
   { to: '/latihan', label: 'Latihan', Icon: DumbbellIcon },
   { to: '/pelan', label: 'Pelan', Icon: CalendarDays },
   { to: '/progress', label: 'Progress', Icon: ProgressIcon },
+  { to: '/tetapan', label: 'Tetapan', Icon: Settings },
 ]
 
 export function BottomNav() {

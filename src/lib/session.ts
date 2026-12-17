@@ -88,11 +88,17 @@ export const workSeconds = ({ reps, seconds }: Amount) => seconds ?? reps! * SEC
 /** MET x kg x hours. Rest between sets counts, as MET values for circuits include it. */
 export const calories = (met: number, kg: number, seconds: number) => (met * kg * seconds) / 3600
 
-export function estimateSession(items: SessionItem[], level: Level, kg = DEFAULT_WEIGHT_KG) {
+/** `rest` is the user's own choice of seconds, if any. */
+export function estimateSession(
+  items: SessionItem[],
+  level: Level,
+  kg = DEFAULT_WEIGHT_KG,
+  rest = 0,
+) {
   let seconds = 0
   let kcal = 0
   items.forEach((item, i) => {
-    const t = workSeconds(item) + (i < items.length - 1 ? restSeconds(level) : 0)
+    const t = workSeconds(item) + (i < items.length - 1 ? rest || restSeconds(level) : 0)
     seconds += t
     kcal += calories(getExercise(item.exerciseId)?.met ?? 0, kg, t)
   })

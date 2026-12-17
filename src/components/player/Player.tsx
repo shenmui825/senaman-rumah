@@ -38,8 +38,9 @@ const clock = (seconds: number) =>
 export function Player({ session, onMove, onClose }: Props) {
   const { items, level } = session
   const kg = useWeightKg()
-  const context = { items, level, kg }
-  const { voice, toggleVoice } = useSettings()
+  const { beeps, voice, muted, toggleMuted, restSeconds, readySeconds } = useSettings()
+  const context = { items, level, kg, rest: restSeconds, ready: readySeconds }
+  const soundOn = !muted && (beeps || voice)
 
   const [initial] = useState<PlayerState>(() => ({
     position: session.position,
@@ -57,7 +58,7 @@ export function Player({ session, onMove, onClose }: Props) {
     autoStart: navigator.userActivation?.hasBeenActive ?? false,
     onChange: (before, after) => {
       const cue = cueBetween(before, after, context)
-      if (cue && voice) void playCue(cue)
+      if (cue && beeps && !muted) void playCue(cue)
     },
     onMove,
   })
@@ -80,7 +81,7 @@ export function Player({ session, onMove, onClose }: Props) {
       : phase === 'done'
         ? ''
         : `${resting ? 'Rehat. Seterusnya' : 'Bersedia'}. ${exercise.name}, ${speakAmount(item)}.`
-  useCoachVoice(`${index}-${phase}-${secondSide}`, announcement, voice && running)
+  useCoachVoice(`${index}-${phase}-${secondSide}`, announcement, voice && !muted && running)
 
   const total = item.reps ?? item.seconds!
   const counter =
@@ -180,16 +181,16 @@ export function Player({ session, onMove, onClose }: Props) {
         <button
           type="button"
           onClick={() => {
-            if (!voice) void playCue('set') // so it is clear that sound is on
-            toggleVoice()
+            if (!soundOn) void playCue('set') // so it is clear that sound is on
+            toggleMuted()
           }}
-          aria-pressed={voice}
+          aria-pressed={soundOn}
           aria-label="Bunyi dan suara jurulatih"
           className={`flex size-touch shrink-0 cursor-pointer items-center justify-center rounded-control ${
-            voice ? 'bg-accent-soft text-accent' : 'bg-track text-muted'
+            soundOn ? 'bg-accent-soft text-accent' : 'bg-track text-muted'
           }`}
         >
-          {voice ? <Volume2 size={22} aria-hidden /> : <VolumeOff size={22} aria-hidden />}
+          {soundOn ? <Volume2 size={22} aria-hidden /> : <VolumeOff size={22} aria-hidden />}
         </button>
         <div>
           <p className="text-sm leading-snug">{tip}</p>

@@ -6,6 +6,7 @@ import { LibraryScreen } from './screens/LibraryScreen'
 import { PlanScreen } from './screens/PlanScreen'
 import { ProgressScreen } from './screens/ProgressScreen'
 import { SessionScreen } from './screens/SessionScreen'
+import { SettingsScreen } from './screens/SettingsScreen'
 
 export function App() {
   return (
@@ -17,6 +18,7 @@ export function App() {
           <Route path="/latihan/senaman/:id" element={<ExerciseScreen />} />
           <Route path="/pelan" element={<PlanScreen />} />
           <Route path="/progress" element={<ProgressScreen />} />
+          <Route path="/tetapan" element={<SettingsScreen />} />
         </Route>
         <Route path="/sesi/:key" element={<SessionScreen />} />
         <Route path="*" element={<Navigate to="/latihan" replace />} />

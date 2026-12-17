@@ -11,6 +11,7 @@ import { DAY_NAMES, shortDate } from '../lib/dates'
 import { DEFAULT_WEIGHT_KG } from '../lib/session'
 import { weekStats, weightTrend, type Week } from '../lib/stats'
 import { useHistory } from '../store/history'
+import { useProfile } from '../store/profile'
 import { useSettings } from '../store/settings'
 import { useWeight } from '../store/weight'
 
@@ -98,6 +99,7 @@ function CaloriesCard() {
 function WeightCard() {
   const entries = useWeight((s) => s.entries)
   const { start, points, latest, change } = weightTrend(entries)
+  const target = useProfile((s) => s.targetKg)
   const [open, setOpen] = useState(false)
 
   return (
@@ -120,6 +122,9 @@ function WeightCard() {
           {DEFAULT_WEIGHT_KG} kg.
         </p>
       )}
+      {latest && target > 0 && (
+        <p className="mt-2 text-[13px] text-warn">{targetStatus(latest.kg, target)}</p>
+      )}
       {points.length > 0 && (
         <div className="mt-5">
           <WeightChart points={points} start={start} />
@@ -137,6 +142,12 @@ function WeightCard() {
       {open && <WeightSheet onClose={() => setOpen(false)} />}
     </Card>
   )
+}
+
+function targetStatus(kg: number, target: number) {
+  const left = Math.abs(kg - target).toFixed(1)
+  const goal = `sasaran ${target.toFixed(1)} kg`
+  return left === '0.0' ? `Tepat pada ${goal}` : `${left} kg lagi ke ${goal}`
 }
 
 function WeightChange({ kg }: { kg: number }) {

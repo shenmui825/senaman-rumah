@@ -82,3 +82,13 @@ describe('sounds', () => {
     expect(cueBetween(working, skip(working, ctx), ctx)).toBeUndefined()
   })
 })
+
+it('uses the rest and lead-in chosen by the user', () => {
+  const own = { ...ctx, rest: 60, ready: 10 }
+  let s = advance(start, 9.9, own)
+  expect(s.phase).toBe('ready')
+  s = advance(s, 0.2 + 42 + 59, own)
+  expect(s).toMatchObject({ phase: 'rest', position: 1 })
+  expect(advance(s, 1, own).phase).toBe('work')
+  expect(estimateSession(items, 1, 70, 95).minutes - estimateSession(items, 1).minutes).toBe(1)
+})

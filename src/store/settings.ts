@@ -1,19 +1,36 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { FOCUS_IDS, type Equipment, type Focus } from '../data/catalog'
+import { READY_SECONDS } from '../lib/player'
 
 type Settings = {
   equipment: Equipment
   /** Always kept in catalog order. */
   focus: Focus[]
-  /** Beeps and spoken coaching in the player. */
+  /** Sounds in the player. `muted` silences both without forgetting which are wanted. */
+  beeps: boolean
   voice: boolean
+  muted: boolean
+  /** Seconds between sets; 0 follows the level. */
+  restSeconds: number
+  /** Lead-in before a set that does not follow a rest. */
+  readySeconds: number
   /** Daily workout target. */
   goalMinutes: number
   setEquipment: (equipment: Equipment) => void
   toggleFocus: (focus: Focus) => void
-  toggleVoice: () => void
+  toggleMuted: () => void
+  /** Turning a sound on also unmutes. */
+  setSound: (sound: 'beeps' | 'voice', on: boolean) => void
+  setRestSeconds: (seconds: number) => void
+  setReadySeconds: (seconds: number) => void
   setGoalMinutes: (minutes: number) => void
+}
+
+/** In v1 `voice` was one switch for every sound. */
+export function migrateSettings(saved: unknown) {
+  const old = saved as Settings
+  return { ...old, beeps: true, voice: true, muted: old.voice === false }
 }
 
 export const useSettings = create<Settings>()(
@@ -21,16 +38,38 @@ export const useSettings = create<Settings>()(
     (set) => ({
       equipment: 'dumbbell',
       focus: [],
+      beeps: true,
       voice: true,
+      muted: false,
+      restSeconds: 0,
+      readySeconds: READY_SECONDS,
       goalMinutes: 30,
       setEquipment: (equipment) => set({ equipment }),
       setGoalMinutes: (goalMinutes) => set({ goalMinutes }),
-      toggleVoice: () => set(({ voice }) => ({ voice: !voice })),
+      toggleMuted: () =>
+        set(({ muted, beeps, voice }) =>
+          // Unmuting must always be heard, even if both were turned off in Tetapan.
+          muted || (!beeps && !voice)
+            ? { muted: false, ...(!beeps && !voice && { beeps: true, voice: true }) }
+            : { muted: true },
+        ),
+      setSound: (sound, on) =>
+        set(({ muted, beeps, voice }) => {
+          // While muted both show as off, so turning one on must not bring back the other.
+          const now = muted ? { beeps: false, voice: false } : { beeps, voice }
+          return { ...now, [sound]: on, muted: false }
+        }),
+      setRestSeconds: (restSeconds) => set({ restSeconds }),
+      setReadySeconds: (readySeconds) => set({ readySeconds }),
       toggleFocus: (id) =>
         set(({ focus }) => ({
           focus: FOCUS_IDS.filter((f) => focus.includes(f) !== (f === id)),
         })),
     }),
-    { name: 'senaman-rumah:settings', version: 1 },
+    {
+      name: 'senaman-rumah:settings',
+      version: 2,
+      migrate: migrateSettings,
+    },
   ),
 )

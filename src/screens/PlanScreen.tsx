@@ -175,7 +175,7 @@ function ActivePlan({ level, plan }: { level: Level; plan: PlanState }) {
 
           const estimate = day.rest
             ? undefined
-            : estimateSession(planSession(config, day.day, day.focus), level, kg)
+            : estimateSession(planSession(config, day.day, day.focus), level, kg, settings.restSeconds)
           return day === today ? (
             <CurrentDayCard
               key={day.day}

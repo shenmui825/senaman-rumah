@@ -24,11 +24,19 @@ export function chooseVoice<V extends Voice>(voices: V[], online: boolean): V | 
   return undefined
 }
 
+/** The voice `speak` would use now. The list can arrive late: see `onVoicesChange`. */
+export const currentVoice = () => synth && chooseVoice(synth.getVoices(), navigator.onLine)
+
+export function onVoicesChange(listener: () => void) {
+  synth?.addEventListener?.('voiceschanged', listener)
+  return () => synth?.removeEventListener?.('voiceschanged', listener)
+}
+
 export function speak(text: string) {
   if (!synth) return
   synth.cancel()
   const utterance = new SpeechSynthesisUtterance(text)
-  const voice = chooseVoice(synth.getVoices(), navigator.onLine)
+  const voice = currentVoice()
   if (voice) utterance.voice = voice
   utterance.lang = voice?.lang ?? 'ms-MY'
   synth.speak(utterance)

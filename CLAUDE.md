@@ -36,6 +36,7 @@ No backend, no login: all user data stays on the device.
 - The exercise title has no "- Dumbbell" suffix; the line below it already says so.
 - Added: the exercise list (`/latihan/senarai`, with a favourites filter), reached from Pilih Fokus.
   The player's info button opens the exercise detail.
+- Added: a fourth tab, Tetapan (`/tetapan`): biodata, goals, level, rest and lead-in times, sounds, backup. Asked for by the user.
 - Added: "Catat berat" bottom sheet, editable daily minutes goal (default 30),
   this week vs last week, favourite toggle on exercise detail.
 
@@ -84,6 +85,10 @@ react-three-fiber, vite-plugin-pwa. Charts are custom SVG. GitHub Actions -> Pag
   slows the demonstration only, not the count.
 - The muscle map is the drawing in 05-butiran.png, traced to SVG paths at the user's request:
   `src/data/body-map.json`, one path per muscle id. Colours come from `primary` / `secondary`.
+- Biodata is in `src/store/profile.ts`, except weight, which is the latest entry in the weight log. BMI and resting
+  calories show for adults only.
+- Backup (`src/lib/backup.ts`, `src/store/backup.ts`) covers every store in `STORES`; add new stores there. A restored
+  file must have the same kind of value in each field as the store starts with, so use '' or 0, not null, for "not set".
 - Notes and favourites are in `src/store/personal.ts`, keyed by exercise id, so never rename an id.
 - Three.js is imported only by `Viewer3D.tsx` (lazy) and `src/three/{human,mannequin,placement,limbs,chair}.ts`.
 - Beeps (countdown, reps, start and end of sets) are made in `src/lib/sound.ts`; when they play is `cueBetween`
