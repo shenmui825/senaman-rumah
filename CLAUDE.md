@@ -88,7 +88,8 @@ react-three-fiber, vite-plugin-pwa. Charts are custom SVG. GitHub Actions -> Pag
 - Three.js is imported only by `Viewer3D.tsx` (lazy) and `src/three/{human,mannequin,placement,limbs,chair}.ts`.
 - Beeps (countdown, reps, start and end of sets) are made in `src/lib/sound.ts`; when they play is `cueBetween`
   in `player.ts`. They do not need a voice on the device, and share the on/off button with the voice tips.
-- Voice tips use Web Speech (`ms-MY`, else Indonesian, else the browser default) and can be switched off.
+- Voice tips use Web Speech and can be switched off. The user wants a Malay man: `chooseVoice` in `src/lib/speech.ts` takes
+  Osman (Edge, needs internet) or Rizwan (Windows), else any Malay voice, else Indonesian, else the browser default.
 
 ## Commands
 
