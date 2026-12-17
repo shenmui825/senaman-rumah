@@ -4,3 +4,6 @@ dev-dist
 *.local
 *.tsbuildinfo
 .DS_Store
+
+# Raw voice recordings, before they are cut up
+suara-mentah/

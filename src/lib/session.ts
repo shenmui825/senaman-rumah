@@ -5,7 +5,7 @@ export type Level = 1 | 2 | 3
 export const LEVELS: Level[] = [1, 2, 3]
 
 /** `size` is the target number of sets in a session; `scale` multiplies reps and holds. */
-const LEVEL_SETTINGS: Record<Level, { size: number; restSeconds: number; scale: number }> = {
+export const LEVEL_SETTINGS: Record<Level, { size: number; restSeconds: number; scale: number }> = {
   1: { size: 12, restSeconds: 35, scale: 1 },
   2: { size: 14, restSeconds: 30, scale: 1.2 },
   3: { size: 16, restSeconds: 25, scale: 1.4 },
@@ -54,7 +54,7 @@ function pickExercises({ equipment, focus, seed = 0 }: SessionSpec, count: numbe
   return [...picked]
 }
 
-function scaleAmount({ reps, seconds, perSide }: Exercise, scale: number): Amount {
+export function scaleAmount({ reps, seconds, perSide }: Exercise, scale: number): Amount {
   // Keep halves whole for per-side work, and holds in 5-second steps on each side.
   const round = (value: number, step: number) => {
     const s = perSide ? step * 2 : step
