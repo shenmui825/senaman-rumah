@@ -1,11 +1,13 @@
 import { ArrowRight, PersonStanding } from 'lucide-react'
 import { useNavigate } from 'react-router'
 import { Button } from '../components/Button'
+import { Card } from '../components/Card'
 import { FocusCard } from '../components/FocusCard'
 import { DumbbellIcon } from '../components/icons'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { SegmentedControl } from '../components/SegmentedControl'
 import { EQUIPMENT, FOCUS, FOCUS_IDS } from '../data/catalog'
+import { focusLabel } from '../lib/plan'
 import { buildSession } from '../lib/session'
 import { usePlan } from '../store/plan'
 import { useSessions } from '../store/sessions'
@@ -16,6 +18,7 @@ export function FocusScreen() {
   const { equipment, focus, setEquipment, toggleFocus } = useSettings()
   const level = usePlan((s) => s.level)
   const startSession = useSessions((s) => s.start)
+  const unfinished = useSessions((s) => s.active.quick)
 
   const start = () => {
     const spec = { level, equipment, focus }
@@ -37,6 +40,18 @@ export function FocusScreen() {
           { value: 'none', label: <><PersonStanding size={18} aria-hidden />{EQUIPMENT.none}</> },
         ]}
       />
+
+      {unfinished && unfinished.position > 0 && (
+        <Card className="mt-4 flex items-center gap-3 !py-3">
+          <p className="flex-1 text-[13px] leading-snug text-muted">
+            <span className="block text-sm font-medium text-ink">Sesi belum selesai</span>
+            {focusLabel(unfinished.focus)} • {unfinished.position}/{unfinished.items.length} set
+          </p>
+          <Button variant="outline" onClick={() => navigate('/sesi/quick')}>
+            Sambung
+          </Button>
+        </Card>
+      )}
 
       <div
         role="group"

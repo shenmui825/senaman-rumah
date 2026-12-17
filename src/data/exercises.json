@@ -188,6 +188,7 @@
     "secondary": ["biceps", "trapezius"],
     "reps": 16,
     "perSide": true,
+    "switchSides": true,
     "met": 3.5,
     "preparation": [
       "Letakkan satu tangan pada kerusi yang kukuh dan condongkan badan ke depan.",
@@ -594,6 +595,7 @@
     "secondary": ["abs", "gluteal"],
     "seconds": 40,
     "perSide": true,
+    "switchSides": true,
     "met": 3,
     "preparation": [
       "Baring mengiring dengan siku tepat di bawah bahu.",

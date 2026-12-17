@@ -11,7 +11,7 @@ const LEVEL_SETTINGS: Record<Level, { size: number; restSeconds: number; scale: 
   3: { size: 16, restSeconds: 25, scale: 1.4 },
 }
 const MAX_ROUNDS = 4
-const SECONDS_PER_REP = 3.5
+export const SECONDS_PER_REP = 3.5
 
 /** Used for calorie estimates until the user logs a weight. */
 export const DEFAULT_WEIGHT_KG = 70
@@ -103,4 +103,11 @@ export function estimateSession(items: SessionItem[], level: Level, kg = DEFAULT
 export function formatAmount({ reps, seconds, perSide }: Amount) {
   if (seconds !== undefined) return perSide ? `Setiap sisi ${seconds / 2} saat` : `${seconds} saat`
   return perSide ? `Setiap sisi x ${reps! / 2}` : `${reps} ulangan`
+}
+
+/** The same, worded to be read aloud. */
+export function speakAmount({ reps, seconds, perSide }: Amount) {
+  const total = seconds ?? reps!
+  const unit = seconds !== undefined ? 'saat' : 'ulangan'
+  return perSide ? `${total / 2} ${unit} setiap sisi` : `${total} ${unit}`
 }

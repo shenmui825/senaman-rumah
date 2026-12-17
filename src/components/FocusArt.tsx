@@ -24,12 +24,19 @@ export function FocusArt({ focus }: { focus: Focus }) {
       />
     )
 
-  const part = (id: Focus) => (focus === id ? 'fill-muscle' : 'fill-figure')
+  return <FocusFigure focus={[focus]} viewBox={CROP[focus]} fit="slice" />
+}
+
+type FigureProps = { focus: Focus[]; viewBox?: string; fit?: 'meet' | 'slice' }
+
+/** The whole figure by default. */
+export function FocusFigure({ focus, viewBox = '20 2 120 176', fit = 'meet' }: FigureProps) {
+  const part = (id: Focus) => (focus.includes(id) ? 'fill-muscle' : 'fill-figure')
 
   return (
     <svg
-      viewBox={CROP[focus]}
-      preserveAspectRatio="xMidYMid slice"
+      viewBox={viewBox}
+      preserveAspectRatio={`xMidYMid ${fit}`}
       className="size-full"
       aria-hidden
     >
@@ -40,7 +47,7 @@ export function FocusArt({ focus }: { focus: Focus }) {
           <circle cx="102" cy="42" r="7.5" className={part('shoulder')} />
           <rect x="98.5" y="50" width="9" height="24" rx="4.5" className={part('arm')} transform="rotate(-8 103 50)" />
           <rect x="103" y="75" width="7.5" height="25" rx="3.75" className={part('arm')} transform="rotate(-6 106 75)" />
-          {focus === 'back' ? (
+          {focus.includes('back') ? (
             <>
               <path d="M81 33 L95 37 L81 50 Z" className="fill-muscle" />
               <path d="M81 53 L95 41 L94 60 L84 78 L81 78 Z" className="fill-muscle" />

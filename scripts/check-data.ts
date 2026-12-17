@@ -31,6 +31,7 @@ for (const [index, e] of exercises.entries()) {
   if (amount !== undefined && !(Number.isInteger(amount) && amount > 0))
     fail('"reps"/"seconds" must be a positive whole number')
   if (e.perSide && (amount ?? 0) % 2) fail('"perSide" needs an even total')
+  if (e.switchSides && !e.perSide) fail('"switchSides" only works with "perSide"')
   if (!(e.met > 0)) fail('"met" must be a positive number')
   if (!e.preparation?.length) fail('missing "preparation"')
   if (!e.tips?.length) fail('missing "tips"')

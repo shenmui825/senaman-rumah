@@ -6,8 +6,11 @@ type Settings = {
   equipment: Equipment
   /** Always kept in catalog order. */
   focus: Focus[]
+  /** Spoken coaching in the player. */
+  voice: boolean
   setEquipment: (equipment: Equipment) => void
   toggleFocus: (focus: Focus) => void
+  toggleVoice: () => void
 }
 
 export const useSettings = create<Settings>()(
@@ -15,7 +18,9 @@ export const useSettings = create<Settings>()(
     (set) => ({
       equipment: 'dumbbell',
       focus: [],
+      voice: true,
       setEquipment: (equipment) => set({ equipment }),
+      toggleVoice: () => set(({ voice }) => ({ voice: !voice })),
       toggleFocus: (id) =>
         set(({ focus }) => ({
           focus: FOCUS_IDS.filter((f) => focus.includes(f) !== (f === id)),

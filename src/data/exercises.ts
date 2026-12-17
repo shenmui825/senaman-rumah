@@ -1,6 +1,7 @@
 import type { Equipment, Focus, Muscle } from './catalog'
 import data from './exercises.json'
 
+/** `src` and `poster` are paths under public/, e.g. "video/backward-lunge.mp4". */
 export type Media =
   | { type: '3d' }
   | { type: 'image'; src: string }
@@ -18,6 +19,8 @@ export type Exercise = {
   /** Hold time, for exercises that are not counted in reps. */
   seconds?: number
   perSide?: boolean
+  /** With `perSide`: finish one side, then the other, instead of alternating. */
+  switchSides?: boolean
   met: number
   preparation: string[]
   tips: string[]

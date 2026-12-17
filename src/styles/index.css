@@ -31,6 +31,9 @@
   --spacing-action-bar: 108px;
 }
 
+/* Phones held sideways. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 560px));
+
 @layer base {
   html {
     background: var(--color-bg);

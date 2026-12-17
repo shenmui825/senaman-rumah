@@ -5,7 +5,7 @@ type Props = ComponentProps<'button'> & { variant?: 'primary' | 'outline' }
 const VARIANTS = {
   primary:
     'bg-accent font-display text-lg font-bold text-accent-ink uppercase active:bg-accent/80 disabled:bg-track disabled:text-muted',
-  outline: 'border border-line bg-card text-sm font-medium active:bg-track',
+  outline: 'border border-line bg-card text-sm font-medium active:bg-track disabled:text-muted/60',
 }
 
 export function Button({ variant = 'primary', className = '', ...rest }: Props) {

@@ -6,6 +6,17 @@ import type { Level, SessionItem } from '../lib/session'
 /** One unfinished session per slot: the quick one from Pilih Fokus, and one per plan level. */
 export type SessionKey = 'quick' | `plan-${Level}`
 
+type Progress = {
+  /** Number of items finished or skipped; also the index of the current one. */
+  position: number
+  /** Totals so far, so a resumed session keeps them. */
+  seconds: number
+  kcal: number
+  finished: number
+}
+
+const NO_PROGRESS: Progress = { position: 0, seconds: 0, kcal: 0, finished: 0 }
+
 export type ActiveSession = {
   level: Level
   /** Plan day, when the session belongs to a plan. */
@@ -13,14 +24,12 @@ export type ActiveSession = {
   equipment: Equipment
   focus: Focus[]
   items: SessionItem[]
-  /** Number of items finished or skipped; also the index of the current one. */
-  position: number
-}
+} & Progress
 
 type Store = {
   active: Partial<Record<SessionKey, ActiveSession>>
-  start: (key: SessionKey, session: Omit<ActiveSession, 'position'>) => void
-  moveTo: (key: SessionKey, position: number) => void
+  start: (key: SessionKey, session: Omit<ActiveSession, keyof Progress>) => void
+  saveProgress: (key: SessionKey, progress: Progress) => void
   clear: (key: SessionKey) => void
 }
 
@@ -29,14 +38,21 @@ export const useSessions = create<Store>()(
     (set) => ({
       active: {},
       start: (key, session) =>
-        set(({ active }) => ({ active: { ...active, [key]: { ...session, position: 0 } } })),
-      moveTo: (key, position) =>
+        set(({ active }) => ({ active: { ...active, [key]: { ...session, ...NO_PROGRESS } } })),
+      saveProgress: (key, { position, seconds, kcal, finished }) =>
         set(({ active }) => {
           const session = active[key]
-          return session ? { active: { ...active, [key]: { ...session, position } } } : {}
+          if (!session) return {}
+          const progress = { position, seconds, kcal, finished }
+          return { active: { ...active, [key]: { ...session, ...progress } } }
         }),
       clear: (key) => set(({ active }) => ({ active: { ...active, [key]: undefined } })),
     }),
-    { name: 'senaman-rumah:sessions', version: 1 },
+    {
+      name: 'senaman-rumah:sessions',
+      version: 2,
+      // v1 had no totals; unfinished sessions from then simply start again.
+      migrate: () => ({ active: {} }),
+    },
   ),
 )

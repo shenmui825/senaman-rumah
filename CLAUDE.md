@@ -58,9 +58,12 @@ react-three-fiber, vite-plugin-pwa. Charts are custom SVG. GitHub Actions -> Pag
   finished days are stored. Sessions in progress are stored in full, one slot per plan level
   plus `quick`.
 - A session is a circuit: the exercise list repeated in rounds (sets), up to 4.
-- Exercise media is pluggable: `type: "3d" | "image" | "video"`.
+- The player is pure state in `src/lib/player.ts`, driven by `usePlayer`. Skipped sets do not
+  count; a session with no finished set is not recorded and does not complete a plan day.
+- Finished workouts go to `src/store/history.ts`; Progress is computed from them.
+- Exercise media is pluggable (`ExerciseMedia.tsx`; `src` is a path under `public/`): `type: "3d" | "image" | "video"`.
 - 3D animation is data-driven by animation key. Without WebGL, show a 2D image.
-- Voice tips use Web Speech (`ms-MY` if available) and can be switched off.
+- Voice tips use Web Speech (`ms-MY`, else Indonesian, else the browser default) and can be switched off.
 
 ## Commands
 
