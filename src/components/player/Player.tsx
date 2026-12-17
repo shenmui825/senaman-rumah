@@ -18,6 +18,7 @@ import {
 import { formatAmount, getExercise, speakAmount } from '../../lib/session'
 import type { ActiveSession } from '../../store/sessions'
 import { useSettings } from '../../store/settings'
+import { useWeightKg } from '../../store/weight'
 import { Button } from '../Button'
 import { DumbbellIcon } from '../icons'
 import { ExerciseMedia } from './ExerciseMedia'
@@ -33,7 +34,8 @@ const clock = (seconds: number) =>
 
 export function Player({ session, onMove, onClose }: Props) {
   const { items, level } = session
-  const context = { items, level }
+  const kg = useWeightKg()
+  const context = { items, level, kg }
   const { voice, toggleVoice } = useSettings()
 
   const [initial] = useState<PlayerState>(() => ({

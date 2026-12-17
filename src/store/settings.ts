@@ -8,9 +8,12 @@ type Settings = {
   focus: Focus[]
   /** Spoken coaching in the player. */
   voice: boolean
+  /** Daily workout target. */
+  goalMinutes: number
   setEquipment: (equipment: Equipment) => void
   toggleFocus: (focus: Focus) => void
   toggleVoice: () => void
+  setGoalMinutes: (minutes: number) => void
 }
 
 export const useSettings = create<Settings>()(
@@ -19,7 +22,9 @@ export const useSettings = create<Settings>()(
       equipment: 'dumbbell',
       focus: [],
       voice: true,
+      goalMinutes: 30,
       setEquipment: (equipment) => set({ equipment }),
+      setGoalMinutes: (goalMinutes) => set({ goalMinutes }),
       toggleVoice: () => set(({ voice }) => ({ voice: !voice })),
       toggleFocus: (id) =>
         set(({ focus }) => ({

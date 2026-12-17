@@ -61,6 +61,9 @@ react-three-fiber, vite-plugin-pwa. Charts are custom SVG. GitHub Actions -> Pag
 - The player is pure state in `src/lib/player.ts`, driven by `usePlayer`. Skipped sets do not
   count; a session with no finished set is not recorded and does not complete a plan day.
 - Finished workouts go to `src/store/history.ts`; Progress is computed from them.
+- Progress weeks run Sunday to Saturday, and are compared with the same days last week.
+  Calories use the latest logged weight, or 70 kg until one is logged; a finished workout
+  keeps the calories it was saved with.
 - Exercise media is pluggable (`ExerciseMedia.tsx`; `src` is a path under `public/`): `type: "3d" | "image" | "video"`.
 - 3D: `src/data/animations.json` holds keyframes per animation key (format and joint names in
   `src/three/pose.ts`). To animate an exercise, add an entry and set its `animation` key; no

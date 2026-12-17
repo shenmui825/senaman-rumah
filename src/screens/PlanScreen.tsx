@@ -13,6 +13,7 @@ import { estimateSession, LEVELS, type Level } from '../lib/session'
 import { currentDay, usePlan, type PlanState } from '../store/plan'
 import { useSessions } from '../store/sessions'
 import { useSettings } from '../store/settings'
+import { useWeightKg } from '../store/weight'
 
 export function PlanScreen() {
   const { level, plans, setLevel } = usePlan()
@@ -86,6 +87,7 @@ function ActivePlan({ level, plan }: { level: Level; plan: PlanState }) {
   const { configure, completeDay, restart } = usePlan()
   const session = useSessions((s) => s.active[`plan-${level}`])
   const startSession = useSessions((s) => s.start)
+  const kg = useWeightKg()
   const [showAll, setShowAll] = useState(false)
 
   const days = generatePlan(plan.focus)
@@ -173,7 +175,7 @@ function ActivePlan({ level, plan }: { level: Level; plan: PlanState }) {
 
           const estimate = day.rest
             ? undefined
-            : estimateSession(planSession(config, day.day, day.focus), level)
+            : estimateSession(planSession(config, day.day, day.focus), level, kg)
           return day === today ? (
             <CurrentDayCard
               key={day.day}
