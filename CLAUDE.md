@@ -26,7 +26,7 @@ No backend, no login: all user data stays on the device.
 - The photo in 03 only shows the viewport frame and overlays. The figure is a stylised
   Three.js mannequin.
 - Focus cards use styled placeholders until the user supplies
-  `public/img/focus/{arm,shoulder,back,chest,abs,leg}`.
+  `public/img/focus/{arm,shoulder,back,chest,abs,leg}` (picked up automatically).
 - "Tonton video" shows only when the exercise has a `videoUrl`.
 - Added: "Catat berat" bottom sheet, editable daily minutes goal (default 30),
   this week vs last week, favourite toggle on exercise detail.
@@ -40,9 +40,11 @@ react-three-fiber, vite-plugin-pwa. Charts are custom SVG. GitHub Actions -> Pag
 ## Layout
 
 - `src/styles/index.css`: design tokens (`@theme`). Use token classes (`bg-card`,
-  `text-muted`), never raw hex in components.
+  `text-muted`), never raw hex in components. `--spacing-x` tokens already generate `pb-x`,
+  `h-x` etc., so do not reuse those names for custom utilities.
 - `src/screens/`: one file per route. `src/components/`: shared UI.
 - `src/data/exercises.json`: exercise content. Adding an exercise must need no code.
+- `scripts/check-data.ts`: validates exercises.json in every build (`npm run check:data`).
 - `src/lib/`: pure logic (plan generation, calories, dates).
 - `src/store/`: persisted state; bump the `persist` version and migrate on shape changes.
 

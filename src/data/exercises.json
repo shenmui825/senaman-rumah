@@ -1,0 +1,670 @@
+[
+  {
+    "id": "bicep-curl",
+    "name": "Bicep Curl",
+    "equipment": "dumbbell",
+    "focus": ["arm"],
+    "primary": ["biceps"],
+    "secondary": ["forearm"],
+    "reps": 12,
+    "met": 3.5,
+    "preparation": [
+      "Berdiri tegak dengan sepasang dumbbell di sisi badan, tapak tangan menghadap ke depan.",
+      "Bengkokkan siku dan angkat dumbbell ke arah bahu.",
+      "Turunkan perlahan-lahan sehingga lengan hampir lurus, kemudian ulangi."
+    ],
+    "tips": [
+      "Kekalkan siku rapat di sisi badan",
+      "Jangan hayun badan untuk mengangkat dumbbell"
+    ],
+    "animation": "bicep-curl"
+  },
+  {
+    "id": "hammer-curl",
+    "name": "Hammer Curl",
+    "equipment": "dumbbell",
+    "focus": ["arm"],
+    "primary": ["biceps", "forearm"],
+    "secondary": [],
+    "reps": 12,
+    "met": 3.5,
+    "preparation": [
+      "Berdiri tegak dengan dumbbell di sisi badan, tapak tangan saling menghadap.",
+      "Angkat dumbbell ke arah bahu tanpa memusing pergelangan tangan.",
+      "Turunkan dengan terkawal, kemudian ulangi."
+    ],
+    "tips": [
+      "Kekalkan pergelangan tangan lurus",
+      "Turunkan lebih perlahan daripada semasa mengangkat"
+    ],
+    "animation": null
+  },
+  {
+    "id": "overhead-tricep-extension",
+    "name": "Overhead Tricep Extension",
+    "equipment": "dumbbell",
+    "focus": ["arm"],
+    "primary": ["triceps"],
+    "secondary": ["front-deltoids"],
+    "reps": 12,
+    "met": 3.5,
+    "preparation": [
+      "Berdiri tegak dan pegang satu dumbbell dengan kedua-dua tangan di atas kepala.",
+      "Bengkokkan siku untuk menurunkan dumbbell ke belakang kepala.",
+      "Luruskan lengan semula ke atas, kemudian ulangi."
+    ],
+    "tips": [
+      "Halakan siku ke depan, jangan biarkan terbuka luas",
+      "Ketatkan perut supaya pinggang tidak melentik"
+    ],
+    "animation": null
+  },
+  {
+    "id": "tricep-kickback",
+    "name": "Tricep Kickback",
+    "equipment": "dumbbell",
+    "focus": ["arm"],
+    "primary": ["triceps"],
+    "secondary": ["back-deltoids"],
+    "reps": 12,
+    "met": 3.5,
+    "preparation": [
+      "Bengkokkan lutut sedikit dan condongkan badan ke depan dengan belakang lurus.",
+      "Rapatkan lengan atas ke sisi badan dengan siku dibengkokkan 90 darjah.",
+      "Luruskan lengan ke belakang, tahan seketika, kemudian kembali."
+    ],
+    "tips": [
+      "Hanya lengan bawah yang bergerak",
+      "Pandang ke lantai supaya leher kekal lurus"
+    ],
+    "animation": null
+  },
+  {
+    "id": "shoulder-press",
+    "name": "Shoulder Press",
+    "equipment": "dumbbell",
+    "focus": ["shoulder"],
+    "primary": ["front-deltoids"],
+    "secondary": ["triceps", "trapezius"],
+    "reps": 12,
+    "met": 3.5,
+    "preparation": [
+      "Berdiri tegak dan pegang dumbbell separas bahu, tapak tangan ke depan.",
+      "Tolak dumbbell ke atas sehingga lengan hampir lurus.",
+      "Turunkan semula ke paras bahu, kemudian ulangi."
+    ],
+    "tips": [
+      "Ketatkan perut dan jangan melentikkan pinggang",
+      "Hembus nafas semasa menolak ke atas"
+    ],
+    "animation": null
+  },
+  {
+    "id": "lateral-raise",
+    "name": "Lateral Raise",
+    "equipment": "dumbbell",
+    "focus": ["shoulder"],
+    "primary": ["front-deltoids"],
+    "secondary": ["back-deltoids", "trapezius"],
+    "reps": 12,
+    "met": 3.5,
+    "preparation": [
+      "Berdiri tegak dengan dumbbell di sisi badan dan siku bengkok sedikit.",
+      "Angkat kedua-dua lengan ke sisi sehingga separas bahu.",
+      "Turunkan perlahan-lahan, kemudian ulangi."
+    ],
+    "tips": [
+      "Jangan angkat lebih tinggi daripada bahu",
+      "Jauhkan bahu daripada telinga"
+    ],
+    "animation": "lateral-raise"
+  },
+  {
+    "id": "front-raise",
+    "name": "Front Raise",
+    "equipment": "dumbbell",
+    "focus": ["shoulder"],
+    "primary": ["front-deltoids"],
+    "secondary": ["chest"],
+    "reps": 12,
+    "met": 3.5,
+    "preparation": [
+      "Berdiri tegak dengan dumbbell di depan paha, tapak tangan menghadap badan.",
+      "Angkat kedua-dua lengan ke depan sehingga separas bahu.",
+      "Turunkan dengan terkawal, kemudian ulangi."
+    ],
+    "tips": [
+      "Gunakan pergerakan perlahan tanpa menghayun",
+      "Kekalkan siku bengkok sedikit"
+    ],
+    "animation": null
+  },
+  {
+    "id": "reverse-fly",
+    "name": "Reverse Fly",
+    "equipment": "dumbbell",
+    "focus": ["shoulder", "back"],
+    "primary": ["back-deltoids"],
+    "secondary": ["upper-back", "trapezius"],
+    "reps": 12,
+    "met": 3.5,
+    "preparation": [
+      "Condongkan badan ke depan dari pinggul dengan belakang lurus, dumbbell tergantung di bawah dada.",
+      "Buka kedua-dua lengan ke sisi sehingga separas bahu.",
+      "Rapatkan tulang belikat, kemudian turunkan semula."
+    ],
+    "tips": [
+      "Rapatkan tulang belikat di bahagian atas",
+      "Pilih berat ringan supaya pergerakan terkawal"
+    ],
+    "animation": null
+  },
+  {
+    "id": "bent-over-row",
+    "name": "Bent-over Row",
+    "equipment": "dumbbell",
+    "focus": ["back"],
+    "primary": ["upper-back"],
+    "secondary": ["biceps", "back-deltoids"],
+    "reps": 12,
+    "met": 3.5,
+    "preparation": [
+      "Bengkokkan lutut sedikit dan condongkan badan ke depan dengan belakang lurus.",
+      "Tarik dumbbell ke arah pinggang dengan siku rapat ke badan.",
+      "Turunkan semula sehingga lengan lurus, kemudian ulangi."
+    ],
+    "tips": [
+      "Tarik dengan siku, bukan dengan tangan",
+      "Kekalkan belakang lurus sepanjang masa"
+    ],
+    "animation": null
+  },
+  {
+    "id": "single-arm-row",
+    "name": "Single-arm Row",
+    "equipment": "dumbbell",
+    "focus": ["back"],
+    "primary": ["upper-back"],
+    "secondary": ["biceps", "trapezius"],
+    "reps": 16,
+    "perSide": true,
+    "met": 3.5,
+    "preparation": [
+      "Letakkan satu tangan pada kerusi yang kukuh dan condongkan badan ke depan.",
+      "Tarik dumbbell ke arah pinggul dengan tangan sebelah lagi.",
+      "Turunkan perlahan-lahan. Habiskan satu sisi sebelum bertukar."
+    ],
+    "tips": [
+      "Pastikan pinggul tidak berpusing",
+      "Kekalkan leher selari dengan tulang belakang"
+    ],
+    "animation": null
+  },
+  {
+    "id": "romanian-deadlift",
+    "name": "Romanian Deadlift",
+    "equipment": "dumbbell",
+    "focus": ["back", "leg"],
+    "primary": ["hamstring", "lower-back"],
+    "secondary": ["gluteal"],
+    "reps": 12,
+    "met": 5,
+    "preparation": [
+      "Berdiri selebar pinggul dengan dumbbell di depan paha.",
+      "Tolak pinggul ke belakang dan turunkan dumbbell rapat dengan kaki hingga bawah lutut.",
+      "Tolak pinggul ke depan untuk berdiri semula, kemudian ulangi."
+    ],
+    "tips": [
+      "Tolak pinggul ke belakang, jangan bongkokkan badan",
+      "Berhenti apabila terasa regangan di belakang paha"
+    ],
+    "animation": null
+  },
+  {
+    "id": "floor-press",
+    "name": "Floor Press",
+    "equipment": "dumbbell",
+    "focus": ["chest"],
+    "primary": ["chest"],
+    "secondary": ["triceps", "front-deltoids"],
+    "reps": 12,
+    "met": 3.5,
+    "preparation": [
+      "Baring di lantai dengan lutut dibengkokkan dan dumbbell di atas dada.",
+      "Turunkan dumbbell sehingga lengan atas menyentuh lantai.",
+      "Tolak semula ke atas sehingga lengan lurus, kemudian ulangi."
+    ],
+    "tips": [
+      "Condongkan siku kira-kira 45 darjah daripada badan",
+      "Sentuh lantai dengan lembut, jangan hentak siku"
+    ],
+    "animation": null
+  },
+  {
+    "id": "floor-fly",
+    "name": "Floor Fly",
+    "equipment": "dumbbell",
+    "focus": ["chest"],
+    "primary": ["chest"],
+    "secondary": ["front-deltoids"],
+    "reps": 12,
+    "met": 3.5,
+    "preparation": [
+      "Baring di lantai dengan dumbbell di atas dada, tapak tangan saling menghadap.",
+      "Buka lengan ke sisi dengan siku bengkok sedikit sehingga menyentuh lantai.",
+      "Rapatkan semula dumbbell di atas dada, kemudian ulangi."
+    ],
+    "tips": [
+      "Bayangkan anda sedang memeluk pokok besar",
+      "Kekalkan sudut siku yang sama"
+    ],
+    "animation": null
+  },
+  {
+    "id": "squeeze-press",
+    "name": "Squeeze Press",
+    "equipment": "dumbbell",
+    "focus": ["chest"],
+    "primary": ["chest"],
+    "secondary": ["triceps"],
+    "reps": 12,
+    "met": 3.5,
+    "preparation": [
+      "Baring di lantai dan rapatkan kedua-dua dumbbell di atas dada.",
+      "Tekan dumbbell antara satu sama lain sambil menolak ke atas.",
+      "Turunkan ke dada tanpa melepaskan tekanan, kemudian ulangi."
+    ],
+    "tips": [
+      "Teruskan menekan dumbbell bersama-sama",
+      "Bergerak perlahan untuk rasa otot dada bekerja"
+    ],
+    "animation": null
+  },
+  {
+    "id": "weighted-crunch",
+    "name": "Weighted Crunch",
+    "equipment": "dumbbell",
+    "focus": ["abs"],
+    "primary": ["abs"],
+    "secondary": ["obliques"],
+    "reps": 14,
+    "met": 3.8,
+    "preparation": [
+      "Baring dengan lutut dibengkokkan dan pegang satu dumbbell di dada.",
+      "Angkat bahu dari lantai dengan mengetatkan perut.",
+      "Turunkan bahu perlahan-lahan, kemudian ulangi."
+    ],
+    "tips": [
+      "Angkat dengan otot perut, bukan leher",
+      "Hembus nafas semasa naik"
+    ],
+    "animation": null
+  },
+  {
+    "id": "russian-twist",
+    "name": "Russian Twist",
+    "equipment": "dumbbell",
+    "focus": ["abs"],
+    "primary": ["obliques"],
+    "secondary": ["abs"],
+    "reps": 20,
+    "perSide": true,
+    "met": 3.8,
+    "preparation": [
+      "Duduk dengan lutut dibengkokkan dan condongkan badan sedikit ke belakang.",
+      "Pegang satu dumbbell di depan dada.",
+      "Pusingkan badan ke kiri dan ke kanan secara bergilir-gilir."
+    ],
+    "tips": [
+      "Pusing dari pinggang, bukan sekadar menggerakkan tangan",
+      "Kekalkan dada terbuka"
+    ],
+    "animation": null
+  },
+  {
+    "id": "goblet-squat",
+    "name": "Goblet Squat",
+    "equipment": "dumbbell",
+    "focus": ["leg"],
+    "primary": ["quadriceps", "gluteal"],
+    "secondary": ["hamstring", "abs"],
+    "reps": 14,
+    "met": 5,
+    "preparation": [
+      "Berdiri selebar bahu dan pegang satu dumbbell menegak di dada.",
+      "Turunkan pinggul seperti hendak duduk sehingga paha selari dengan lantai.",
+      "Tolak tumit untuk berdiri semula, kemudian ulangi."
+    ],
+    "tips": [
+      "Pastikan lutut sehala dengan jari kaki",
+      "Kekalkan dada tegak"
+    ],
+    "animation": null
+  },
+  {
+    "id": "backward-lunge",
+    "name": "Backward Lunge",
+    "equipment": "dumbbell",
+    "focus": ["leg"],
+    "primary": ["quadriceps", "gluteal"],
+    "secondary": ["hamstring", "calves"],
+    "reps": 14,
+    "perSide": true,
+    "met": 5,
+    "preparation": [
+      "Berdiri tegak dengan sepasang dumbbell di sisi badan.",
+      "Langkah satu kaki ke belakang dan rendahkan pinggul sehingga kedua-dua lutut membentuk sudut 90 darjah.",
+      "Tolak tumit kaki hadapan untuk kembali berdiri tegak, kemudian ulangi."
+    ],
+    "tips": [
+      "Pastikan lutut depan selari dengan jari kaki dan badan tegak",
+      "Turunkan lutut belakang dengan lembut tanpa menghentak lantai"
+    ],
+    "animation": "backward-lunge"
+  },
+  {
+    "id": "calf-raise",
+    "name": "Calf Raise",
+    "equipment": "dumbbell",
+    "focus": ["leg"],
+    "primary": ["calves"],
+    "secondary": [],
+    "reps": 16,
+    "met": 3.5,
+    "preparation": [
+      "Berdiri selebar pinggul dengan dumbbell di sisi badan.",
+      "Angkat tumit setinggi yang boleh dan tahan seketika.",
+      "Turunkan tumit perlahan-lahan, kemudian ulangi."
+    ],
+    "tips": [
+      "Tahan sesaat di bahagian paling tinggi",
+      "Agihkan berat pada semua jari kaki"
+    ],
+    "animation": null
+  },
+  {
+    "id": "close-grip-push-up",
+    "name": "Close-grip Push-up",
+    "equipment": "none",
+    "focus": ["arm", "chest"],
+    "primary": ["triceps"],
+    "secondary": ["chest", "front-deltoids"],
+    "reps": 10,
+    "met": 3.8,
+    "preparation": [
+      "Mula dalam posisi push-up dengan tangan sedikit rapat daripada lebar bahu.",
+      "Turunkan dada dengan siku rapat ke sisi badan.",
+      "Tolak semula ke atas, kemudian ulangi."
+    ],
+    "tips": [
+      "Rapatkan siku ke rusuk",
+      "Letakkan lutut di lantai jika terlalu sukar"
+    ],
+    "animation": null
+  },
+  {
+    "id": "plank-up-down",
+    "name": "Plank Up-down",
+    "equipment": "none",
+    "focus": ["arm", "abs"],
+    "primary": ["triceps", "abs"],
+    "secondary": ["front-deltoids", "chest"],
+    "reps": 10,
+    "perSide": true,
+    "met": 3.8,
+    "preparation": [
+      "Mula dalam posisi plank dengan tangan lurus.",
+      "Turun ke lengan bawah satu demi satu.",
+      "Tolak semula ke tangan lurus dan gilirkan tangan yang memulakan pergerakan."
+    ],
+    "tips": [
+      "Buka kaki sedikit supaya lebih stabil",
+      "Elakkan pinggul bergoyang ke kiri dan kanan"
+    ],
+    "animation": null
+  },
+  {
+    "id": "pike-push-up",
+    "name": "Pike Push-up",
+    "equipment": "none",
+    "focus": ["shoulder"],
+    "primary": ["front-deltoids"],
+    "secondary": ["triceps", "trapezius"],
+    "reps": 10,
+    "met": 3.8,
+    "preparation": [
+      "Mula dalam posisi push-up dan angkat pinggul sehingga badan membentuk V terbalik.",
+      "Bengkokkan siku untuk menurunkan kepala ke arah lantai.",
+      "Tolak semula ke atas, kemudian ulangi."
+    ],
+    "tips": [
+      "Kekalkan pinggul tinggi sepanjang pergerakan",
+      "Turun perlahan-lahan untuk melindungi kepala"
+    ],
+    "animation": null
+  },
+  {
+    "id": "shoulder-tap",
+    "name": "Shoulder Tap",
+    "equipment": "none",
+    "focus": ["shoulder", "abs"],
+    "primary": ["front-deltoids", "abs"],
+    "secondary": ["obliques", "triceps"],
+    "reps": 16,
+    "perSide": true,
+    "met": 3.8,
+    "preparation": [
+      "Mula dalam posisi plank dengan tangan lurus dan kaki dibuka selebar bahu.",
+      "Angkat satu tangan dan sentuh bahu yang bertentangan.",
+      "Letakkan semula tangan dan ulangi dengan tangan sebelah lagi."
+    ],
+    "tips": [
+      "Pastikan pinggul tidak bergoyang",
+      "Bergerak perlahan, bukan laju"
+    ],
+    "animation": null
+  },
+  {
+    "id": "superman",
+    "name": "Superman",
+    "equipment": "none",
+    "focus": ["back"],
+    "primary": ["lower-back"],
+    "secondary": ["gluteal", "upper-back"],
+    "reps": 12,
+    "met": 3.5,
+    "preparation": [
+      "Meniarap dengan kedua-dua lengan lurus ke depan.",
+      "Angkat lengan, dada dan kaki serentak dari lantai.",
+      "Tahan seketika, kemudian turunkan perlahan-lahan."
+    ],
+    "tips": [
+      "Pandang ke lantai supaya leher tidak tegang",
+      "Angkat secara sederhana, tidak perlu terlalu tinggi"
+    ],
+    "animation": null
+  },
+  {
+    "id": "reverse-snow-angel",
+    "name": "Reverse Snow Angel",
+    "equipment": "none",
+    "focus": ["back", "shoulder"],
+    "primary": ["upper-back", "back-deltoids"],
+    "secondary": ["trapezius", "lower-back"],
+    "reps": 10,
+    "met": 3.5,
+    "preparation": [
+      "Meniarap dengan lengan di sisi badan dan tapak tangan menghadap ke bawah.",
+      "Angkat dada sedikit dan gerakkan lengan dalam lengkungan ke atas kepala.",
+      "Gerakkan lengan kembali ke sisi badan, kemudian ulangi."
+    ],
+    "tips": [
+      "Jangan biarkan tangan menyentuh lantai",
+      "Rapatkan tulang belikat"
+    ],
+    "animation": null
+  },
+  {
+    "id": "push-up",
+    "name": "Push-up",
+    "equipment": "none",
+    "focus": ["chest"],
+    "primary": ["chest"],
+    "secondary": ["triceps", "front-deltoids"],
+    "reps": 12,
+    "met": 3.8,
+    "preparation": [
+      "Letakkan tangan lebar sedikit daripada bahu dan luruskan badan.",
+      "Turunkan dada sehingga hampir menyentuh lantai.",
+      "Tolak semula ke atas, kemudian ulangi."
+    ],
+    "tips": [
+      "Luruskan badan dari kepala hingga tumit",
+      "Letakkan lutut di lantai jika terlalu sukar"
+    ],
+    "animation": null
+  },
+  {
+    "id": "wide-push-up",
+    "name": "Wide Push-up",
+    "equipment": "none",
+    "focus": ["chest"],
+    "primary": ["chest"],
+    "secondary": ["front-deltoids", "triceps"],
+    "reps": 10,
+    "met": 3.8,
+    "preparation": [
+      "Mula dalam posisi push-up dengan tangan jauh lebih lebar daripada bahu.",
+      "Turunkan dada di antara kedua-dua tangan.",
+      "Tolak semula ke atas, kemudian ulangi."
+    ],
+    "tips": [
+      "Ketatkan perut supaya pinggang tidak jatuh",
+      "Turun dengan terkawal"
+    ],
+    "animation": null
+  },
+  {
+    "id": "plank",
+    "name": "Plank",
+    "equipment": "none",
+    "focus": ["abs"],
+    "primary": ["abs"],
+    "secondary": ["obliques", "lower-back"],
+    "seconds": 30,
+    "met": 3,
+    "preparation": [
+      "Letakkan lengan bawah di lantai dengan siku di bawah bahu.",
+      "Angkat badan dan luruskan dari kepala hingga tumit.",
+      "Tahan posisi ini sambil bernafas seperti biasa."
+    ],
+    "tips": [
+      "Jangan biarkan pinggul jatuh atau terlalu tinggi",
+      "Teruskan bernafas, jangan tahan nafas"
+    ],
+    "animation": null
+  },
+  {
+    "id": "bicycle-crunch",
+    "name": "Bicycle Crunch",
+    "equipment": "none",
+    "focus": ["abs"],
+    "primary": ["abs", "obliques"],
+    "secondary": [],
+    "reps": 20,
+    "perSide": true,
+    "met": 3.8,
+    "preparation": [
+      "Baring dengan tangan di belakang kepala dan kaki diangkat.",
+      "Bawa siku ke arah lutut yang bertentangan sambil meluruskan kaki sebelah lagi.",
+      "Tukar sisi secara bergilir-gilir."
+    ],
+    "tips": [
+      "Jangan tarik leher dengan tangan",
+      "Pusingkan bahu, bukan siku sahaja"
+    ],
+    "animation": null
+  },
+  {
+    "id": "side-plank",
+    "name": "Side Plank",
+    "equipment": "none",
+    "focus": ["abs"],
+    "primary": ["obliques"],
+    "secondary": ["abs", "gluteal"],
+    "seconds": 40,
+    "perSide": true,
+    "met": 3,
+    "preparation": [
+      "Baring mengiring dengan siku tepat di bawah bahu.",
+      "Angkat pinggul sehingga badan lurus.",
+      "Tahan, kemudian tukar ke sisi sebelah lagi."
+    ],
+    "tips": [
+      "Tolak lantai dengan lengan bawah",
+      "Bengkokkan lutut bawah jika terlalu sukar"
+    ],
+    "animation": null
+  },
+  {
+    "id": "bodyweight-squat",
+    "name": "Squat",
+    "equipment": "none",
+    "focus": ["leg"],
+    "primary": ["quadriceps", "gluteal"],
+    "secondary": ["hamstring"],
+    "reps": 16,
+    "met": 5,
+    "preparation": [
+      "Berdiri dengan kaki selebar bahu.",
+      "Tolak pinggul ke belakang dan turun sehingga paha selari dengan lantai.",
+      "Tolak tumit untuk berdiri semula, kemudian ulangi."
+    ],
+    "tips": [
+      "Pastikan lutut sehala dengan jari kaki",
+      "Letakkan berat badan pada tumit"
+    ],
+    "animation": null
+  },
+  {
+    "id": "glute-bridge",
+    "name": "Glute Bridge",
+    "equipment": "none",
+    "focus": ["leg"],
+    "primary": ["gluteal"],
+    "secondary": ["hamstring", "lower-back"],
+    "reps": 14,
+    "met": 3.5,
+    "preparation": [
+      "Baring dengan lutut dibengkokkan dan tapak kaki rata di lantai.",
+      "Tolak tumit dan angkat pinggul sehingga badan lurus dari bahu ke lutut.",
+      "Turunkan perlahan-lahan, kemudian ulangi."
+    ],
+    "tips": [
+      "Ketatkan punggung di bahagian atas",
+      "Jangan melentikkan pinggang"
+    ],
+    "animation": null
+  },
+  {
+    "id": "side-lunge",
+    "name": "Side Lunge",
+    "equipment": "none",
+    "focus": ["leg"],
+    "primary": ["quadriceps", "gluteal"],
+    "secondary": ["hamstring"],
+    "reps": 14,
+    "perSide": true,
+    "met": 5,
+    "preparation": [
+      "Berdiri tegak dengan kaki rapat.",
+      "Langkah ke sisi dan bengkokkan lutut sambil menolak pinggul ke belakang.",
+      "Tolak kaki untuk kembali ke tengah, kemudian tukar sisi."
+    ],
+    "tips": [
+      "Luruskan kaki yang tidak melangkah",
+      "Kekalkan kedua-dua tapak kaki rata di lantai"
+    ],
+    "animation": null
+  }
+]

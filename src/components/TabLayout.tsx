@@ -11,7 +11,7 @@ export function TabLayout() {
 
   return (
     <>
-      <main className="pt-safe pb-nav mx-auto min-h-dvh max-w-lg px-gutter">
+      <main className="pt-safe pb-tab-bar mx-auto min-h-dvh max-w-lg px-gutter">
         <Outlet />
       </main>
       <BottomNav />

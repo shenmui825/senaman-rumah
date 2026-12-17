@@ -17,6 +17,7 @@
   --color-accent-card: #122931;
   --color-warn: #fec22c;
   --color-muscle: #fb6f58;
+  --color-figure: #465061;
 
   --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --font-sans: 'Inter Variable', system-ui, sans-serif;
@@ -27,6 +28,7 @@
   --spacing-gutter: 20px;
   --spacing-touch: 44px;
   --spacing-nav: 60px;
+  --spacing-action-bar: 108px;
 }
 
 @layer base {
@@ -61,7 +63,7 @@
   padding-top: calc(env(safe-area-inset-top) + 28px);
 }
 
-@utility pb-nav {
+@utility pb-tab-bar {
   padding-bottom: calc(var(--spacing-nav) + env(safe-area-inset-bottom) + 24px);
 }
 
