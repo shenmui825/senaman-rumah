@@ -24,6 +24,16 @@ export function chooseVoice<V extends Voice>(voices: V[], online: boolean): V | 
   return undefined
 }
 
+/** How far to lower a voice. Chrome's, measured: 205 Hz as it is, about 130 deep, 116 deeper. */
+const PITCH = { normal: 1, deep: 0.6, deeper: 0.5 }
+export type Tone = keyof typeof PITCH
+
+export const isMale = (voice: Pick<Voice, 'name'>) => MALE.test(voice.name)
+
+/** Only voices not known to be a man's are lowered. */
+export const pitchFor = (voice: Pick<Voice, 'name'> | undefined, tone: Tone) =>
+  voice && !isMale(voice) ? PITCH[tone] : 1
+
 /** The voice `speak` would use now. The list can arrive late: see `onVoicesChange`. */
 export const currentVoice = () => synth && chooseVoice(synth.getVoices(), navigator.onLine)
 
@@ -32,12 +42,13 @@ export function onVoicesChange(listener: () => void) {
   return () => synth?.removeEventListener?.('voiceschanged', listener)
 }
 
-export function speak(text: string) {
+export function speak(text: string, tone: Tone) {
   if (!synth) return
   synth.cancel()
   const utterance = new SpeechSynthesisUtterance(text)
   const voice = currentVoice()
   if (voice) utterance.voice = voice
+  utterance.pitch = pitchFor(voice, tone)
   utterance.lang = voice?.lang ?? 'ms-MY'
   synth.speak(utterance)
 }

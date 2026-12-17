@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { FOCUS_IDS, type Equipment, type Focus } from '../data/catalog'
 import { READY_SECONDS } from '../lib/player'
+import type { Tone } from '../lib/speech'
 
 type Settings = {
   equipment: Equipment
@@ -11,6 +12,8 @@ type Settings = {
   beeps: boolean
   voice: boolean
   muted: boolean
+  /** How deep the coach sounds where the device has no man's voice. */
+  tone: Tone
   /** Seconds between sets; 0 follows the level. */
   restSeconds: number
   /** Lead-in before a set that does not follow a rest. */
@@ -22,6 +25,7 @@ type Settings = {
   toggleMuted: () => void
   /** Turning a sound on also unmutes. */
   setSound: (sound: 'beeps' | 'voice', on: boolean) => void
+  setTone: (tone: Tone) => void
   setRestSeconds: (seconds: number) => void
   setReadySeconds: (seconds: number) => void
   setGoalMinutes: (minutes: number) => void
@@ -41,6 +45,7 @@ export const useSettings = create<Settings>()(
       beeps: true,
       voice: true,
       muted: false,
+      tone: 'deep',
       restSeconds: 0,
       readySeconds: READY_SECONDS,
       goalMinutes: 30,
@@ -59,6 +64,7 @@ export const useSettings = create<Settings>()(
           const now = muted ? { beeps: false, voice: false } : { beeps, voice }
           return { ...now, [sound]: on, muted: false }
         }),
+      setTone: (tone) => set({ tone }),
       setRestSeconds: (restSeconds) => set({ restSeconds }),
       setReadySeconds: (readySeconds) => set({ readySeconds }),
       toggleFocus: (id) =>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { chooseVoice } from './speech'
+import { chooseVoice, pitchFor } from './speech'
 
 const voice = (name: string, lang: string, localService = false) => ({ name, lang, localService })
 const gadis = voice('Microsoft Gadis Online (Natural) - Indonesian (Indonesia)', 'id-ID')
@@ -21,4 +21,11 @@ describe('chooseVoice', () => {
     expect(chooseVoice([osman, phone], false)).toBe(phone)
     expect(chooseVoice([osman], false)).toBeUndefined()
   })
+})
+
+it('lowers only voices that are not a man\'s', () => {
+  expect(pitchFor(osman, 'deep')).toBe(1)
+  expect(pitchFor(yasmin, 'deep')).toBeLessThan(0.7)
+  expect(pitchFor(yasmin, 'normal')).toBe(1)
+  expect(pitchFor(undefined, 'deep')).toBe(1)
 })
