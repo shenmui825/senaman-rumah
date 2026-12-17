@@ -3,6 +3,7 @@ import { Rotate3d } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   MathUtils,
+  MeshStandardMaterial,
   PMREMGenerator,
   SRGBColorSpace,
   TextureLoader,
@@ -16,9 +17,10 @@ import humanUrl from '../../assets/human/human.bin?url'
 import { getAnimation } from '../../data/animations'
 import type { Exercise } from '../../data/exercises'
 import { SECONDS_PER_REP } from '../../lib/session'
+import { createChair } from '../../three/chair'
 import { Human, parseHuman } from '../../three/human'
 import { Mannequin } from '../../three/mannequin'
-import { samplePose, type View } from '../../three/pose'
+import { otherSide, samplePose, type View } from '../../three/pose'
 import { MuscleIcon } from '../icons'
 
 type Props = { exercise: Exercise; playing: boolean; cue: string; swapped?: boolean }
@@ -216,10 +218,11 @@ function Figure({ exercise, playing, cue, swapped, speed, muscles }: FigureProps
 
   useEffect(() => {
     if (!figure) return
-    figure.setDumbbells(exercise.equipment === 'dumbbell' ? (animation.dumbbells ?? 2) : 0)
+    const held = exercise.equipment === 'dumbbell' ? (animation.dumbbells ?? 2) : 0
+    figure.setDumbbells(swapped && (held === 'L' || held === 'R') ? otherSide(held) : held)
     figure.highlight(muscles ? exercise.primary : [], muscles ? exercise.secondary : [])
     invalidate()
-  }, [figure, exercise, animation, muscles, invalidate])
+  }, [figure, exercise, animation, muscles, swapped, invalidate])
 
   useFrame((_, delta) => {
     if (playing) seconds.current += Math.min(delta, 0.25) * speed
@@ -228,7 +231,23 @@ function Figure({ exercise, playing, cue, swapped, speed, muscles }: FigureProps
   })
 
   if (!figure) return null
-  return <primitive object={figure.root} position-z={animation.shift ?? 0} />
+  const { chair, shift = 0 } = animation
+  return (
+    <group position-z={shift}>
+      <primitive object={figure.root} />
+      {chair && <Chair x={swapped ? -chair[0] : chair[0]} z={chair[1]} />}
+    </group>
+  )
+}
+
+function Chair({ x, z }: { x: number; z: number }) {
+  const { chair, materials } = useMemo(() => {
+    const wood = new MeshStandardMaterial({ color: token('figure-outline'), roughness: 0.7 })
+    const frame = new MeshStandardMaterial({ color: token('mannequin-weight'), roughness: 0.5 })
+    return { chair: createChair(wood, frame), materials: [wood, frame] }
+  }, [])
+  useEffect(() => () => materials.forEach((m) => m.dispose()), [materials])
+  return <primitive object={chair} position={[x, 0, z]} />
 }
 
 function Lights() {

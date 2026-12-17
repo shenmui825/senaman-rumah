@@ -64,6 +64,8 @@ export type Pose = Record<string, number>
  * `shoulders` keeps them in place along the floor while the hips rise.
  */
 export type Anchor = Side | 'feet' | 'toes' | 'shoulders'
+/** Dumbbells held: none, one in both hands, one in each, or one in the left or right hand. */
+export type Holding = 0 | 1 | 2 | Side
 export type View = 'front' | 'side' | 'back'
 
 export type Animation = {
@@ -77,8 +79,10 @@ export type Animation = {
   alternate?: boolean
   /** Without one, the body just rests on the floor. */
   anchor?: Anchor
-  /** Hold one dumbbell in both hands, rather than one in each. */
-  dumbbells?: 1
+  /** Hold one dumbbell in both hands, or in the left or right, rather than one in each. */
+  dumbbells?: Holding
+  /** Stands a chair here: metres to the left of the middle, and forward. */
+  chair?: [number, number]
   /** Metres of height to keep in view, if not what standing needs. Under 2 also looks down more. */
   height?: number
   /** Metres of width to keep in view, if more than usual. */
@@ -105,7 +109,7 @@ function expand(...poses: Pose[]): Pose {
   return out
 }
 
-const otherSide = (side: Side): Side => (side === 'L' ? 'R' : 'L')
+export const otherSide = (side: Side): Side => (side === 'L' ? 'R' : 'L')
 
 function mirror(pose: Pose): Pose {
   return Object.fromEntries(

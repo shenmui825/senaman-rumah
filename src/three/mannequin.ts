@@ -13,7 +13,7 @@ import {
 import type { Muscle } from '../data/catalog'
 import { carry, lowestContact, placeOnFloor, type Frame } from './placement'
 import type { Limb } from './limbs'
-import type { Anchor, Pose, Side } from './pose'
+import type { Anchor, Holding, Pose, Side } from './pose'
 
 // A stylised figure built only from primitives, about 1.75 m tall. It faces +z, its left is +x.
 
@@ -219,10 +219,9 @@ export class Mannequin {
     }
   }
 
-  /** None, one held in both hands, or one in each. */
-  setDumbbells(count: 0 | 1 | 2) {
+  setDumbbells(count: Holding) {
     this.single.visible = count === 1
-    for (const d of this.dumbbells) d.visible = count === 2
+    SIDES.forEach((side, i) => (this.dumbbells[i].visible = count === 2 || count === side))
   }
 
   /** Primary muscles in full colour, secondary ones half way to it. */

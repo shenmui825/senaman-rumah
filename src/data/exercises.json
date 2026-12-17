@@ -57,7 +57,7 @@
       "Halakan siku ke depan, jangan biarkan terbuka luas",
       "Ketatkan perut supaya pinggang tidak melentik"
     ],
-    "animation": null
+    "animation": "overhead-tricep-extension"
   },
   {
     "id": "tricep-kickback",
@@ -77,7 +77,7 @@
       "Hanya lengan bawah yang bergerak",
       "Pandang ke lantai supaya leher kekal lurus"
     ],
-    "animation": null
+    "animation": "tricep-kickback"
   },
   {
     "id": "shoulder-press",
@@ -157,7 +157,7 @@
       "Rapatkan tulang belikat di bahagian atas",
       "Pilih berat ringan supaya pergerakan terkawal"
     ],
-    "animation": null
+    "animation": "reverse-fly"
   },
   {
     "id": "bent-over-row",
@@ -177,7 +177,7 @@
       "Tarik dengan siku, bukan dengan tangan",
       "Kekalkan belakang lurus sepanjang masa"
     ],
-    "animation": null
+    "animation": "bent-over-row"
   },
   {
     "id": "single-arm-row",
@@ -199,7 +199,7 @@
       "Pastikan pinggul tidak berpusing",
       "Kekalkan leher selari dengan tulang belakang"
     ],
-    "animation": null
+    "animation": "single-arm-row"
   },
   {
     "id": "romanian-deadlift",
@@ -219,7 +219,7 @@
       "Tolak pinggul ke belakang, jangan bongkokkan badan",
       "Berhenti apabila terasa regangan di belakang paha"
     ],
-    "animation": null
+    "animation": "romanian-deadlift"
   },
   {
     "id": "floor-press",
@@ -667,6 +667,6 @@
       "Luruskan kaki yang tidak melangkah",
       "Kekalkan kedua-dua tapak kaki rata di lantai"
     ],
-    "animation": null
+    "animation": "side-lunge"
   }
 ]

@@ -78,13 +78,14 @@ react-three-fiber, vite-plugin-pwa. Charts are custom SVG. GitHub Actions -> Pag
   code needed. Both figures take the same poses and `figures.test.ts` checks both.
   The figure is kept on the floor automatically, or by what `anchor` plants: one foot, both feet, the
   toes or the shoulders (`src/three/placement.ts`). For hands and feet that must stay on the floor, give
-  `hand.x/y/z` or `foot.x/y/z` instead of joint angles (`src/three/limbs.ts`). `dumbbells: 1` is one held in both hands. `null` means it stands still. Without WebGL the player shows a 2D figure.
+  `hand.x/y/z` or `foot.x/y/z` instead of joint angles (`src/three/limbs.ts`). `dumbbells: 1` is one held in both hands,
+  `"L"` / `"R"` one in that hand; `chair` adds a chair (`src/three/chair.ts`). `null` means it stands still. Without WebGL the player shows a 2D figure.
 - One rep of animation lasts `SECONDS_PER_REP`, the same as the rep counter. The 0.5x speed
   slows the demonstration only, not the count.
 - The muscle map is the drawing in 05-butiran.png, traced to SVG paths at the user's request:
   `src/data/body-map.json`, one path per muscle id. Colours come from `primary` / `secondary`.
 - Notes and favourites are in `src/store/personal.ts`, keyed by exercise id, so never rename an id.
-- Three.js is imported only by `Viewer3D.tsx` (lazy) and `src/three/{human,mannequin,placement,limbs}.ts`.
+- Three.js is imported only by `Viewer3D.tsx` (lazy) and `src/three/{human,mannequin,placement,limbs,chair}.ts`.
 - Voice tips use Web Speech (`ms-MY`, else Indonesian, else the browser default) and can be switched off.
 
 ## Commands

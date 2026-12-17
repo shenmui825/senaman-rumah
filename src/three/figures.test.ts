@@ -46,6 +46,33 @@ describe.each(figures)('%s', (_, figure) => {
   })
 
   describe('feet', () => {
+    it.each(['bent-over-row', 'reverse-fly', 'romanian-deadlift', 'tricep-kickback', 'single-arm-row'])(
+      'stay put through a %s',
+      (key) => {
+        show(figure, key, 0)
+        const start = figure.positionOf('ankle.L')
+        const hand = figure.positionOf('wrist.L')
+        for (let i = 0; i <= 50; i++) {
+          show(figure, key, i / 50)
+          expect(figure.positionOf('ankle.L').distanceTo(start), `foot at ${i}`).toBeLessThan(0.002)
+          if (key === 'single-arm-row')
+            expect(figure.positionOf('wrist.L').distanceTo(hand), `hand at ${i}`).toBeLessThan(0.002)
+        }
+      },
+    )
+
+    it('keeps one leg straight and one foot planted in a side lunge', () => {
+      show(figure, 'side-lunge', 0)
+      const start = figure.positionOf('ankle.R')
+      show(figure, 'side-lunge', 0.5)
+      expect(figure.positionOf('ankle.R').distanceTo(start)).toBeLessThan(0.002)
+      const [hip, knee, ankle] = (['hip.L', 'knee.L', 'ankle.L'] as const).map((j) =>
+        figure.positionOf(j),
+      )
+      expect(knee.clone().sub(hip).angleTo(ankle.sub(knee))).toBeGreaterThan(1.2)
+      expect(hip.x).toBeGreaterThan(0.5)
+    })
+
     it.each(['squat', 'goblet-squat'])('stay put through a %s, thighs level at the bottom', (key) => {
       show(figure, key, 0)
       const start = [figure.positionOf('ankle.L'), figure.positionOf('ankle.R')]

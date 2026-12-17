@@ -22,7 +22,7 @@ import {
 import type { Muscle } from '../data/catalog'
 import { carry, lowestContact, placeOnFloor, type Frame } from './placement'
 import type { Limb } from './limbs'
-import type { Anchor, Pose, Side } from './pose'
+import type { Anchor, Holding, Pose, Side } from './pose'
 
 // A realistic man, about 1.77 m tall, who faces +z with his left on +x. The model file is made by
 // scripts/human/build.mjs and is posed with the same joint angles as the mannequin.
@@ -147,7 +147,7 @@ export class Human {
   private skeleton: Skeleton
   private soleHeight = 0
   private frame: Frame
-  private holding: 0 | 1 | 2 = 2
+  private holding: Holding = 2
 
   constructor({ header, data }: HumanModel, textures: HumanTextures = {}) {
     this.muscles = header.muscles
@@ -325,11 +325,13 @@ export class Human {
     this.dumbbells.push(dumbbell)
   }
 
-  /** None, one held in both hands, or one in each. Takes effect with the next pose. */
-  setDumbbells(count: 0 | 1 | 2) {
+  /** Takes effect with the next pose. */
+  setDumbbells(count: Holding) {
     this.holding = count
     this.single.visible = count === 1
-    for (const dumbbell of this.dumbbells) dumbbell.visible = count === 2
+    SIDES.forEach(({ side }, i) => {
+      this.dumbbells[i].visible = count === 2 || count === side
+    })
   }
 
   /** Primary muscles in full colour, secondary ones fainter. */
@@ -413,12 +415,15 @@ export class Human {
 
   /** Closes the hand round what it holds; `amount` 0 leaves it flat. */
   private curlFingers(s: string, sign: number, amount: number) {
-    const curl = [[16, 22, 14], [30, 40, 25], [62, 78, 45]][this.holding]
+    // How firmly: 0 relaxed, 1 round the end of a dumbbell, 2 round its bar.
+    const { holding } = this
+    const grip = typeof holding === 'number' ? holding : holding === (sign > 0 ? 'L' : 'R') ? 2 : 0
+    const curl = [[16, 22, 14], [30, 40, 25], [62, 78, 45]][grip]
     curl.forEach((degrees, i) => {
       for (const finger of FINGERS)
         this.turn(`${finger}_0${i + 1}_${s}`, turnBy(Z, -rad(degrees) * sign * amount))
     })
-    const thumb = this.holding / 2
+    const thumb = grip / 2
     this.turn(
       `thumb_01_${s}`,
       turnBy(Y, -0.9 * thumb * sign).multiply(turnBy(Z, 0.1 * thumb * sign)),
