@@ -25,8 +25,8 @@ No backend, no login: all user data stays on the device.
   Focus card subtitles are in Malay.
 - The photo in 03 only shows the viewport frame and overlays. The figure is a stylised
   Three.js mannequin.
-- Focus cards use styled placeholders until the user supplies
-  `public/img/focus/{arm,shoulder,back,chest,abs,leg}` (picked up automatically).
+- Focus card photos in `public/img/focus/` were cropped from 01-pilih-fokus.png at the user's
+  request. Replace a file there to change one; a missing one falls back to built-in artwork.
 - "Tonton video" shows only when the exercise has a `videoUrl`.
 - Added: "Catat berat" bottom sheet, editable daily minutes goal (default 30),
   this week vs last week, favourite toggle on exercise detail.
