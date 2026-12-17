@@ -362,11 +362,7 @@
       "Turunkan lutut belakang dengan lembut tanpa menghentak lantai"
     ],
     "animation": "backward-lunge",
-    "media": { "type": "image", "src": "img/exercise/backward-lunge.jpg" },
-    "muscleArt": {
-      "front": "img/exercise/backward-lunge-front.webp",
-      "back": "img/exercise/backward-lunge-back.webp"
-    }
+    "media": { "type": "image", "src": "img/exercise/backward-lunge.jpg" }
   },
   {
     "id": "calf-raise",

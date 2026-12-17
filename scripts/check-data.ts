@@ -39,10 +39,8 @@ for (const [index, e] of exercises.entries()) {
   if (!e.preparation?.length) fail('missing "preparation"')
   if (!e.tips?.length) fail('missing "tips"')
   if (e.animation === undefined) fail('missing "animation" (use null if there is none)')
-  const files = Object.values(e.muscleArt ?? {})
-  if (e.media && e.media.type !== '3d') files.push(e.media.src)
-  for (const file of files)
-    if (!existsSync(new URL(`../public/${file}`, import.meta.url))) fail(`no file public/${file}`)
+  if (e.media && e.media.type !== '3d' && !existsSync(new URL(`../public/${e.media.src}`, import.meta.url)))
+    fail(`no file public/${e.media.src}`)
   if (e.animation && !animations[e.animation]) fail(`no animation "${e.animation}" in animations.json`)
 }
 
@@ -64,6 +62,11 @@ for (const [key, a] of Object.entries(animations)) {
     for (const channel of Object.keys(pose))
       if (!isChannel(channel)) fail(`unknown joint "${channel}"`)
 }
+
+const bodyMap = read('body-map') as Record<'front' | 'back', { muscles: Record<string, string> }>
+for (const muscle of Object.keys(MUSCLES))
+  if (!bodyMap.front.muscles[muscle] && !bodyMap.back.muscles[muscle])
+    errors.push(`body-map: no shape for "${muscle}"`)
 
 if (errors.length) {
   console.error(`src/data has ${errors.length} problem(s):\n  ${errors.join('\n  ')}`)
