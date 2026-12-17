@@ -14,7 +14,7 @@ export function App() {
           <Route path="/pelan" element={<PlanScreen />} />
           <Route path="/progress" element={<ProgressScreen />} />
         </Route>
-        <Route path="/sesi" element={<SessionScreen />} />
+        <Route path="/sesi/:key" element={<SessionScreen />} />
         <Route path="*" element={<Navigate to="/latihan" replace />} />
       </Routes>
     </HashRouter>

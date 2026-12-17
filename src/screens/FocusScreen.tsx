@@ -1,15 +1,28 @@
 import { ArrowRight, PersonStanding } from 'lucide-react'
 import { useNavigate } from 'react-router'
+import { Button } from '../components/Button'
 import { FocusCard } from '../components/FocusCard'
 import { DumbbellIcon } from '../components/icons'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { SegmentedControl } from '../components/SegmentedControl'
 import { EQUIPMENT, FOCUS, FOCUS_IDS } from '../data/catalog'
+import { buildSession } from '../lib/session'
+import { usePlan } from '../store/plan'
+import { useSessions } from '../store/sessions'
 import { useSettings } from '../store/settings'
 
 export function FocusScreen() {
   const navigate = useNavigate()
   const { equipment, focus, setEquipment, toggleFocus } = useSettings()
+  const level = usePlan((s) => s.level)
+  const startSession = useSessions((s) => s.start)
+
+  const start = () => {
+    const spec = { level, equipment, focus }
+    const seed = Math.floor(Date.now() / 86_400_000) // a different mix each day
+    startSession('quick', { ...spec, items: buildSession({ ...spec, seed }) })
+    navigate('/sesi/quick')
+  }
 
   return (
     <>
@@ -50,15 +63,10 @@ export function FocusScreen() {
               {focus.map((f) => FOCUS[f].label).join(', ')}
             </span>
           </p>
-          <button
-            type="button"
-            disabled={!focus.length}
-            onClick={() => navigate('/sesi')}
-            className="relative mt-2.5 flex h-12 w-full cursor-pointer items-center justify-center rounded-card bg-accent font-display text-lg font-bold text-accent-ink uppercase transition-colors active:bg-accent/80 disabled:cursor-not-allowed disabled:bg-track disabled:text-muted"
-          >
+          <Button disabled={!focus.length} onClick={start} className="mt-2.5 h-12 w-full">
             Mula latihan
             <ArrowRight size={18} className="absolute right-4" aria-hidden />
-          </button>
+          </Button>
         </div>
       </div>
     </>

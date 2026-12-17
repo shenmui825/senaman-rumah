@@ -54,11 +54,15 @@ react-three-fiber, vite-plugin-pwa. Charts are custom SVG. GitHub Actions -> Pag
 - Plan: 30 days per level (1-3), a rest day after every 3 training days. Rotate all focus
   areas, with chosen ones on about 2 of every 3 training days. Days unlock in order.
   Overall progress = completed days / 30.
+- Plans are generated on the fly from (level, equipment, focus); only those choices and the
+  finished days are stored. Sessions in progress are stored in full, one slot per plan level
+  plus `quick`.
+- A session is a circuit: the exercise list repeated in rounds (sets), up to 4.
 - Exercise media is pluggable: `type: "3d" | "image" | "video"`.
 - 3D animation is data-driven by animation key. Without WebGL, show a 2D image.
 - Voice tips use Web Speech (`ms-MY` if available) and can be switched off.
 
 ## Commands
 
-`npm run dev`, `npm run build` (type-checks first), `npm run preview`.
+`npm test` (Vitest, logic in `src/lib`), `npm run dev`, `npm run build` (type-checks first), `npm run preview`.
 The base path comes from `GITHUB_REPOSITORY` in CI and is `/` locally.
