@@ -1,11 +1,22 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Rotate3d } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { MathUtils, type Group } from 'three'
+import {
+  MathUtils,
+  PMREMGenerator,
+  SRGBColorSpace,
+  TextureLoader,
+  type Group,
+} from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
+import browsUrl from '../../assets/human/brow.webp'
+import eyesUrl from '../../assets/human/eye.webp'
+import humanUrl from '../../assets/human/human.bin?url'
 import { getAnimation } from '../../data/animations'
 import type { Exercise } from '../../data/exercises'
 import { SECONDS_PER_REP } from '../../lib/session'
+import { Human, parseHuman } from '../../three/human'
 import { Mannequin } from '../../three/mannequin'
 import { samplePose, type View } from '../../three/pose'
 import { MuscleIcon } from '../icons'
@@ -22,6 +33,55 @@ const SPEEDS = [0.5, 1]
 const token = (name: string) =>
   getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`).trim()
 
+async function loadTexture(url: string) {
+  const texture = await new TextureLoader().loadAsync(url)
+  texture.colorSpace = SRGBColorSpace
+  return texture
+}
+
+async function loadHuman() {
+  const [file, eyes, brows] = await Promise.all([
+    fetch(humanUrl).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.statusText)))),
+    loadTexture(eyesUrl),
+    loadTexture(browsUrl),
+  ])
+  return { model: parseHuman(file), textures: { eyes, brows } }
+}
+let humanFiles: ReturnType<typeof loadHuman> | undefined
+
+/** The man, or the plain mannequin if his files cannot be loaded. Null while loading. */
+function useFigure() {
+  const [figure, setFigure] = useState<Human | Mannequin | null>(null)
+  useEffect(() => {
+    let current: Human | Mannequin | undefined
+    let gone = false
+    const show = (made: () => Human | Mannequin) => {
+      if (!gone) setFigure((current = made()))
+    }
+    humanFiles ??= loadHuman()
+    humanFiles
+      .then(({ model, textures }) => show(() => new Human(model, textures)))
+      .catch((error: unknown) => {
+        console.error(error)
+        humanFiles = undefined
+        show(
+          () =>
+            new Mannequin({
+              body: token('mannequin'),
+              trim: token('mannequin-trim'),
+              weight: token('mannequin-weight'),
+              muscle: token('muscle'),
+            }),
+        )
+      })
+    return () => {
+      gone = true
+      current?.dispose()
+    }
+  }, [])
+  return figure
+}
+
 export default function Viewer3D({ exercise, playing, cue }: Props) {
   const animation = getAnimation(exercise.animation)
   // The user's own choice of view; null follows what suits the exercise.
@@ -35,6 +95,7 @@ export default function Viewer3D({ exercise, playing, cue }: Props) {
       <Canvas
         shadows="percentage"
         dpr={[1, 2]}
+        gl={{ toneMappingExposure: 1.15 }}
         frameloop={playing ? 'always' : 'demand'}
         camera={{ fov: 28, position: [0, 1.4, 5] }}
         className="cursor-grab touch-none active:cursor-grabbing"
@@ -139,17 +200,7 @@ function Figure({ exercise, playing, cue, speed, muscles }: FigureProps) {
   const invalidate = useThree((s) => s.invalidate)
   const animation = getAnimation(exercise.animation)
   const seconds = useRef(0)
-  const mannequin = useMemo(
-    () =>
-      new Mannequin({
-        body: token('mannequin'),
-        trim: token('mannequin-trim'),
-        weight: token('mannequin-weight'),
-        muscle: token('muscle'),
-      }),
-    [],
-  )
-  useEffect(() => () => mannequin.dispose(), [mannequin])
+  const figure = useFigure()
 
   // At 1x the movement keeps time with the rep counter, as both start on the same cue.
   useEffect(() => {
@@ -158,40 +209,57 @@ function Figure({ exercise, playing, cue, speed, muscles }: FigureProps) {
   }, [cue, invalidate])
 
   useEffect(() => {
-    mannequin.setDumbbells(exercise.equipment === 'dumbbell')
-    mannequin.highlight(muscles ? exercise.primary : [], muscles ? exercise.secondary : [])
+    if (!figure) return
+    figure.setDumbbells(exercise.equipment === 'dumbbell')
+    figure.highlight(muscles ? exercise.primary : [], muscles ? exercise.secondary : [])
     invalidate()
-  }, [mannequin, exercise, muscles, invalidate])
+  }, [figure, exercise, muscles, invalidate])
 
   useFrame((_, delta) => {
     if (playing) seconds.current += Math.min(delta, 0.25) * speed
     const { pose, anchor } = samplePose(animation, seconds.current / SECONDS_PER_REP)
-    mannequin.setPose(pose, anchor)
+    figure?.setPose(pose, anchor)
   })
 
-  return <primitive object={mannequin.root} position-z={animation.shift ?? 0} />
+  if (!figure) return null
+  return <primitive object={figure.root} position-z={animation.shift ?? 0} />
 }
 
 function Lights() {
   const rig = useRef<Group>(null)
+  const { gl, scene, invalidate } = useThree()
+  // Soft light from all round, as in a studio.
+  useEffect(() => {
+    const generator = new PMREMGenerator(gl)
+    const room = new RoomEnvironment()
+    const { texture } = generator.fromScene(room, 0.04)
+    scene.environment = texture
+    scene.environmentIntensity = 0.35
+    invalidate()
+    return () => {
+      scene.environment = null
+      texture.dispose()
+      room.dispose()
+      generator.dispose()
+    }
+  }, [gl, scene, invalidate])
   // Turns with the camera, so the figure is lit the same from every side.
   useFrame(({ camera }) => {
     rig.current!.rotation.y = Math.atan2(camera.position.x, camera.position.z)
   })
   return (
     <>
-      <hemisphereLight args={[token('ink'), token('bg'), 1]} />
       <group ref={rig}>
-        <directionalLight position={[1.5, 2.5, 4]} intensity={1.7} />
+        <directionalLight position={[1.8, 2.6, 3.2]} intensity={2.1} />
         {/* Coloured rims from behind, teal and warm as in the design. */}
-        <directionalLight position={[-3, 2, -2]} intensity={3} color={token('accent')} />
-        <directionalLight position={[3, 1.5, -2]} intensity={2} color={token('muscle')} />
+        <directionalLight position={[-3, 2, -2]} intensity={3.2} color={token('accent')} />
+        <directionalLight position={[3, 1.5, -2.2]} intensity={2.4} color={token('muscle')} />
       </group>
       {/* Overhead and fixed, for the shadow on the floor. */}
       <directionalLight
         castShadow
-        position={[0.6, 4, 0.8]}
-        intensity={0.8}
+        position={[0.6, 4, 1.2]}
+        intensity={1}
         shadow-mapSize={[1024, 1024]}
         shadow-camera-left={-1.5}
         shadow-camera-right={1.5}
@@ -220,10 +288,10 @@ function Floor() {
   )
 }
 
-const TARGET_Y = 0.83
+const TARGET_Y = 0.86
 const ELEVATION = 1.45 // radians from straight up: just above eye level
-const VISIBLE_HEIGHT = 2.75
-const VISIBLE_WIDTH = 1.9
+const VISIBLE_HEIGHT = 2.62
+const VISIBLE_WIDTH = 2.1
 
 /** Drag to orbit; choosing a view glides the camera round to it. */
 function CameraRig({ view, onDrag }: { view: View | 'free'; onDrag: () => void }) {

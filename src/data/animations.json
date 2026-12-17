@@ -40,7 +40,7 @@
       { "at": 0, "pose": {} },
       {
         "at": 0.07,
-        "pose": { "hip.flex.L": 4, "knee.L": 4, "hip.flex.R": 14, "knee.R": 34 }
+        "pose": { "hip.flex.L": 4, "knee.L": 4, "hip.flex.R": 14, "knee.R": 34, "ankle.R": 8 }
       },
       {
         "at": 0.2,
@@ -72,7 +72,7 @@
       },
       {
         "at": 0.92,
-        "pose": { "hip.flex.L": 4, "knee.L": 4, "hip.flex.R": 14, "knee.R": 34 }
+        "pose": { "hip.flex.L": 4, "knee.L": 4, "hip.flex.R": 14, "knee.R": 34, "ankle.R": 8 }
       },
       { "at": 0.99, "pose": {} },
       { "at": 1, "pose": {} }

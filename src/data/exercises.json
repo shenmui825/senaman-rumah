@@ -17,8 +17,7 @@
       "Kekalkan siku rapat di sisi badan",
       "Jangan hayun badan untuk mengangkat dumbbell"
     ],
-    "animation": "bicep-curl",
-    "media": { "type": "image", "src": "img/exercise/bicep-curl.webp" }
+    "animation": "bicep-curl"
   },
   {
     "id": "hammer-curl",
@@ -362,8 +361,7 @@
       "Pastikan lutut depan selari dengan jari kaki dan badan tegak",
       "Turunkan lutut belakang dengan lembut tanpa menghentak lantai"
     ],
-    "animation": "backward-lunge",
-    "media": { "type": "image", "src": "img/exercise/backward-lunge.jpg" }
+    "animation": "backward-lunge"
   },
   {
     "id": "calf-raise",

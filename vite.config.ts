@@ -25,7 +25,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeManifestIcons: false, // globPatterns already covers them
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,jpg,jpeg,webp,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,jpeg,webp,woff2,bin}'],
         // Malay only needs the basic Latin subset.
         globIgnores: ['**/*-{cyrillic,greek,vietnamese,latin-ext,cyrillic-ext,greek-ext}-*'],
       },

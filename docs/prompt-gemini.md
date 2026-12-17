@@ -1,6 +1,7 @@
 # Prompt Gemini untuk gambar senaman
 
-Bicep Curl sudah siap. Fail ini mengandungi 32 senaman yang lain.
+Aplikasi kini menggunakan watak 3D. Prompt ini hanya perlu jika anda mahu gambar untuk sesuatu senaman.
+Gambar Bicep Curl yang sudah siap ada dalam `docs/exercise-pictures/`.
 
 1. Lampirkan gambar watak asal (lelaki berdiri tanpa dumbbell) pada **setiap** prompt, supaya muka dan bajunya kekal sama.
 2. Salin satu prompt dan hantar.
