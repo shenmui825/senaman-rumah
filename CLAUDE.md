@@ -95,7 +95,8 @@ react-three-fiber, vite-plugin-pwa. Charts are custom SVG. GitHub Actions -> Pag
   in `player.ts`. They do not need a voice on the device, and share the on/off button with the voice tips.
 - Voice tips use Web Speech and can be switched off. The user wants a Malay man: `chooseVoice` in `src/lib/speech.ts` takes
   Osman (Edge, needs internet) or Rizwan (Windows), else any Malay voice, else Indonesian, else the browser default.
-  The user uses Chrome, which has no man's voice, so other voices are lowered in pitch (`tone` in settings).
+  The user uses Chrome and wants a real man's voice, not a lowered one; lowering (`tone` in settings) is optional and off.
+  Mesolitica's Malay voice models state no licence, so they cannot be used for bundled recordings.
 
 ## Commands
 

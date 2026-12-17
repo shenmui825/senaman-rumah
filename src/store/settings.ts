@@ -45,7 +45,7 @@ export const useSettings = create<Settings>()(
       beeps: true,
       voice: true,
       muted: false,
-      tone: 'deep',
+      tone: 'normal',
       restSeconds: 0,
       readySeconds: READY_SECONDS,
       goalMinutes: 30,
