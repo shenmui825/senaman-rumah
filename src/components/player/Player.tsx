@@ -141,7 +141,12 @@ export function Player({ session, onMove, onClose }: Props) {
 
       <div className="relative min-h-40 flex-1 basis-40 overflow-hidden rounded-card border border-line bg-radial from-accent-soft to-bg short:col-start-1 short:row-span-full short:row-start-1 short:min-h-0">
         <div className="absolute inset-0">
-          <ExerciseMedia exercise={exercise} playing={running} cue={`${index}-${phase}`} />
+          <ExerciseMedia
+            exercise={exercise}
+            playing={running}
+            cue={`${index}-${phase}`}
+            swapped={secondSide}
+          />
         </div>
       </div>
 

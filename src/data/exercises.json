@@ -239,7 +239,7 @@
       "Condongkan siku kira-kira 45 darjah daripada badan",
       "Sentuh lantai dengan lembut, jangan hentak siku"
     ],
-    "animation": null
+    "animation": "floor-press"
   },
   {
     "id": "floor-fly",
@@ -259,7 +259,7 @@
       "Bayangkan anda sedang memeluk pokok besar",
       "Kekalkan sudut siku yang sama"
     ],
-    "animation": null
+    "animation": "floor-fly"
   },
   {
     "id": "squeeze-press",
@@ -279,7 +279,7 @@
       "Teruskan menekan dumbbell bersama-sama",
       "Bergerak perlahan untuk rasa otot dada bekerja"
     ],
-    "animation": null
+    "animation": "squeeze-press"
   },
   {
     "id": "weighted-crunch",
@@ -299,7 +299,7 @@
       "Angkat dengan otot perut, bukan leher",
       "Hembus nafas semasa naik"
     ],
-    "animation": null
+    "animation": "weighted-crunch"
   },
   {
     "id": "russian-twist",
@@ -320,7 +320,7 @@
       "Pusing dari pinggang, bukan sekadar menggerakkan tangan",
       "Kekalkan dada terbuka"
     ],
-    "animation": null
+    "animation": "russian-twist"
   },
   {
     "id": "goblet-squat",
@@ -401,7 +401,7 @@
       "Rapatkan siku ke rusuk",
       "Letakkan lutut di lantai jika terlalu sukar"
     ],
-    "animation": null
+    "animation": "close-grip-push-up"
   },
   {
     "id": "plank-up-down",
@@ -422,7 +422,7 @@
       "Buka kaki sedikit supaya lebih stabil",
       "Elakkan pinggul bergoyang ke kiri dan kanan"
     ],
-    "animation": null
+    "animation": "plank-up-down"
   },
   {
     "id": "pike-push-up",
@@ -442,7 +442,7 @@
       "Kekalkan pinggul tinggi sepanjang pergerakan",
       "Turun perlahan-lahan untuk melindungi kepala"
     ],
-    "animation": null
+    "animation": "pike-push-up"
   },
   {
     "id": "shoulder-tap",
@@ -463,7 +463,7 @@
       "Pastikan pinggul tidak bergoyang",
       "Bergerak perlahan, bukan laju"
     ],
-    "animation": null
+    "animation": "shoulder-tap"
   },
   {
     "id": "superman",
@@ -483,7 +483,7 @@
       "Pandang ke lantai supaya leher tidak tegang",
       "Angkat secara sederhana, tidak perlu terlalu tinggi"
     ],
-    "animation": null
+    "animation": "superman"
   },
   {
     "id": "reverse-snow-angel",
@@ -503,7 +503,7 @@
       "Jangan biarkan tangan menyentuh lantai",
       "Rapatkan tulang belikat"
     ],
-    "animation": null
+    "animation": "reverse-snow-angel"
   },
   {
     "id": "push-up",
@@ -523,7 +523,7 @@
       "Luruskan badan dari kepala hingga tumit",
       "Letakkan lutut di lantai jika terlalu sukar"
     ],
-    "animation": null
+    "animation": "push-up"
   },
   {
     "id": "wide-push-up",
@@ -543,7 +543,7 @@
       "Ketatkan perut supaya pinggang tidak jatuh",
       "Turun dengan terkawal"
     ],
-    "animation": null
+    "animation": "wide-push-up"
   },
   {
     "id": "plank",
@@ -563,7 +563,7 @@
       "Jangan biarkan pinggul jatuh atau terlalu tinggi",
       "Teruskan bernafas, jangan tahan nafas"
     ],
-    "animation": null
+    "animation": "plank"
   },
   {
     "id": "bicycle-crunch",
@@ -584,7 +584,7 @@
       "Jangan tarik leher dengan tangan",
       "Pusingkan bahu, bukan siku sahaja"
     ],
-    "animation": null
+    "animation": "bicycle-crunch"
   },
   {
     "id": "side-plank",
@@ -606,7 +606,7 @@
       "Tolak lantai dengan lengan bawah",
       "Bengkokkan lutut bawah jika terlalu sukar"
     ],
-    "animation": null
+    "animation": "side-plank"
   },
   {
     "id": "bodyweight-squat",
@@ -646,7 +646,7 @@
       "Ketatkan punggung di bahagian atas",
       "Jangan melentikkan pinggang"
     ],
-    "animation": null
+    "animation": "glute-bridge"
   },
   {
     "id": "side-lunge",

@@ -55,7 +55,7 @@ for (const equipment of Object.keys(EQUIPMENT))
 for (const [key, a] of Object.entries(animations)) {
   const fail = (message: string) => errors.push(`animation ${key}: ${message}`)
   if (!['front', 'side', 'back'].includes(a.view)) fail('"view" must be front, side or back')
-  if (a.anchor && !['L', 'R', 'feet', 'toes'].includes(a.anchor)) fail(`unknown anchor "${a.anchor}"`)
+  if (a.anchor && !['L', 'R', 'feet', 'toes', 'shoulders'].includes(a.anchor)) fail(`unknown anchor "${a.anchor}"`)
   const times = a.keyframes.map((k) => k.at)
   if (times[0] !== 0 || times.at(-1) !== 1) fail('keyframes must run from 0 to 1')
   if (times.some((t, i) => i && t <= times[i - 1])) fail('keyframes must be in order')

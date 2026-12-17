@@ -21,7 +21,7 @@ import { Mannequin } from '../../three/mannequin'
 import { samplePose, type View } from '../../three/pose'
 import { MuscleIcon } from '../icons'
 
-type Props = { exercise: Exercise; playing: boolean; cue: string }
+type Props = { exercise: Exercise; playing: boolean; cue: string; swapped?: boolean }
 
 const VIEWS: { id: View; label: string; azimuth: number }[] = [
   { id: 'front', label: 'Depan', azimuth: 0 },
@@ -82,7 +82,7 @@ function useFigure() {
   return figure
 }
 
-export default function Viewer3D({ exercise, playing, cue }: Props) {
+export default function Viewer3D({ exercise, playing, cue, swapped }: Props) {
   const animation = getAnimation(exercise.animation)
   // The user's own choice of view; null follows what suits the exercise.
   const [chosen, setChosen] = useState<View | 'free' | null>(null)
@@ -106,12 +106,18 @@ export default function Viewer3D({ exercise, playing, cue }: Props) {
           exercise={exercise}
           playing={playing}
           cue={cue}
+          swapped={swapped}
           speed={speed}
           muscles={muscles}
         />
         <Lights />
         <Floor />
-        <CameraRig view={view} height={animation.height ?? VISIBLE_HEIGHT} onDrag={() => setChosen('free')} />
+        <CameraRig
+          view={view}
+          height={animation.height ?? VISIBLE_HEIGHT}
+          width={animation.width ?? VISIBLE_WIDTH}
+          onDrag={() => setChosen('free')}
+        />
       </Canvas>
 
       <div className="pointer-events-none absolute inset-x-2 top-1 flex justify-between gap-1.5">
@@ -196,7 +202,7 @@ function Choice({ active, onClick, children }: ChoiceProps) {
 
 type FigureProps = Props & { speed: number; muscles: boolean }
 
-function Figure({ exercise, playing, cue, speed, muscles }: FigureProps) {
+function Figure({ exercise, playing, cue, swapped, speed, muscles }: FigureProps) {
   const invalidate = useThree((s) => s.invalidate)
   const animation = getAnimation(exercise.animation)
   const seconds = useRef(0)
@@ -217,7 +223,7 @@ function Figure({ exercise, playing, cue, speed, muscles }: FigureProps) {
 
   useFrame((_, delta) => {
     if (playing) seconds.current += Math.min(delta, 0.25) * speed
-    const { pose, anchor } = samplePose(animation, seconds.current / SECONDS_PER_REP)
+    const { pose, anchor } = samplePose(animation, seconds.current / SECONDS_PER_REP, swapped)
     figure?.setPose(pose, anchor)
   })
 
@@ -288,16 +294,15 @@ function Floor() {
   )
 }
 
-const ELEVATION = 1.45 // radians from straight up: just above eye level
 /** Metres from the bottom of the frame up to the floor, at the figure. */
 const BELOW_FLOOR = 0.45
 const VISIBLE_HEIGHT = 2.62
 const VISIBLE_WIDTH = 2.1
 
-type RigProps = { view: View | 'free'; height: number; onDrag: () => void }
+type RigProps = { view: View | 'free'; height: number; width: number; onDrag: () => void }
 
 /** Drag to orbit; choosing a view glides the camera round to it. */
-function CameraRig({ view, height, onDrag }: RigProps) {
+function CameraRig({ view, height, width, onDrag }: RigProps) {
   const { camera, gl, size, invalidate } = useThree()
   const gliding = useRef(true)
   const onDragRef = useRef(onDrag)
@@ -336,8 +341,9 @@ function CameraRig({ view, height, onDrag }: RigProps) {
   }, [view, invalidate])
 
   // Far enough back to fit the figure, whichever way round the frame is.
+  const elevation = height < 2 ? 1.28 : 1.45 // radians from straight up: 1.45 is just above eye level
   const halfFov = Math.tan(MathUtils.degToRad(28 / 2))
-  const distance = Math.max(height, VISIBLE_WIDTH / (size.width / size.height)) / 2 / halfFov
+  const distance = Math.max(height, width / (size.width / size.height)) / 2 / halfFov
 
   useFrame((_, delta) => {
     controls.target.y = height / 2 - BELOW_FLOOR
@@ -350,8 +356,8 @@ function CameraRig({ view, height, onDrag }: RigProps) {
       const turn = MathUtils.euclideanModulo(goal - azimuth + Math.PI, Math.PI * 2) - Math.PI
       const step = 1 - Math.exp(-7 * Math.min(delta, 0.1))
       azimuth += turn * step
-      polar += (ELEVATION - polar) * step
-      if (Math.abs(turn) < 0.002 && Math.abs(ELEVATION - polar) < 0.002) gliding.current = false
+      polar += (elevation - polar) * step
+      if (Math.abs(turn) < 0.002 && Math.abs(elevation - polar) < 0.002) gliding.current = false
       else invalidate()
     }
     offset.setFromSphericalCoords(distance, polar, azimuth)

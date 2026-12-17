@@ -21,6 +21,7 @@ import {
 } from 'three'
 import type { Muscle } from '../data/catalog'
 import { carry, lowestContact, placeOnFloor, type Frame } from './placement'
+import type { Limb } from './limbs'
 import type { Anchor, Pose, Side } from './pose'
 
 // A realistic man, about 1.77 m tall, who faces +z with his left on +x. The model file is made by
@@ -163,6 +164,10 @@ export class Human {
       body: this.body,
       contacts: this.contacts,
       legs: { L: this.leg('l', 1), R: this.leg('r', -1) },
+      arms: {
+        L: this.chain('l', ['upperarm', 'lowerarm', 'hand']),
+        R: this.chain('r', ['upperarm', 'lowerarm', 'hand']),
+      },
     }
     this.setDumbbells(2)
     // The eyebrows are a transparent card, so they need their texture.
@@ -255,25 +260,38 @@ export class Human {
       this.bones[bone].add(marker)
       this.contacts.push(marker)
     }
+    mark('pelvis', 0, 0, 0.12)
+    mark('pelvis', 0, -0.03, -0.14)
+    mark('pelvis', 0, -0.12, -0.07)
     mark('head', 0, 0.1, 0.13)
     mark('head', 0, 0.1, -0.1)
     mark('spine_03', 0, 0.05, 0.15)
     mark('spine_03', 0, 0.05, -0.12)
-    for (const { s } of SIDES) {
+    for (const { s, sign } of SIDES) {
       const sole = this.soleHeight - this.heads[`foot_${s}`].y
       const ball = this.heads[`ball_${s}`]
       mark(`ball_${s}`, 0, this.soleHeight - ball.y, 0.17 - ball.z + this.heads[`foot_${s}`].z)
       mark(`foot_${s}`, 0, sole, -0.04)
+      mark(`foot_${s}`, 0.045 * sign, sole + 0.03, 0.06)
       mark(`calf_${s}`, 0, 0, 0.06)
+      mark(`lowerarm_${s}`, 0, 0, 0)
       const { x, y, z } = this.heads[`middle_01_${s}`].clone().sub(this.heads[`hand_${s}`])
       mark(`hand_${s}`, x, y, z)
     }
   }
 
+  private chain(s: string, names: [string, string, string]) {
+    return names.map((name) => ({
+      object: this.bones[`${name}_${s}`],
+      zero: this.zero[`${name}_${s}`],
+    })) as unknown as Limb
+  }
+
   private leg(s: string, sign: 1 | -1) {
     const [hip, knee, ankle, toe] = ['thigh', 'calf', 'foot', 'ball'].map((b) => this.bones[`${b}_${s}`])
     const height = (bone: string) => this.heads[`${bone}_${s}`].y - this.soleHeight
-    return { sign, hip, knee, ankle, toe, ankleHeight: height('foot'), toeHeight: height('ball') }
+    const limb = this.chain(s, ['thigh', 'calf', 'foot'])
+    return { sign, hip, knee, ankle, limb, toe, ankleHeight: height('foot'), toeHeight: height('ball') }
   }
 
   private buildDumbbell() {
@@ -346,7 +364,7 @@ export class Human {
     const rotation = (x: number, y: number, z: number, order: 'XYZ' | 'ZXY' = 'XYZ') =>
       new Quaternion().setFromEuler(euler.set(x, y, z, order))
 
-    this.body.rotation.x = angle('root.pitch')
+    this.body.rotation.set(angle('root.pitch'), 0, -angle('root.roll'))
     // The bend is shared by the joints, for a rounder back.
     for (const bone of ['spine_01', 'spine_02', 'spine_03'])
       this.turn(
@@ -387,17 +405,18 @@ export class Human {
       this.turn(`calf_${s}`, turnBy(X, angle(`knee.${side}`)))
       this.turn(`foot_${s}`, turnBy(X, -angle(`ankle.${side}`)))
       this.turn(`ball_${s}`, new Quaternion())
-      this.curlFingers(s, sign)
+      this.curlFingers(s, sign, 1 - (pose[`hand.flat.${side}`] ?? 0))
     }
     placeOnFloor(this.frame, pose, anchor)
     carry(this.single, this.dumbbells, this.bones.spine_03)
   }
 
-  private curlFingers(s: string, sign: number) {
+  /** Closes the hand round what it holds; `amount` 0 leaves it flat. */
+  private curlFingers(s: string, sign: number, amount: number) {
     const curl = [[16, 22, 14], [30, 40, 25], [62, 78, 45]][this.holding]
     curl.forEach((degrees, i) => {
       for (const finger of FINGERS)
-        this.turn(`${finger}_0${i + 1}_${s}`, turnBy(Z, -rad(degrees) * sign))
+        this.turn(`${finger}_0${i + 1}_${s}`, turnBy(Z, -rad(degrees) * sign * amount))
     })
     const thumb = this.holding / 2
     this.turn(

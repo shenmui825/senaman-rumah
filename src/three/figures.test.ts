@@ -23,6 +23,9 @@ describe('samplePose', () => {
     expect(samplePose(lunge, 1.5).pose['knee.R']).toBe(85)
     expect(samplePose(lunge, 1.5).anchor).toBe('R')
     expect(samplePose(getAnimation('bicep-curl'), 1.45).pose['elbow.L']).toBe(138)
+    const plank = getAnimation('side-plank')
+    expect(samplePose(plank, 1).pose['elbow.L']).toBe(90)
+    expect(samplePose(plank, 1, true).pose['elbow.R']).toBe(90)
   })
 })
 
@@ -62,6 +65,55 @@ describe.each(figures)('%s', (_, figure) => {
       const low = figure.positionOf('ankle.L').y
       show(figure, 'calf-raise', 0.45)
       expect(figure.positionOf('ankle.L').y - low).toBeGreaterThan(0.05)
+    })
+  })
+
+  describe('floor exercises', () => {
+    const ankles = ['ankle.L', 'ankle.R'] as const
+    const wrists = ['wrist.L', 'wrist.R'] as const
+    it.each([
+      ['push-up', wrists],
+      ['wide-push-up', wrists],
+      ['close-grip-push-up', wrists],
+      ['pike-push-up', wrists],
+      ['plank', wrists],
+      ['glute-bridge', [...wrists, ...ankles]],
+      ['floor-press', ankles],
+      ['floor-fly', ankles],
+      ['squeeze-press', ankles],
+      ['weighted-crunch', ankles],
+      ['russian-twist', ankles],
+    ] as const)('%s keeps its hands or feet in place', (key, joints) => {
+      show(figure, key, 0)
+      const start = joints.map((j) => figure.positionOf(j))
+      for (let i = 0; i <= 50; i++) {
+        show(figure, key, i / 50)
+        joints.forEach((j, n) =>
+          expect(figure.positionOf(j).distanceTo(start[n]), `${j} at ${i}`).toBeLessThan(0.02),
+        )
+      }
+    })
+
+    it.each(['push-up', 'plank'])('%s keeps the body straight', (key) => {
+      for (const at of [0, 0.45]) {
+        show(figure, key, at)
+        const [shoulder, hip, ankle] = (['shoulder.L', 'hip.L', 'ankle.L'] as const).map((j) =>
+          figure.positionOf(j).setX(0),
+        )
+        const bend = shoulder.sub(hip).angleTo(hip.clone().sub(ankle))
+        expect(bend).toBeLessThan(0.1)
+      }
+    })
+
+    it.each([
+      ['plank', 0],
+      ['side-plank', 0],
+      ['floor-press', 0.45],
+      ['plank-up-down', 0.48],
+    ])('%s has the elbow on the floor', (key, at) => {
+      show(figure, key, at)
+      expect(figure.positionOf('elbow.L').y).toBeGreaterThan(0.01)
+      expect(figure.positionOf('elbow.L').y).toBeLessThan(0.1)
     })
   })
 

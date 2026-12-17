@@ -38,42 +38,12 @@
     "base": { "shoulder.abduct": 9, "shoulder.flex": 3, "elbow": 8 },
     "keyframes": [
       { "at": 0, "pose": {} },
-      {
-        "at": 0.07,
-        "pose": { "hip.flex.L": 4, "knee.L": 4, "hip.flex.R": 14, "knee.R": 34, "ankle.R": 8 }
-      },
-      {
-        "at": 0.2,
-        "pose": {
-          "hip.flex.L": 28, "knee.L": 30,
-          "hip.flex.R": 2, "knee.R": 62, "ankle.R": 5
-        }
-      },
-      {
-        "at": 0.45,
-        "pose": {
-          "hip.flex.L": 85, "knee.L": 85,
-          "hip.flex.R": -10, "knee.R": 90, "ankle.R": 25
-        }
-      },
-      {
-        "at": 0.55,
-        "pose": {
-          "hip.flex.L": 85, "knee.L": 85,
-          "hip.flex.R": -10, "knee.R": 90, "ankle.R": 25
-        }
-      },
-      {
-        "at": 0.8,
-        "pose": {
-          "hip.flex.L": 28, "knee.L": 30,
-          "hip.flex.R": 2, "knee.R": 62, "ankle.R": 5
-        }
-      },
-      {
-        "at": 0.92,
-        "pose": { "hip.flex.L": 4, "knee.L": 4, "hip.flex.R": 14, "knee.R": 34, "ankle.R": 8 }
-      },
+      { "at": 0.07, "pose": { "hip.flex.L": 4, "knee.L": 4, "hip.flex.R": 14, "knee.R": 34, "ankle.R": 8 } },
+      { "at": 0.2, "pose": { "hip.flex.L": 28, "knee.L": 30, "hip.flex.R": 2, "knee.R": 62, "ankle.R": 5 } },
+      { "at": 0.45, "pose": { "hip.flex.L": 85, "knee.L": 85, "hip.flex.R": -10, "knee.R": 90, "ankle.R": 25 } },
+      { "at": 0.55, "pose": { "hip.flex.L": 85, "knee.L": 85, "hip.flex.R": -10, "knee.R": 90, "ankle.R": 25 } },
+      { "at": 0.8, "pose": { "hip.flex.L": 28, "knee.L": 30, "hip.flex.R": 2, "knee.R": 62, "ankle.R": 5 } },
+      { "at": 0.92, "pose": { "hip.flex.L": 4, "knee.L": 4, "hip.flex.R": 14, "knee.R": 34, "ankle.R": 8 } },
       { "at": 0.99, "pose": {} },
       { "at": 1, "pose": {} }
     ]
@@ -148,6 +118,232 @@
       { "at": 0.4, "pose": { "root.pitch": 18, "spine.flex": 6, "neck.flex": -14, "hip.flex": 106, "knee": 112, "shoulder.flex": 10 } },
       { "at": 0.5, "pose": { "root.pitch": 18, "spine.flex": 6, "neck.flex": -14, "hip.flex": 106, "knee": 112, "shoulder.flex": 10 } },
       { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "push-up": {
+    "view": "side",
+    "height": 1.5,
+    "shift": -0.9,
+    "anchor": "toes",
+    "base": { "root.pitch": 71.5, "ankle": 10, "neck.flex": -3, "hand.x": 0.29, "hand.z": 1.43, "hand.y": 0.045, "hand.flat": 1, "elbow.out": 45 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "root.pitch": 86, "neck.flex": -8 } },
+      { "at": 0.5, "pose": { "root.pitch": 86, "neck.flex": -8 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "wide-push-up": {
+    "view": "side",
+    "height": 1.5,
+    "shift": -0.9,
+    "anchor": "toes",
+    "base": { "root.pitch": 74.5, "ankle": 10, "neck.flex": -3, "hand.x": 0.44, "hand.z": 1.43, "hand.y": 0.045, "hand.flat": 1, "hand.turn": 20, "elbow.out": 70 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "root.pitch": 86, "neck.flex": -8 } },
+      { "at": 0.5, "pose": { "root.pitch": 86, "neck.flex": -8 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "close-grip-push-up": {
+    "view": "side",
+    "height": 1.5,
+    "shift": -0.9,
+    "anchor": "toes",
+    "base": { "root.pitch": 71.5, "ankle": 10, "neck.flex": -3, "hand.x": 0.18, "hand.z": 1.43, "hand.y": 0.045, "hand.flat": 1, "elbow.out": 8 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "root.pitch": 85, "neck.flex": -8 } },
+      { "at": 0.5, "pose": { "root.pitch": 85, "neck.flex": -8 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "pike-push-up": {
+    "view": "side",
+    "height": 1.5,
+    "shift": -0.65,
+    "anchor": "toes",
+    "base": { "root.pitch": 130, "hip.flex": 90, "ankle": 14, "neck.flex": 0, "hand.x": 0.27, "hand.z": 1.24, "hand.y": 0.045, "hand.flat": 1, "elbow.out": 45 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "root.pitch": 141, "hip.flex": 93, "neck.flex": -6 } },
+      { "at": 0.5, "pose": { "root.pitch": 141, "hip.flex": 93, "neck.flex": -6 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "shoulder-tap": {
+    "view": "side",
+    "height": 1.5,
+    "shift": -0.9,
+    "anchor": "toes",
+    "alternate": true,
+    "base": { "root.pitch": 71.5, "ankle": 10, "hip.abduct": 9, "neck.flex": -3, "hand.x": 0.24, "hand.z": 1.43, "hand.y": 0.045, "hand.flat": 1, "elbow.out": 40 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.35, "pose": { "hand.x.L": -0.12, "hand.y.L": 0.49, "hand.z.L": 1.42, "hand.flat.L": 0, "spine.twist": -4 } },
+      { "at": 0.55, "pose": { "hand.x.L": -0.12, "hand.y.L": 0.49, "hand.z.L": 1.42, "hand.flat.L": 0, "spine.twist": -4 } },
+      { "at": 0.9, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "plank": {
+    "view": "side",
+    "height": 1.5,
+    "shift": -1,
+    "anchor": "toes",
+    "base": { "root.pitch": 83, "ankle": 10, "neck.flex": -3, "hand.x": 0.2, "hand.z": 1.74, "hand.y": 0.045, "hand.flat": 1, "elbow.out": 5 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.5, "pose": { "spine.flex": -2 } },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "plank-up-down": {
+    "view": "side",
+    "height": 1.5,
+    "shift": -1,
+    "anchor": "toes",
+    "alternate": true,
+    "base": { "root.pitch": 71.5, "ankle": 10, "hip.abduct": 9, "neck.flex": -3, "hand.x": 0.22, "hand.z": 1.43, "hand.y": 0.045, "hand.flat": 1, "elbow.out": 20 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.22, "pose": { "root.pitch": 79, "spine.twist": 20, "hand.z.L": 1.72, "elbow.out.L": 10 } },
+      { "at": 0.42, "pose": { "root.pitch": 83, "hand.z.L": 1.72, "elbow.out.L": 10, "hand.z.R": 1.72, "elbow.out.R": 10 } },
+      { "at": 0.54, "pose": { "root.pitch": 83, "hand.z.L": 1.72, "elbow.out.L": 10, "hand.z.R": 1.72, "elbow.out.R": 10 } },
+      { "at": 0.74, "pose": { "root.pitch": 79, "spine.twist": -20, "hand.z.R": 1.72, "elbow.out.R": 10 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "superman": {
+    "view": "side",
+    "height": 1.5,
+    "width": 2.5,
+    "base": { "root.pitch": 90, "neck.flex": -8, "ankle": -55, "shoulder.flex": 168, "shoulder.abduct": 8, "wrist.rotate": -80 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.35, "pose": { "spine.flex": -22, "neck.flex": -4, "hip.flex": -10, "shoulder.flex": 172 } },
+      { "at": 0.6, "pose": { "spine.flex": -22, "neck.flex": -4, "hip.flex": -10, "shoulder.flex": 172 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "reverse-snow-angel": {
+    "view": "back",
+    "height": 1.5,
+    "width": 2.5,
+    "base": { "root.pitch": 90, "spine.flex": -14, "neck.flex": -4, "ankle": -55, "shoulder.abduct": 12, "shoulder.flex": -8, "elbow": 4, "wrist.rotate": 85 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.45, "pose": { "shoulder.abduct": 150, "shoulder.flex": -4 } },
+      { "at": 0.5, "pose": { "shoulder.abduct": 150, "shoulder.flex": -4 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "glute-bridge": {
+    "view": "side",
+    "height": 1.5,
+    "anchor": "shoulders",
+    "base": { "root.pitch": -90, "neck.flex": -15, "foot.x": 0.15, "foot.y": 0, "foot.z": 0.45, "foot.turn": 6, "hand.x": 0.32, "hand.y": 0.045, "hand.z": 0.04, "hand.flat": 1, "elbow.out": 60 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.35, "pose": { "root.pitch": -119, "neck.flex": 13 } },
+      { "at": 0.55, "pose": { "root.pitch": -119, "neck.flex": 13 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "floor-press": {
+    "view": "side",
+    "height": 1.5,
+    "base": { "root.pitch": -90, "neck.flex": -15, "foot.x": 0.15, "foot.y": 0, "foot.z": 0.45, "foot.turn": 6, "hand.x": 0.24, "hand.y": 0.68, "hand.z": -0.44, "hand.grip": 80, "elbow.out": 52 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "hand.x": 0.42, "hand.y": 0.315, "hand.z": -0.33 } },
+      { "at": 0.5, "pose": { "hand.x": 0.42, "hand.y": 0.315, "hand.z": -0.33 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "floor-fly": {
+    "view": "back",
+    "height": 1.5,
+    "base": { "root.pitch": -90, "neck.flex": -15, "foot.x": 0.15, "foot.y": 0, "foot.z": 0.45, "foot.turn": 6, "shoulder.abduct": 78, "shoulder.flex": 82, "elbow": 22, "wrist.rotate": 80 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "shoulder.flex": -22 } },
+      { "at": 0.5, "pose": { "shoulder.flex": -22 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "squeeze-press": {
+    "view": "side",
+    "height": 1.5,
+    "base": { "root.pitch": -90, "neck.flex": -15, "foot.x": 0.15, "foot.y": 0, "foot.z": 0.45, "foot.turn": 6, "hand.x": 0.085, "hand.y": 0.4, "hand.z": -0.36, "hand.grip": 0, "elbow.out": 35 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "hand.y": 0.66, "hand.z": -0.42 } },
+      { "at": 0.5, "pose": { "hand.y": 0.66, "hand.z": -0.42 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "weighted-crunch": {
+    "view": "side",
+    "height": 1.5,
+    "dumbbells": 1,
+    "base": { "root.pitch": -90, "neck.flex": -15, "foot.x": 0.15, "foot.y": 0, "foot.z": 0.45, "foot.turn": 6, "shoulder.flex": 8, "shoulder.abduct": 14, "shoulder.rotate": -32, "elbow": 129, "wrist.rotate": -7 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "spine.flex": 45, "neck.flex": 12 } },
+      { "at": 0.5, "pose": { "spine.flex": 45, "neck.flex": 12 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "russian-twist": {
+    "view": "front",
+    "height": 1.8,
+    "shift": -0.3,
+    "alternate": true,
+    "dumbbells": 1,
+    "base": { "root.pitch": -42, "spine.flex": 16, "neck.flex": 14, "foot.x": 0.15, "foot.y": 0, "foot.z": 0.62, "foot.turn": 6, "shoulder.flex": 14, "shoulder.abduct": 14, "shoulder.rotate": -32, "elbow": 112, "wrist.rotate": -7 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "spine.twist": 48, "neck.flex": 10 } },
+      { "at": 0.5, "pose": { "spine.twist": 48, "neck.flex": 10 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "bicycle-crunch": {
+    "view": "side",
+    "height": 1.5,
+    "alternate": true,
+    "base": { "root.pitch": -90, "spine.flex": 34, "neck.flex": 14, "hip.flex": 88, "knee": 90, "ankle": -15, "shoulder.abduct": 139, "shoulder.flex": 11, "elbow": 132, "shoulder.rotate": 108, "wrist.rotate": 6 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "spine.twist": 34, "hip.flex.R": 30, "knee.R": 12, "hip.flex.L": 112, "knee.L": 112 } },
+      { "at": 0.5, "pose": { "spine.twist": 34, "hip.flex.R": 30, "knee.R": 12, "hip.flex.L": 112, "knee.L": 112 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "side-plank": {
+    "view": "front",
+    "height": 1.5,
+    "base": { "root.roll": 74.8, "shoulder.abduct.L": 74.8, "elbow.L": 90, "shoulder.abduct.R": 9, "elbow.R": 6, "hip.abduct.R": -9, "neck.flex": 0 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.5, "pose": { "spine.flex": -2, "shoulder.abduct.R": 11 } },
       { "at": 1, "pose": {} }
     ]
   }

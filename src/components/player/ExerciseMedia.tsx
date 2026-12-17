@@ -12,10 +12,12 @@ type Props = {
   playing: boolean
   /** Changing this starts the movement again from the beginning. */
   cue: string
+  /** Show the other side, for exercises that finish one side first. */
+  swapped?: boolean
 }
 
 /** Shows whatever media the exercise has. */
-export function ExerciseMedia({ exercise, playing, cue }: Props) {
+export function ExerciseMedia({ exercise, playing, cue, swapped }: Props) {
   const media = exercise.media ?? { type: '3d' }
   switch (media.type) {
     case 'image':
@@ -30,7 +32,7 @@ export function ExerciseMedia({ exercise, playing, cue }: Props) {
         />
       )
     case '3d':
-      return <Mannequin exercise={exercise} playing={playing} cue={cue} />
+      return <Mannequin exercise={exercise} playing={playing} cue={cue} swapped={swapped} />
   }
 }
 

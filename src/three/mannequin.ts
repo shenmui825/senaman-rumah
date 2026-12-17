@@ -6,11 +6,13 @@ import {
   MathUtils,
   Mesh,
   MeshStandardMaterial,
+  Quaternion,
   SphereGeometry,
   Vector3,
 } from 'three'
 import type { Muscle } from '../data/catalog'
 import { carry, lowestContact, placeOnFloor, type Frame } from './placement'
+import type { Limb } from './limbs'
 import type { Anchor, Pose, Side } from './pose'
 
 // A stylised figure built only from primitives, about 1.75 m tall. It faces +z, its left is +x.
@@ -57,7 +59,13 @@ export class Mannequin {
     this.build()
     this.buildDumbbell(this.single)
     this.body.add(this.single)
-    this.frame = { root: this.root, body: this.body, contacts: this.contacts, legs: { L: this.leg('L'), R: this.leg('R') } }
+    this.frame = {
+      root: this.root,
+      body: this.body,
+      contacts: this.contacts,
+      legs: { L: this.leg('L'), R: this.leg('R') },
+      arms: { L: this.chain('L', ['shoulder', 'elbow', 'wrist']), R: this.chain('R', ['shoulder', 'elbow', 'wrist']) },
+    }
     this.setDumbbells(2)
   }
 
@@ -103,6 +111,7 @@ export class Mannequin {
     marker.position.set(...at)
     parent.add(marker)
     this.contacts.push(marker)
+    return marker
   }
 
   private build() {
@@ -117,6 +126,9 @@ export class Mannequin {
     const neck = this.joint('neck', chest, [0, 0.25, 0])
     this.limb(neck, 0.047, -0.07, 0.04)
     this.blob(neck, [0, 0.165, 0.012], [0.082, 0.112, 0.097])
+    this.contact(body, [0, -0.01, 0.1])
+    this.contact(body, [0, -0.045, -0.135])
+    this.contact(body, [0, -0.11, -0.07])
     this.contact(neck, [0, 0.165, 0.1])
     this.contact(neck, [0, 0.165, -0.09])
     this.contact(chest, [0, 0.1, 0.12])
@@ -144,6 +156,7 @@ export class Mannequin {
       const elbow = this.joint(`elbow.${side}`, shoulder, [0, -0.29, 0])
       this.limb(elbow, 0.029, 0, 0.24)
       this.blob(elbow, [0, 0, 0], [0.036, 0.036, 0.036])
+      this.contact(elbow, [0, -0.036, -0.01])
       this.blob(elbow, [0, -0.085, 0.002], [0.04, 0.095, 0.039], m('forearm'))
 
       const wrist = this.joint(`wrist.${side}`, elbow, [0, -0.25, 0])
@@ -169,15 +182,23 @@ export class Mannequin {
       shoe.rotation.x = Math.PI / 2
       shoe.position.set(0, -0.034, 0.058)
       shoe.scale.x = 1.15
-      this.contact(ankle, [0, -0.07, 0.135])
+      this.contact(ankle, [0, -0.07, 0.135]).name = 'toe'
       this.contact(ankle, [0, -0.07, -0.02])
+      this.contact(ankle, [0.04 * s, -0.04, 0.05])
     }
+  }
+
+  private chain(side: Side, names: [SideJoint, SideJoint, SideJoint]) {
+    return names.map((name) => ({
+      object: this.joints[`${name}.${side}`],
+      zero: new Quaternion(),
+    })) as unknown as Limb
   }
 
   private leg(side: Side) {
     const [hip, knee, ankle] = (['hip', 'knee', 'ankle'] as const).map((j) => this.joints[`${j}.${side}`])
     const sign: 1 | -1 = side === 'L' ? 1 : -1
-    return { sign, hip, knee, ankle, toe: ankle.children.at(-2)!, ankleHeight: 0.07, toeHeight: 0 }
+    return { sign, hip, knee, ankle, limb: this.chain(side, ['hip', 'knee', 'ankle']), toe: ankle.getObjectByName('toe')!, ankleHeight: 0.07, toeHeight: 0 }
   }
 
   private addDumbbell(wrist: Group) {
@@ -220,7 +241,7 @@ export class Mannequin {
     const { joints, body } = this
     const planted = anchor === 'feet' // placeOnFloor spreads the legs
 
-    body.rotation.x = angle('root.pitch')
+    body.rotation.set(angle('root.pitch'), 0, -angle('root.roll'))
     // The bend is shared by two joints, for a rounder back.
     for (const part of [joints.spine, joints.chest])
       part.rotation.set(

@@ -1,5 +1,6 @@
 import { MathUtils, Quaternion, Vector3, type Object3D } from 'three'
-import type { Anchor, Pose } from './pose'
+import { footIsPlaced, handIsPlaced, placeLimbs, type Limb } from './limbs'
+import type { Anchor, Pose, Side } from './pose'
 
 // Where a posed figure stands. Shared by both figures, whose joints hang from `body`.
 
@@ -8,6 +9,8 @@ export type Leg = {
   hip: Object3D
   knee: Object3D
   ankle: Object3D
+  /** The same three, for placing the foot. */
+  limb: Limb
   /** The ball of the foot: a joint that can bend, or just a marker. */
   toe: Object3D
   /** Height of the ankle and the toe when the foot is flat on the floor. */
@@ -17,13 +20,16 @@ export type Leg = {
 export type Frame = {
   root: Object3D
   body: Object3D
-  legs: { L: Leg; R: Leg }
+  legs: Record<Side, Leg>
+  arms: Record<Side, Limb>
   /** Points that may touch the floor. */
   contacts: Object3D[]
 }
 
 const UP = new Vector3(0, 1, 0)
 const FORWARD = new Vector3(0, 0, 1)
+const SIDES = ['L', 'R'] as const
+const SHOULDERS_TO_HIPS = 0.49
 
 /** Turns a joint to face straight ahead and level, or `yaw` radians to the left of that. */
 function level(joint: Object3D, yaw = 0) {
@@ -31,15 +37,28 @@ function level(joint: Object3D, yaw = 0) {
   joint.quaternion.copy(parent.invert()).multiply(new Quaternion().setFromAxisAngle(UP, yaw))
 }
 
-export function lowestContact({ root, contacts }: Frame) {
+export function lowestContact({ root, contacts }: Frame, counts = (_: Object3D) => true) {
   const p = new Vector3()
-  return Math.min(...contacts.map((c) => root.worldToLocal(c.getWorldPosition(p)).y))
+  return Math.min(...contacts.filter(counts).map((c) => root.worldToLocal(c.getWorldPosition(p)).y))
+}
+
+function isPartOf(object: Object3D, ancestor: Object3D) {
+  for (let o: Object3D | null = object; o; o = o.parent) if (o === ancestor) return true
+  return false
 }
 
 export function placeOnFloor(frame: Frame, pose: Pose, anchor?: Anchor) {
-  const { root, body, legs } = frame
+  const { root, body, legs, arms } = frame
   const at = (o: Object3D) => root.worldToLocal(o.getWorldPosition(new Vector3()))
+  const middle = (a: Object3D, b: Object3D) => at(a).add(at(b)).multiplyScalar(0.5)
+  const hips = () => middle(legs.L.hip, legs.R.hip)
+  const shoulders = () => middle(arms.L[0].object, arms.R[0].object)
+  const { x: pitch, z: roll } = body.rotation
   body.position.set(0, 0, 0)
+  body.rotation.set(0, 0, 0)
+  root.updateMatrixWorld(true)
+  const hipsAtRest = hips()
+  body.rotation.set(pitch, 0, roll)
   root.updateMatrixWorld(true)
 
   if (anchor === 'feet') {
@@ -52,13 +71,24 @@ export function placeOnFloor(frame: Frame, pose: Pose, anchor?: Anchor) {
     const foot = at(toe).sub(at(ankle))
     const reach = Math.sqrt(foot.lengthSq() - drop ** 2 - foot.x ** 2)
     body.position.set(0, toeHeight - at(toe).y, reach - at(toe).z)
-  } else if (anchor) {
+  } else if (anchor === 'L' || anchor === 'R') {
     const { ankle, hip, ankleHeight } = legs[anchor]
     level(ankle)
     body.position.set(at(hip).x - at(ankle).x, ankleHeight - at(ankle).y, -at(ankle).z)
   } else {
-    body.position.y = -lowestContact(frame)
+    // Limbs with a place of their own do not hold the body up.
+    const placed = [
+      ...SIDES.filter((s) => handIsPlaced(pose, s)).map((s) => arms[s][0].object),
+      ...SIDES.filter((s) => footIsPlaced(pose, s)).map((s) => legs[s].hip),
+    ]
+    body.position.y = -lowestContact(frame, (c) => !placed.some((limb) => isPartOf(c, limb)))
+    if (anchor === 'shoulders') body.position.z = -SHOULDERS_TO_HIPS - shoulders().z
+    else body.position.z = hipsAtRest.z - hips().z
+    body.position.x = -hips().x
   }
+  root.updateMatrixWorld(true)
+
+  placeLimbs(root, body, arms, { L: legs.L.limb, R: legs.R.limb }, legs.L.ankleHeight, pose)
   root.updateMatrixWorld(true)
 }
 
