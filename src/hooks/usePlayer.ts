@@ -7,15 +7,17 @@ type Options = {
   initial: PlayerState
   context: PlayerContext
   autoStart: boolean
+  onChange: (before: PlayerState, after: PlayerState) => void
   /** Called whenever the player moves to another set, and once when it is done. */
   onMove: (state: PlayerState) => void
 }
 
-export function usePlayer({ initial, context, autoStart, onMove }: Options) {
+export function usePlayer({ initial, context, autoStart, onChange, onMove }: Options) {
   const [state, setState] = useState(initial)
   const [running, setRunning] = useState(autoStart)
-  const latest = useRef({ state, context, onMove })
+  const latest = useRef({ state, context, onChange, onMove })
   latest.current.context = context
+  latest.current.onChange = onChange
   latest.current.onMove = onMove
 
   const update = useCallback((change: (state: PlayerState) => PlayerState) => {
@@ -24,6 +26,7 @@ export function usePlayer({ initial, context, autoStart, onMove }: Options) {
     if (after === before) return
     latest.current.state = after
     setState(after)
+    latest.current.onChange(before, after)
     if (after.phase === 'done') setRunning(false)
     if (after.position !== before.position) latest.current.onMove(after)
   }, [])

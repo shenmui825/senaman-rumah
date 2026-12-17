@@ -99,3 +99,27 @@ export const onSecondSide = (state: PlayerState, item: SessionItem) =>
   state.phase === 'work' &&
   !!getExercise(item.exerciseId)?.switchSides &&
   state.t >= workSeconds(item) / 2
+
+export type Cue = 'count' | 'go' | 'rep' | 'switch' | 'set' | 'finish'
+
+/** The sound to make, if any, on going from one state to the next. */
+export function cueBetween(
+  before: PlayerState,
+  after: PlayerState,
+  context: PlayerContext,
+): Cue | undefined {
+  if (after.phase !== before.phase || after.position !== before.position) {
+    if (after.finished > before.finished) return after.phase === 'done' ? 'finish' : 'set'
+    return after.phase === 'work' ? 'go' : undefined
+  }
+  if (after.phase === 'done' || after.t <= before.t) return undefined
+
+  const item = context.items[after.position]
+  if (onSecondSide(after, item) && !onSecondSide(before, item)) return 'switch'
+  if (after.phase === 'work' && item.seconds === undefined)
+    return currentCount(after, item) > currentCount(before, item) ? 'rep' : undefined
+
+  // Counts down the last three seconds.
+  const left = (state: PlayerState) => Math.ceil(phaseLength(state, context) - state.t)
+  return left(after) < left(before) && left(after) <= 3 && left(after) >= 1 ? 'count' : undefined
+}

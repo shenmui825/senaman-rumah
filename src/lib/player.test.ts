@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addRest, advance, currentCount, onSecondSide, previous, skip, type PlayerState } from './player'
+import { addRest, advance, cueBetween, currentCount, onSecondSide, previous, skip, type PlayerState } from './player'
 import { estimateSession, type SessionItem } from './session'
 
 const items: SessionItem[] = [
@@ -57,5 +57,28 @@ describe('player', () => {
     expect(previous(start).position).toBe(0)
     expect(advance(addRest(rest), 35, ctx).phase).toBe('rest')
     expect(advance(addRest(rest), 49.5, ctx)).toMatchObject({ phase: 'work', extraRest: 0 })
+  })
+})
+
+describe('sounds', () => {
+  it('come at the right moments through a whole session', () => {
+    const heard: string[] = []
+    let s = start
+    for (let i = 1; i < 2000 && s.phase !== 'done'; i++) {
+      const next = advance(s, 0.1, ctx)
+      const cue = cueBetween(s, next, ctx)
+      if (cue) heard.push(cue)
+      s = next
+    }
+    const countdown = ['count', 'count', 'count']
+    expect(heard).toEqual([
+      ...countdown, 'go', ...Array(11).fill('rep'), 'set',
+      ...countdown, 'go', 'switch', ...countdown, 'finish',
+    ])
+  })
+
+  it('stay quiet when a set is skipped', () => {
+    const working = advance(start, 6, ctx)
+    expect(cueBetween(working, skip(working, ctx), ctx)).toBeUndefined()
   })
 })

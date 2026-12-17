@@ -86,6 +86,8 @@ react-three-fiber, vite-plugin-pwa. Charts are custom SVG. GitHub Actions -> Pag
   `src/data/body-map.json`, one path per muscle id. Colours come from `primary` / `secondary`.
 - Notes and favourites are in `src/store/personal.ts`, keyed by exercise id, so never rename an id.
 - Three.js is imported only by `Viewer3D.tsx` (lazy) and `src/three/{human,mannequin,placement,limbs,chair}.ts`.
+- Beeps (countdown, reps, start and end of sets) are made in `src/lib/sound.ts`; when they play is `cueBetween`
+  in `player.ts`. They do not need a voice on the device, and share the on/off button with the voice tips.
 - Voice tips use Web Speech (`ms-MY`, else Indonesian, else the browser default) and can be switched off.
 
 ## Commands
@@ -94,5 +96,5 @@ react-three-fiber, vite-plugin-pwa. Charts are custom SVG. GitHub Actions -> Pag
 `.github/workflows/deploy.yml` tests, builds and deploys every push to `main`.
 The PNG icons in `public/` are rendered from `icon.svg`; redo them if it changes (the maskable
 and Apple ones without rounded corners).
-The in-app preview browser cannot register service workers; test offline use in Chrome or Edge.
+The in-app preview browser cannot register service workers and is silent; test offline use and sound in Chrome or Edge.
 The base path comes from `GITHUB_REPOSITORY` in CI and is `/` locally.

@@ -8,6 +8,7 @@ import { useWakeLock } from '../../hooks/useWakeLock'
 import { focusLabel } from '../../lib/plan'
 import {
   addRest,
+  cueBetween,
   currentCount,
   EXTRA_REST_SECONDS,
   onSecondSide,
@@ -16,6 +17,7 @@ import {
   skip,
   type PlayerState,
 } from '../../lib/player'
+import { playCue } from '../../lib/sound'
 import { formatAmount, getExercise, speakAmount } from '../../lib/session'
 import type { ActiveSession } from '../../store/sessions'
 import { useSettings } from '../../store/settings'
@@ -53,6 +55,10 @@ export function Player({ session, onMove, onClose }: Props) {
     context,
     // After a reload nothing has been tapped yet, and browsers block speech until it is.
     autoStart: navigator.userActivation?.hasBeenActive ?? false,
+    onChange: (before, after) => {
+      const cue = cueBetween(before, after, context)
+      if (cue && voice) void playCue(cue)
+    },
     onMove,
   })
   useWakeLock(running)
@@ -173,9 +179,12 @@ export function Player({ session, onMove, onClose }: Props) {
       >
         <button
           type="button"
-          onClick={toggleVoice}
+          onClick={() => {
+            if (!voice) void playCue('set') // so it is clear that sound is on
+            toggleVoice()
+          }}
           aria-pressed={voice}
-          aria-label="Suara jurulatih"
+          aria-label="Bunyi dan suara jurulatih"
           className={`flex size-touch shrink-0 cursor-pointer items-center justify-center rounded-control ${
             voice ? 'bg-accent-soft text-accent' : 'bg-track text-muted'
           }`}

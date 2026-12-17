@@ -6,7 +6,7 @@ type Settings = {
   equipment: Equipment
   /** Always kept in catalog order. */
   focus: Focus[]
-  /** Spoken coaching in the player. */
+  /** Beeps and spoken coaching in the player. */
   voice: boolean
   /** Daily workout target. */
   goalMinutes: number
