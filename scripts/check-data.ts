@@ -1,5 +1,5 @@
 // Validates exercises.json and animations.json in src/data. Runs as part of `npm run build`.
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { EQUIPMENT, FOCUS, MUSCLES } from '../src/data/catalog.ts'
 import type { Exercise } from '../src/data/exercises.ts'
 import { isChannel, type Animation } from '../src/three/pose.ts'
@@ -39,6 +39,8 @@ for (const [index, e] of exercises.entries()) {
   if (!e.preparation?.length) fail('missing "preparation"')
   if (!e.tips?.length) fail('missing "tips"')
   if (e.animation === undefined) fail('missing "animation" (use null if there is none)')
+  if (e.media && e.media.type !== '3d' && !existsSync(new URL(`../public/${e.media.src}`, import.meta.url)))
+    fail(`no file public/${e.media.src}`)
   if (e.animation && !animations[e.animation]) fail(`no animation "${e.animation}" in animations.json`)
 }
 

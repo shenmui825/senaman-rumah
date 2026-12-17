@@ -19,7 +19,7 @@ export function ExerciseMedia({ exercise, playing, cue }: Props) {
   const media = exercise.media ?? { type: '3d' }
   switch (media.type) {
     case 'image':
-      return <img src={BASE + media.src} alt={exercise.name} className="size-full object-contain" />
+      return <img src={BASE + media.src} alt={exercise.name} className="size-full object-cover" />
     case 'video':
       return (
         <ClipPlayer
