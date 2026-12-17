@@ -1,5 +1,5 @@
-import { ArrowRight, PersonStanding } from 'lucide-react'
-import { useNavigate } from 'react-router'
+import { ArrowRight, List, PersonStanding } from 'lucide-react'
+import { Link, useNavigate } from 'react-router'
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
 import { FocusCard } from '../components/FocusCard'
@@ -29,7 +29,19 @@ export function FocusScreen() {
 
   return (
     <>
-      <ScreenHeader title="Pilih fokus" subtitle="Pilih bahagian badan untuk sesi hari ini" />
+      <ScreenHeader
+        title="Pilih fokus"
+        subtitle="Pilih bahagian badan untuk sesi hari ini"
+        action={
+          <Link
+            to="/latihan/senarai"
+            className="-my-1.5 -mb-3 flex min-h-touch shrink-0 items-center gap-1.5 text-sm font-medium text-accent"
+          >
+            <List size={18} aria-hidden />
+            Senarai
+          </Link>
+        }
+      />
 
       <SegmentedControl
         legend="Alat"

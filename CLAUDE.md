@@ -28,6 +28,9 @@ No backend, no login: all user data stays on the device.
 - Focus card photos in `public/img/focus/` were cropped from 01-pilih-fokus.png at the user's
   request. Replace a file there to change one; a missing one falls back to built-in artwork.
 - "Tonton video" shows only when the exercise has a `videoUrl`.
+- The exercise title has no "- Dumbbell" suffix; the line below it already says so.
+- Added: the exercise list (`/latihan/senarai`, with a favourites filter), reached from Pilih Fokus.
+  The player's info button opens the exercise detail.
 - Added: "Catat berat" bottom sheet, editable daily minutes goal (default 30),
   this week vs last week, favourite toggle on exercise detail.
 
@@ -71,10 +74,16 @@ react-three-fiber, vite-plugin-pwa. Charts are custom SVG. GitHub Actions -> Pag
   `anchor`. `null` means it stands still. Without WebGL the player shows a 2D figure.
 - One rep of animation lasts `SECONDS_PER_REP`, the same as the rep counter. The 0.5x speed
   slows the demonstration only, not the count.
+- The muscle map is `react-body-highlighter` (MIT); ids in `MUSCLES` must match its muscle names.
+- Notes and favourites are in `src/store/personal.ts`, keyed by exercise id, so never rename an id.
 - Three.js is imported only by `Viewer3D.tsx` (lazy) and `src/three/mannequin.ts`.
 - Voice tips use Web Speech (`ms-MY`, else Indonesian, else the browser default) and can be switched off.
 
 ## Commands
 
 `npm test` (Vitest, logic in `src/lib`), `npm run dev`, `npm run build` (type-checks first), `npm run preview`.
+`.github/workflows/deploy.yml` tests, builds and deploys every push to `main`.
+The PNG icons in `public/` are rendered from `icon.svg`; redo them if it changes (the maskable
+and Apple ones without rounded corners).
+The in-app preview browser cannot register service workers; test offline use in Chrome or Edge.
 The base path comes from `GITHUB_REPOSITORY` in CI and is `/` locally.

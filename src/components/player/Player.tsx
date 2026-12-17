@@ -1,5 +1,6 @@
-import { ArrowLeft, ArrowRight, Pause, Play, Plus, Volume2, VolumeOff, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Info, Pause, Play, Plus, Volume2, VolumeOff, X } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { EQUIPMENT } from '../../data/catalog'
 import { useCoachVoice } from '../../hooks/useCoachVoice'
 import { usePlayer } from '../../hooks/usePlayer'
@@ -109,6 +110,13 @@ export function Player({ session, onMove, onClose }: Props) {
             {item.sets > 1 && ` • Set ${item.set}/${item.sets}`}
           </p>
         </div>
+        <Link
+          to={`/latihan/senaman/${exercise.id}`}
+          aria-label={`Butiran ${exercise.name}`}
+          className="-mr-3 flex size-touch shrink-0 items-center justify-center text-muted"
+        >
+          <Info size={22} aria-hidden />
+        </Link>
       </header>
 
       <div className="short:col-start-2">
