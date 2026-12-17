@@ -17,7 +17,8 @@
       "Kekalkan siku rapat di sisi badan",
       "Jangan hayun badan untuk mengangkat dumbbell"
     ],
-    "animation": "bicep-curl"
+    "animation": "bicep-curl",
+    "media": { "type": "image", "src": "img/exercise/bicep-curl.webp" }
   },
   {
     "id": "hammer-curl",
