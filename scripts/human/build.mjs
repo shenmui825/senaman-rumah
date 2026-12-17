@@ -128,7 +128,7 @@ const shorts = clip(push(tights, (v) => 0.008 + 0.02 * ss(0, 0.55, legT(v))), sh
 console.log('vest', vest.verts.length, vest.tris.length, 'shorts', shorts.verts.length, shorts.tris.length)
 
 // Skin well inside the clothes is never seen, and would poke through.
-const inside = (v) => Math.min(vestField(v) - 0.03, 1) > 0 || Math.min(shortsField(v) - 0.03, 1) > 0
+const inside = (v) => (v.p[1] > yHip && v.p[1] < yHip + 0.12 && boneW(v, 'pelvis', 'spine_01', 'spine_02', 'thigh') > 0.9) || Math.min(vestField(v) - 0.03, 1) > 0 || Math.min(shortsField(v) - 0.03, 1) > 0
 const bodyTris = body0.tris.filter((t) => !t.every((i) => inside(body0.verts[i])) && !t.every((i) => boneW(body0.verts[i], 'foot', 'ball') > 0.75) && !t.every((i) => body0.verts[i].p[1] < J.foot_l[1] + 0.075))
 const used = new Map(), body = { verts: [], tris: [] }
 body.tris = bodyTris.map((t) => t.map((i) => { if (!used.has(i)) { used.set(i, body.verts.length); body.verts.push(body0.verts[i]) } return used.get(i) }))

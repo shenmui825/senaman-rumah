@@ -20,7 +20,8 @@ import {
   type Texture,
 } from 'three'
 import type { Muscle } from '../data/catalog'
-import type { Pose, Side } from './pose'
+import { carry, lowestContact, placeOnFloor, type Frame } from './placement'
+import type { Anchor, Pose, Side } from './pose'
 
 // A realistic man, about 1.77 m tall, who faces +z with his left on +x. The model file is made by
 // scripts/human/build.mjs and is posed with the same joint angles as the mannequin.
@@ -137,13 +138,15 @@ export class Human {
   private glows: { attribute: BufferAttribute; areas: Uint8Array }[] = []
   private geometries: BufferGeometry[] = []
   private dumbbells: Group[] = []
+  private single: Group
   /** Points that may touch the floor, as empty markers on the bones. */
   private contacts: Object3D[] = []
   private muscles: Muscle[]
   private materials: ReturnType<typeof createMaterials>
   private skeleton: Skeleton
   private soleHeight = 0
-  private gripping = true
+  private frame: Frame
+  private holding: 0 | 1 | 2 = 2
 
   constructor({ header, data }: HumanModel, textures: HumanTextures = {}) {
     this.muscles = header.muscles
@@ -153,6 +156,15 @@ export class Human {
       this.addPart(name, part, data, header.unit)
     this.addContacts()
     for (const { s, sign } of SIDES) this.addDumbbell(s, sign)
+    this.single = this.buildDumbbell()
+    this.body.add(this.single)
+    this.frame = {
+      root: this.root,
+      body: this.body,
+      contacts: this.contacts,
+      legs: { L: this.leg('l', 1), R: this.leg('r', -1) },
+    }
+    this.setDumbbells(2)
     // The eyebrows are a transparent card, so they need their texture.
     this.materials.brows.visible = !!textures.brows
     this.setPose({})
@@ -249,7 +261,8 @@ export class Human {
     mark('spine_03', 0, 0.05, -0.12)
     for (const { s } of SIDES) {
       const sole = this.soleHeight - this.heads[`foot_${s}`].y
-      mark(`foot_${s}`, 0, sole, 0.17)
+      const ball = this.heads[`ball_${s}`]
+      mark(`ball_${s}`, 0, this.soleHeight - ball.y, 0.17 - ball.z + this.heads[`foot_${s}`].z)
       mark(`foot_${s}`, 0, sole, -0.04)
       mark(`calf_${s}`, 0, 0, 0.06)
       const { x, y, z } = this.heads[`middle_01_${s}`].clone().sub(this.heads[`hand_${s}`])
@@ -257,7 +270,13 @@ export class Human {
     }
   }
 
-  private addDumbbell(s: string, sign: number) {
+  private leg(s: string, sign: 1 | -1) {
+    const [hip, knee, ankle, toe] = ['thigh', 'calf', 'foot', 'ball'].map((b) => this.bones[`${b}_${s}`])
+    const height = (bone: string) => this.heads[`${bone}_${s}`].y - this.soleHeight
+    return { sign, hip, knee, ankle, toe, ankleHeight: height('foot'), toeHeight: height('ball') }
+  }
+
+  private buildDumbbell() {
     const { iron, steel } = this.materials
     const dumbbell = new Group()
     const add = (top: number, bottom: number, height: number, sides: number, y: number) => {
@@ -274,6 +293,11 @@ export class Human {
       add(0.041, 0.05, 0.009, 6, end + 0.0355)
       add(0.05, 0.041, 0.009, 6, end - 0.0355)
     }
+    return dumbbell
+  }
+
+  private addDumbbell(s: string, sign: number) {
+    const dumbbell = this.buildDumbbell()
     dumbbell.position.set(-0.027 * sign, -0.098, 0.006)
     dumbbell.rotation.x = Math.PI / 2
     const hold = new Group()
@@ -283,10 +307,11 @@ export class Human {
     this.dumbbells.push(dumbbell)
   }
 
-  /** Shows the dumbbells, and closes the hands round them. */
-  setDumbbells(visible: boolean) {
-    this.gripping = visible
-    for (const dumbbell of this.dumbbells) dumbbell.visible = visible
+  /** None, one held in both hands, or one in each. Takes effect with the next pose. */
+  setDumbbells(count: 0 | 1 | 2) {
+    this.holding = count
+    this.single.visible = count === 1
+    for (const dumbbell of this.dumbbells) dumbbell.visible = count === 2
   }
 
   /** Primary muscles in full colour, secondary ones fainter. */
@@ -315,7 +340,7 @@ export class Human {
     bone.quaternion.multiply(rotation).multiply(this.zero[name])
   }
 
-  setPose(pose: Pose, anchor?: Side) {
+  setPose(pose: Pose, anchor?: Anchor) {
     const angle = (key: string) => rad(pose[key] ?? 0)
     const euler = new Euler()
     const rotation = (x: number, y: number, z: number, order: 'XYZ' | 'ZXY' = 'XYZ') =>
@@ -331,6 +356,7 @@ export class Human {
     for (const bone of ['neck_01', 'head']) this.turn(bone, turnBy(X, angle('neck.flex') / 2))
 
     for (const { side, s, sign } of SIDES) {
+      const swing = anchor === 'feet' ? 0 : sign // placeOnFloor spreads planted legs
       const lift = angle(`shoulder.abduct.${side}`)
       const shrug = Math.max(0, lift - rad(25)) * SHRUG
       this.turn(`clavicle_${s}`, turnBy(Z, shrug * sign))
@@ -353,25 +379,27 @@ export class Human {
         `thigh_${s}`,
         rotation(
           -angle(`hip.flex.${side}`),
-          angle(`hip.rotate.${side}`) * sign,
-          angle(`hip.abduct.${side}`) * sign,
+          angle(`hip.rotate.${side}`) * swing,
+          angle(`hip.abduct.${side}`) * swing,
           'ZXY',
         ),
       )
       this.turn(`calf_${s}`, turnBy(X, angle(`knee.${side}`)))
       this.turn(`foot_${s}`, turnBy(X, -angle(`ankle.${side}`)))
+      this.turn(`ball_${s}`, new Quaternion())
       this.curlFingers(s, sign)
     }
-    this.placeOnFloor(anchor)
+    placeOnFloor(this.frame, pose, anchor)
+    carry(this.single, this.dumbbells, this.bones.spine_03)
   }
 
   private curlFingers(s: string, sign: number) {
-    const curl = this.gripping ? [62, 78, 45] : [16, 22, 14]
+    const curl = [[16, 22, 14], [30, 40, 25], [62, 78, 45]][this.holding]
     curl.forEach((degrees, i) => {
       for (const finger of FINGERS)
         this.turn(`${finger}_0${i + 1}_${s}`, turnBy(Z, -rad(degrees) * sign))
     })
-    const thumb = this.gripping ? 1 : 0
+    const thumb = this.holding / 2
     this.turn(
       `thumb_01_${s}`,
       turnBy(Y, -0.9 * thumb * sign).multiply(turnBy(Z, 0.1 * thumb * sign)),
@@ -379,31 +407,9 @@ export class Human {
     for (const n of [2, 3]) this.turn(`thumb_0${n}_${s}`, turnBy(Z, -0.5 * thumb * sign))
   }
 
-  private placeOnFloor(anchor?: Side) {
-    const { body, root } = this
-    body.position.set(0, 0, 0)
-    root.updateMatrixWorld(true)
-    if (anchor) {
-      const s = anchor === 'L' ? 'l' : 'r'
-      const foot = this.bones[`foot_${s}`]
-      // Level the planted foot, then move the body so the foot is where it stands at rest.
-      const shin = this.bones[`calf_${s}`].getWorldQuaternion(new Quaternion())
-      foot.quaternion.copy(shin.invert()).multiply(root.getWorldQuaternion(new Quaternion()))
-      const at = root.worldToLocal(foot.getWorldPosition(new Vector3()))
-      const ankle = this.heads[`foot_${s}`].y - this.soleHeight
-      body.position.set(this.heads[`thigh_${s}`].x - at.x, ankle - at.y, -at.z)
-    } else {
-      body.position.y = -this.lowestContact()
-    }
-    root.updateMatrixWorld(true)
-  }
-
   /** Height of the lowest contact point, relative to the floor. */
   lowestContact() {
-    const p = new Vector3()
-    return Math.min(
-      ...this.contacts.map((c) => this.root.worldToLocal(c.getWorldPosition(p)).y),
-    )
+    return lowestContact(this.frame)
   }
 
   /** Height and position of a joint, for tests. */

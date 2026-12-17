@@ -111,7 +111,7 @@ export default function Viewer3D({ exercise, playing, cue }: Props) {
         />
         <Lights />
         <Floor />
-        <CameraRig view={view} onDrag={() => setChosen('free')} />
+        <CameraRig view={view} height={animation.height ?? VISIBLE_HEIGHT} onDrag={() => setChosen('free')} />
       </Canvas>
 
       <div className="pointer-events-none absolute inset-x-2 top-1 flex justify-between gap-1.5">
@@ -210,10 +210,10 @@ function Figure({ exercise, playing, cue, speed, muscles }: FigureProps) {
 
   useEffect(() => {
     if (!figure) return
-    figure.setDumbbells(exercise.equipment === 'dumbbell')
+    figure.setDumbbells(exercise.equipment === 'dumbbell' ? (animation.dumbbells ?? 2) : 0)
     figure.highlight(muscles ? exercise.primary : [], muscles ? exercise.secondary : [])
     invalidate()
-  }, [figure, exercise, muscles, invalidate])
+  }, [figure, exercise, animation, muscles, invalidate])
 
   useFrame((_, delta) => {
     if (playing) seconds.current += Math.min(delta, 0.25) * speed
@@ -288,13 +288,16 @@ function Floor() {
   )
 }
 
-const TARGET_Y = 0.86
 const ELEVATION = 1.45 // radians from straight up: just above eye level
+/** Metres from the bottom of the frame up to the floor, at the figure. */
+const BELOW_FLOOR = 0.45
 const VISIBLE_HEIGHT = 2.62
 const VISIBLE_WIDTH = 2.1
 
+type RigProps = { view: View | 'free'; height: number; onDrag: () => void }
+
 /** Drag to orbit; choosing a view glides the camera round to it. */
-function CameraRig({ view, onDrag }: { view: View | 'free'; onDrag: () => void }) {
+function CameraRig({ view, height, onDrag }: RigProps) {
   const { camera, gl, size, invalidate } = useThree()
   const gliding = useRef(true)
   const onDragRef = useRef(onDrag)
@@ -307,7 +310,6 @@ function CameraRig({ view, onDrag }: { view: View | 'free'; onDrag: () => void }
     c.enableDamping = true
     c.minPolarAngle = 0.6
     c.maxPolarAngle = 1.55
-    c.target.set(0, TARGET_Y, 0)
     return c
   }, [camera])
 
@@ -335,9 +337,10 @@ function CameraRig({ view, onDrag }: { view: View | 'free'; onDrag: () => void }
 
   // Far enough back to fit the figure, whichever way round the frame is.
   const halfFov = Math.tan(MathUtils.degToRad(28 / 2))
-  const distance = Math.max(VISIBLE_HEIGHT, VISIBLE_WIDTH / (size.width / size.height)) / 2 / halfFov
+  const distance = Math.max(height, VISIBLE_WIDTH / (size.width / size.height)) / 2 / halfFov
 
   useFrame((_, delta) => {
+    controls.target.y = height / 2 - BELOW_FLOOR
     const offset = camera.position.clone().sub(controls.target)
     let azimuth = Math.atan2(offset.x, offset.z)
     let polar = Math.acos(MathUtils.clamp(offset.y / offset.length(), -1, 1))

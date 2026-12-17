@@ -77,5 +77,78 @@
       { "at": 0.99, "pose": {} },
       { "at": 1, "pose": {} }
     ]
+  },
+  "hammer-curl": {
+    "view": "side",
+    "base": { "shoulder.abduct": 10, "shoulder.flex": 2, "elbow": 8 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "elbow": 135, "shoulder.flex": 10 } },
+      { "at": 0.5, "pose": { "elbow": 135, "shoulder.flex": 10 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "shoulder-press": {
+    "view": "front",
+    "height": 3.25,
+    "base": { "shoulder.abduct": 45, "shoulder.flex": 14, "shoulder.rotate": 80, "elbow": 135 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "shoulder.abduct": 164, "elbow": 16 } },
+      { "at": 0.5, "pose": { "shoulder.abduct": 164, "elbow": 16 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "front-raise": {
+    "view": "side",
+    "base": { "shoulder.abduct": 5, "shoulder.flex": 18, "elbow": 8, "wrist.rotate": -80 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "shoulder.flex": 90 } },
+      { "at": 0.5, "pose": { "shoulder.flex": 90 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "calf-raise": {
+    "view": "side",
+    "anchor": "toes",
+    "base": { "shoulder.abduct": 9, "shoulder.flex": 3, "elbow": 8 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "ankle": -38 } },
+      { "at": 0.5, "pose": { "ankle": -38 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "squat": {
+    "view": "side",
+    "anchor": "feet",
+    "shift": 0.1,
+    "base": { "hip.abduct": 7, "hip.rotate": 18, "shoulder.abduct": 6, "shoulder.flex": 12, "elbow": 8 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "root.pitch": 24, "spine.flex": 8, "neck.flex": -20, "hip.flex": 110, "knee": 112, "shoulder.flex": 112 } },
+      { "at": 0.5, "pose": { "root.pitch": 24, "spine.flex": 8, "neck.flex": -20, "hip.flex": 110, "knee": 112, "shoulder.flex": 112 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "goblet-squat": {
+    "view": "side",
+    "anchor": "feet",
+    "shift": 0.1,
+    "dumbbells": 1,
+    "base": { "hip.abduct": 7, "hip.rotate": 18, "shoulder.flex": -6, "shoulder.abduct": 14, "shoulder.rotate": -32, "elbow": 129, "wrist.rotate": -7 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "root.pitch": 18, "spine.flex": 6, "neck.flex": -14, "hip.flex": 106, "knee": 112, "shoulder.flex": 10 } },
+      { "at": 0.5, "pose": { "root.pitch": 18, "spine.flex": 6, "neck.flex": -14, "hip.flex": 106, "knee": 112, "shoulder.flex": 10 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
   }
 }

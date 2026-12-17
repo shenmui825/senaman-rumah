@@ -42,6 +42,29 @@ describe.each(figures)('%s', (_, figure) => {
     })
   })
 
+  describe('feet', () => {
+    it.each(['squat', 'goblet-squat'])('stay put through a %s, thighs level at the bottom', (key) => {
+      show(figure, key, 0)
+      const start = [figure.positionOf('ankle.L'), figure.positionOf('ankle.R')]
+      for (let i = 0; i <= 50; i++) {
+        show(figure, key, i / 50)
+        expect(figure.positionOf('ankle.L').distanceTo(start[0]), `left at ${i}`).toBeLessThan(0.002)
+        expect(figure.positionOf('ankle.R').distanceTo(start[1]), `right at ${i}`).toBeLessThan(0.002)
+      }
+      show(figure, key, 0.45)
+      const [hip, knee] = [figure.positionOf('hip.L'), figure.positionOf('knee.L')]
+      expect(Math.abs(hip.y - knee.y)).toBeLessThan(0.08)
+      expect(knee.x).toBeGreaterThan(hip.x) // over the toes, not caving in
+    })
+
+    it('rise onto the toes in a calf raise', () => {
+      show(figure, 'calf-raise', 0)
+      const low = figure.positionOf('ankle.L').y
+      show(figure, 'calf-raise', 0.45)
+      expect(figure.positionOf('ankle.L').y - low).toBeGreaterThan(0.05)
+    })
+  })
+
   describe('backward lunge', () => {
     it('plants the front foot, with the back knee just above the floor', () => {
       show(figure, 'backward-lunge', 0)

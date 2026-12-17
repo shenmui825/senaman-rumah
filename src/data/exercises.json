@@ -37,7 +37,7 @@
       "Kekalkan pergelangan tangan lurus",
       "Turunkan lebih perlahan daripada semasa mengangkat"
     ],
-    "animation": null
+    "animation": "hammer-curl"
   },
   {
     "id": "overhead-tricep-extension",
@@ -97,7 +97,7 @@
       "Ketatkan perut dan jangan melentikkan pinggang",
       "Hembus nafas semasa menolak ke atas"
     ],
-    "animation": null
+    "animation": "shoulder-press"
   },
   {
     "id": "lateral-raise",
@@ -137,7 +137,7 @@
       "Gunakan pergerakan perlahan tanpa menghayun",
       "Kekalkan siku bengkok sedikit"
     ],
-    "animation": null
+    "animation": "front-raise"
   },
   {
     "id": "reverse-fly",
@@ -340,7 +340,7 @@
       "Pastikan lutut sehala dengan jari kaki",
       "Kekalkan dada tegak"
     ],
-    "animation": null
+    "animation": "goblet-squat"
   },
   {
     "id": "backward-lunge",
@@ -381,7 +381,7 @@
       "Tahan sesaat di bahagian paling tinggi",
       "Agihkan berat pada semua jari kaki"
     ],
-    "animation": null
+    "animation": "calf-raise"
   },
   {
     "id": "close-grip-push-up",
@@ -626,7 +626,7 @@
       "Pastikan lutut sehala dengan jari kaki",
       "Letakkan berat badan pada tumit"
     ],
-    "animation": null
+    "animation": "squat"
   },
   {
     "id": "glute-bridge",

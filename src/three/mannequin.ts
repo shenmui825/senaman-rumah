@@ -6,12 +6,12 @@ import {
   MathUtils,
   Mesh,
   MeshStandardMaterial,
-  Quaternion,
   SphereGeometry,
   Vector3,
 } from 'three'
 import type { Muscle } from '../data/catalog'
-import type { Pose, Side } from './pose'
+import { carry, lowestContact, placeOnFloor, type Frame } from './placement'
+import type { Anchor, Pose, Side } from './pose'
 
 // A stylised figure built only from primitives, about 1.75 m tall. It faces +z, its left is +x.
 
@@ -35,8 +35,10 @@ export class Mannequin {
   private joints = {} as Record<Joint | `${SideJoint}.${Side}`, Group>
   private muscles = new Map<Muscle, MeshStandardMaterial>()
   private dumbbells: Group[] = []
+  private single = new Group()
   /** Points that may touch the floor, as small empty markers on the body. */
   private contacts: Group[] = []
+  private frame: Frame
   private bodyMaterial: MeshStandardMaterial
   private trimMaterial: MeshStandardMaterial
   private weightMaterial: MeshStandardMaterial
@@ -53,6 +55,10 @@ export class Mannequin {
     })
     this.root.add(this.body)
     this.build()
+    this.buildDumbbell(this.single)
+    this.body.add(this.single)
+    this.frame = { root: this.root, body: this.body, contacts: this.contacts, legs: { L: this.leg('L'), R: this.leg('R') } }
+    this.setDumbbells(2)
   }
 
   private joint(name: Joint | `${SideJoint}.${Side}`, parent: Group, position: Vec) {
@@ -168,22 +174,34 @@ export class Mannequin {
     }
   }
 
+  private leg(side: Side) {
+    const [hip, knee, ankle] = (['hip', 'knee', 'ankle'] as const).map((j) => this.joints[`${j}.${side}`])
+    const sign: 1 | -1 = side === 'L' ? 1 : -1
+    return { sign, hip, knee, ankle, toe: ankle.children.at(-2)!, ankleHeight: 0.07, toeHeight: 0 }
+  }
+
   private addDumbbell(wrist: Group) {
     const dumbbell = new Group()
     dumbbell.position.set(0, -0.068, 0)
     dumbbell.rotation.x = Math.PI / 2
+    this.buildDumbbell(dumbbell)
+    wrist.add(dumbbell)
+    this.dumbbells.push(dumbbell)
+  }
+
+  private buildDumbbell(dumbbell: Group) {
     this.mesh(dumbbell, bar, this.weightMaterial).scale.set(0.013, 0.16, 0.013)
     for (const end of [1, -1]) {
       const head = this.mesh(dumbbell, hexHead, this.weightMaterial)
       head.scale.set(0.052, 0.062, 0.052)
       head.position.y = 0.09 * end
     }
-    wrist.add(dumbbell)
-    this.dumbbells.push(dumbbell)
   }
 
-  setDumbbells(visible: boolean) {
-    for (const d of this.dumbbells) d.visible = visible
+  /** None, one held in both hands, or one in each. */
+  setDumbbells(count: 0 | 1 | 2) {
+    this.single.visible = count === 1
+    for (const d of this.dumbbells) d.visible = count === 2
   }
 
   /** Primary muscles in full colour, secondary ones half way to it. */
@@ -197,9 +215,10 @@ export class Mannequin {
     }
   }
 
-  setPose(pose: Pose, anchor?: Side) {
+  setPose(pose: Pose, anchor?: Anchor) {
     const angle = (key: string) => rad(pose[key] ?? 0)
     const { joints, body } = this
+    const planted = anchor === 'feet' // placeOnFloor spreads the legs
 
     body.rotation.x = angle('root.pitch')
     // The bend is shared by two joints, for a rounder back.
@@ -213,46 +232,27 @@ export class Mannequin {
 
     for (const side of SIDES) {
       const s = side === 'L' ? 1 : -1
-      for (const name of ['shoulder', 'hip'] as const)
+      for (const name of ['shoulder', 'hip'] as const) {
+        const swing = planted && name === 'hip' ? 0 : s
         joints[`${name}.${side}`].rotation.set(
           -angle(`${name}.flex.${side}`),
-          angle(`${name}.rotate.${side}`) * s,
-          angle(`${name}.abduct.${side}`) * s,
+          angle(`${name}.rotate.${side}`) * swing,
+          angle(`${name}.abduct.${side}`) * swing,
           'ZXY',
         )
+      }
       joints[`elbow.${side}`].rotation.x = -angle(`elbow.${side}`)
       joints[`wrist.${side}`].rotation.y = angle(`wrist.rotate.${side}`) * s
       joints[`knee.${side}`].rotation.x = angle(`knee.${side}`)
       joints[`ankle.${side}`].rotation.set(-angle(`ankle.${side}`), 0, 0)
     }
-    this.placeOnFloor(anchor)
-  }
-
-  private placeOnFloor(anchor?: Side) {
-    const { body } = this
-    body.position.set(0, 0, 0)
-    body.updateMatrixWorld(true)
-
-    if (anchor) {
-      const ankle = this.joints[`ankle.${anchor}`]
-      // Level the planted foot, then move the body so the foot is where it stands at rest.
-      const shin = this.joints[`knee.${anchor}`].getWorldQuaternion(new Quaternion())
-      const base = this.root.getWorldQuaternion(new Quaternion())
-      ankle.quaternion.copy(shin.invert().multiply(base))
-      const at = this.root.worldToLocal(ankle.getWorldPosition(new Vector3()))
-      body.position.set((anchor === 'L' ? 0.092 : -0.092) - at.x, 0.07 - at.y, -at.z)
-    } else {
-      body.position.y = -this.lowestContact()
-    }
-    body.updateMatrixWorld(true)
+    placeOnFloor(this.frame, pose, anchor)
+    carry(this.single, this.dumbbells, joints.chest)
   }
 
   /** Height of the lowest contact point, relative to the floor. */
   lowestContact() {
-    const p = new Vector3()
-    return Math.min(
-      ...this.contacts.map((c) => this.root.worldToLocal(c.getWorldPosition(p)).y),
-    )
+    return lowestContact(this.frame)
   }
 
   /** Height and position of a joint, for tests. */

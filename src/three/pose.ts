@@ -31,6 +31,11 @@ export const SIDE_CHANNELS = [
 export type Side = 'L' | 'R'
 /** Side channels move both sides together, or one with ".L" / ".R" added. */
 export type Pose = Record<string, number>
+/**
+ * What stays in place: one foot, both feet (flat, knees over the toes) or the balls of both feet.
+ * With both feet, `hip.abduct` and `hip.rotate` set how wide they stand and how far the toes turn out.
+ */
+export type Anchor = Side | 'feet' | 'toes'
 export type View = 'front' | 'side' | 'back'
 
 export type Animation = {
@@ -42,8 +47,12 @@ export type Animation = {
   keyframes: { at: number; pose: Pose }[]
   /** Swap left and right on every other rep. */
   alternate?: boolean
-  /** Keep this foot flat and in place; otherwise the body just rests on the floor. */
-  anchor?: Side
+  /** Without one, the body just rests on the floor. */
+  anchor?: Anchor
+  /** Hold one dumbbell in both hands, rather than one in each. */
+  dumbbells?: 1
+  /** Metres of height to keep in view, if more than standing needs. */
+  height?: number
   /** Moves the figure forwards (metres), to keep a travelling movement in frame. */
   shift?: number
 }
@@ -81,7 +90,7 @@ function mirror(pose: Pose): Pose {
 const ease = (x: number) => x * x * (3 - 2 * x)
 
 /** The pose at `reps` reps into the movement, e.g. 1.5 is halfway through the second. */
-export function samplePose(animation: Animation, reps: number): { pose: Pose; anchor?: Side } {
+export function samplePose(animation: Animation, reps: number): { pose: Pose; anchor?: Anchor } {
   const { keyframes, base, alternate, anchor } = animation
   const rep = Math.floor(reps)
   const phase = reps - rep
@@ -97,6 +106,6 @@ export function samplePose(animation: Animation, reps: number): { pose: Pose; an
     pose[key] = (from[key] ?? 0) + ((to[key] ?? 0) - (from[key] ?? 0)) * mix
 
   return alternate && rep % 2
-    ? { pose: mirror(pose), anchor: anchor && otherSide(anchor) }
+    ? { pose: mirror(pose), anchor: anchor === 'L' || anchor === 'R' ? otherSide(anchor) : anchor }
     : { pose, anchor }
 }
