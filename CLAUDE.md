@@ -1,0 +1,62 @@
+# Senaman Rumah
+
+Mobile-first PWA for home workouts (dumbbell / no equipment), entirely in Malay.
+No backend, no login: all user data stays on the device.
+
+## Rules
+
+- **Malay UI.** Every user-visible string, including `aria-label`, errors, manifest
+  and voice tips, is Bahasa Melayu. Exercise names may stay in their common English
+  form ("Backward Lunge"). Code, comments and commits are in English.
+- **No third-party assets.** Nothing copied from other fitness apps: no images, video,
+  models, icons, text or sounds. Open-source libraries and fonts are fine; check the
+  licence first (MIT / ISC / Apache / OFL).
+- **Design source of truth:** `docs/design/*.png`, except for the list below.
+- Mobile first at 390px wide. Touch targets >= 44px. Respect safe-area insets and
+  `prefers-reduced-motion`.
+- Must work offline after first load: no CDN or remote fonts.
+- Work in phases. Commit after each and **stop for the user's review**.
+
+## Deviations from the images
+
+- No back arrow on Pilih Fokus or Pelan (tab roots). No spinner next to
+  "Setiap sisi x 7". No "Minggu Ini" dropdown. No yellow dots.
+- "Dipilih", not "Selected / Dipilih". "Hari ini", not "Hari ini / Semasa".
+  Focus card subtitles are in Malay.
+- The photo in 03 only shows the viewport frame and overlays. The figure is a stylised
+  Three.js mannequin.
+- Focus cards use styled placeholders until the user supplies
+  `public/img/focus/{arm,shoulder,back,chest,abs,leg}`.
+- "Tonton video" shows only when the exercise has a `videoUrl`.
+- Added: "Catat berat" bottom sheet, editable daily minutes goal (default 30),
+  this week vs last week, favourite toggle on exercise detail.
+
+## Stack
+
+React, Vite, TypeScript (strict), Tailwind v4, react-router (hash routing, so deep links
+work on GitHub Pages), Zustand with `persist` (localStorage), Three.js via
+react-three-fiber, vite-plugin-pwa. Charts are custom SVG. GitHub Actions -> Pages.
+
+## Layout
+
+- `src/styles/index.css`: design tokens (`@theme`). Use token classes (`bg-card`,
+  `text-muted`), never raw hex in components.
+- `src/screens/`: one file per route. `src/components/`: shared UI.
+- `src/data/exercises.json`: exercise content. Adding an exercise must need no code.
+- `src/lib/`: pure logic (plan generation, calories, dates).
+- `src/store/`: persisted state; bump the `persist` version and migrate on shape changes.
+
+## Domain rules
+
+- Calories = MET x weight (kg) x hours.
+- Plan: 30 days per level (1-3), a rest day after every 3 training days. Rotate all focus
+  areas, with chosen ones on about 2 of every 3 training days. Days unlock in order.
+  Overall progress = completed days / 30.
+- Exercise media is pluggable: `type: "3d" | "image" | "video"`.
+- 3D animation is data-driven by animation key. Without WebGL, show a 2D image.
+- Voice tips use Web Speech (`ms-MY` if available) and can be switched off.
+
+## Commands
+
+`npm run dev`, `npm run build` (type-checks first), `npm run preview`.
+The base path comes from `GITHUB_REPOSITORY` in CI and is `/` locally.

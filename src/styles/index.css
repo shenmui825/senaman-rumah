@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+/* Design tokens, sampled from docs/design. */
+@theme {
+  --color-bg: #0f1217;
+  --color-card: #1a1f25;
+  --color-nav: #181d23;
+  --color-track: #272d39;
+  --color-line: #2d333e;
+
+  --color-ink: #eef1f6;
+  --color-muted: #8f99aa;
+
+  --color-accent: #1bbdcb;
+  --color-accent-ink: #0b1418;
+  --color-accent-soft: #1a3640;
+  --color-accent-card: #122931;
+  --color-warn: #fec22c;
+  --color-muscle: #fb6f58;
+
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+
+  --spacing-gutter: 20px;
+  --spacing-touch: 44px;
+  --spacing-nav: 60px;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overscroll-behavior-y: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility pt-safe {
+  padding-top: calc(env(safe-area-inset-top) + 28px);
+}
+
+@utility pb-nav {
+  padding-bottom: calc(var(--spacing-nav) + env(safe-area-inset-bottom) + 24px);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
