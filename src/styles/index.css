@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /* Design tokens, sampled from docs/design. */
-@theme {
+@theme static {
   --color-bg: #0f1217;
   --color-card: #1a1f25;
   --color-nav: #181d23;
@@ -18,6 +18,9 @@
   --color-warn: #fec22c;
   --color-muscle: #fb6f58;
   --color-figure: #465061;
+  --color-mannequin: #8d9bb0;
+  --color-mannequin-trim: #2a323f;
+  --color-mannequin-weight: #3c4655;
 
   --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --font-sans: 'Inter Variable', system-ui, sans-serif;
@@ -33,6 +36,8 @@
 
 /* Phones held sideways. */
 @custom-variant short (@media (orientation: landscape) and (max-height: 560px));
+/* Small phones held upright. */
+@custom-variant compact (@media (orientation: portrait) and (max-height: 700px));
 
 @layer base {
   html {

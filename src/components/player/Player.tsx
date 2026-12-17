@@ -82,7 +82,7 @@ export function Player({ session, onMove, onClose }: Props) {
         : String(remaining)
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-lg flex-col gap-4 px-gutter pt-[calc(env(safe-area-inset-top)+16px)] pb-[calc(env(safe-area-inset-bottom)+16px)] short:grid short:max-w-none short:grid-cols-[1fr_1fr] short:grid-rows-[auto_auto_auto_1fr_auto] short:gap-x-5 short:gap-y-2 short:py-3 short:pr-[max(20px,env(safe-area-inset-right))] short:pl-[max(20px,env(safe-area-inset-left))]">
+    <main className="mx-auto flex min-h-dvh max-w-lg flex-col gap-4 px-gutter compact:gap-2.5 pt-[calc(env(safe-area-inset-top)+16px)] pb-[calc(env(safe-area-inset-bottom)+16px)] short:grid short:max-w-none short:grid-cols-[1fr_1fr] short:grid-rows-[auto_auto_auto_1fr_auto] short:gap-x-5 short:gap-y-2 short:py-3 short:pr-[max(20px,env(safe-area-inset-right))] short:pl-[max(20px,env(safe-area-inset-left))]">
       <header className="flex items-center gap-2 short:col-start-2">
         <button
           type="button"
@@ -112,7 +112,7 @@ export function Player({ session, onMove, onClose }: Props) {
       <div className="short:col-start-2">
         <h1
           aria-live="polite"
-          className="font-display text-[32px] leading-none font-bold uppercase short:text-2xl"
+          className="font-display text-[32px] leading-none font-bold uppercase short:text-2xl compact:text-2xl"
         >
           {resting ? 'Rehat' : exercise.name}
         </h1>
@@ -131,14 +131,14 @@ export function Player({ session, onMove, onClose }: Props) {
 
       <div className="relative min-h-40 flex-1 basis-40 overflow-hidden rounded-card border border-line bg-radial from-accent-soft to-bg short:col-start-1 short:row-span-full short:row-start-1 short:min-h-0">
         <div className="absolute inset-0">
-          <ExerciseMedia exercise={exercise} playing={running && phase === 'work'} />
+          <ExerciseMedia exercise={exercise} playing={running} cue={`${index}-${phase}`} />
         </div>
       </div>
 
-      <div className="short:col-start-2 short:flex short:items-end short:gap-3">
+      <div className="short:col-start-2 short:flex short:items-end short:gap-3 compact:flex compact:items-end compact:gap-3">
         <p
           role="timer"
-          className="font-display text-5xl leading-none font-bold tabular-nums short:text-4xl"
+          className="font-display text-5xl leading-none font-bold tabular-nums short:text-4xl compact:text-4xl"
         >
           {counter}
         </p>
@@ -154,7 +154,7 @@ export function Player({ session, onMove, onClose }: Props) {
 
       <section
         aria-label="Tip jurulatih"
-        className="flex items-center gap-3 rounded-card border border-line bg-card p-3 short:col-start-2 short:self-center short:p-2"
+        className="flex items-center gap-3 rounded-card border border-line bg-card p-3 short:col-start-2 short:self-center short:p-2 compact:p-2"
       >
         <button
           type="button"

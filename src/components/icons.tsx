@@ -36,3 +36,18 @@ export function DumbbellIcon({ size = 24, strokeWidth: _, ...rest }: LucideProps
     </svg>
   )
 }
+
+/** A muscle belly with its fibres. */
+export function MuscleIcon({ size = 24, strokeWidth: _, ...rest }: LucideProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...rest}>
+      <path d="M2.5 21.5C1.5 12 8 2.5 21.5 2.5 22.5 12 16 21.5 2.5 21.5Z" fill="currentColor" />
+      <path
+        d="M4.5 19.5C6 12 11 6.5 19.5 4.5M8 18.5C11.500 16 16 11 18 8"
+        stroke="var(--color-nav)"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}

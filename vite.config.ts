@@ -17,6 +17,7 @@ const focusImages = Object.fromEntries(
 export default defineConfig({
   define: { __FOCUS_IMAGES__: JSON.stringify(focusImages) },
   base: repo ? `/${repo}/` : '/',
+  build: { chunkSizeWarningLimit: 1000 }, // Three.js, loaded only with the player
   plugins: [
     react(),
     tailwindcss(),

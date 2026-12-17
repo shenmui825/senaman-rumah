@@ -1,0 +1,81 @@
+{
+  "idle": {
+    "view": "front",
+    "base": { "shoulder.abduct": 9, "shoulder.flex": 3, "elbow": 12 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.5, "pose": { "spine.flex": -2, "shoulder.abduct": 11 } },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "bicep-curl": {
+    "view": "front",
+    "base": { "shoulder.abduct": 11, "shoulder.flex": 2, "elbow": 8, "wrist.rotate": 90 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "elbow": 138, "shoulder.flex": 10 } },
+      { "at": 0.5, "pose": { "elbow": 138, "shoulder.flex": 10 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "lateral-raise": {
+    "view": "front",
+    "base": { "shoulder.abduct": 10, "shoulder.flex": 5, "elbow": 14 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      { "at": 0.4, "pose": { "shoulder.abduct": 88 } },
+      { "at": 0.5, "pose": { "shoulder.abduct": 88 } },
+      { "at": 0.95, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  },
+  "backward-lunge": {
+    "view": "side",
+    "alternate": true,
+    "anchor": "L",
+    "shift": 0.2,
+    "base": { "shoulder.abduct": 9, "shoulder.flex": 3, "elbow": 8 },
+    "keyframes": [
+      { "at": 0, "pose": {} },
+      {
+        "at": 0.07,
+        "pose": { "hip.flex.L": 4, "knee.L": 4, "hip.flex.R": 14, "knee.R": 34 }
+      },
+      {
+        "at": 0.2,
+        "pose": {
+          "hip.flex.L": 28, "knee.L": 30,
+          "hip.flex.R": 2, "knee.R": 62, "ankle.R": 5
+        }
+      },
+      {
+        "at": 0.45,
+        "pose": {
+          "hip.flex.L": 85, "knee.L": 85,
+          "hip.flex.R": -10, "knee.R": 90, "ankle.R": 25
+        }
+      },
+      {
+        "at": 0.55,
+        "pose": {
+          "hip.flex.L": 85, "knee.L": 85,
+          "hip.flex.R": -10, "knee.R": 90, "ankle.R": 25
+        }
+      },
+      {
+        "at": 0.8,
+        "pose": {
+          "hip.flex.L": 28, "knee.L": 30,
+          "hip.flex.R": 2, "knee.R": 62, "ankle.R": 5
+        }
+      },
+      {
+        "at": 0.92,
+        "pose": { "hip.flex.L": 4, "knee.L": 4, "hip.flex.R": 14, "knee.R": 34 }
+      },
+      { "at": 0.99, "pose": {} },
+      { "at": 1, "pose": {} }
+    ]
+  }
+}

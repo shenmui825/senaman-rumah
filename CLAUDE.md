@@ -62,7 +62,13 @@ react-three-fiber, vite-plugin-pwa. Charts are custom SVG. GitHub Actions -> Pag
   count; a session with no finished set is not recorded and does not complete a plan day.
 - Finished workouts go to `src/store/history.ts`; Progress is computed from them.
 - Exercise media is pluggable (`ExerciseMedia.tsx`; `src` is a path under `public/`): `type: "3d" | "image" | "video"`.
-- 3D animation is data-driven by animation key. Without WebGL, show a 2D image.
+- 3D: `src/data/animations.json` holds keyframes per animation key (format and joint names in
+  `src/three/pose.ts`). To animate an exercise, add an entry and set its `animation` key; no
+  code needed. The mannequin is kept on the floor automatically, or by a planted foot with
+  `anchor`. `null` means it stands still. Without WebGL the player shows a 2D figure.
+- One rep of animation lasts `SECONDS_PER_REP`, the same as the rep counter. The 0.5x speed
+  slows the demonstration only, not the count.
+- Three.js is imported only by `Viewer3D.tsx` (lazy) and `src/three/mannequin.ts`.
 - Voice tips use Web Speech (`ms-MY`, else Indonesian, else the browser default) and can be switched off.
 
 ## Commands
