@@ -32,6 +32,11 @@ export function SettingsScreen() {
       <SoundCard />
       <Heading>Data</Heading>
       <DataCard />
+      <p className="mt-6 text-center text-xs text-muted">
+        Versi {__APP_VERSION__}
+        <br />
+        Created by Poji
+      </p>
     </>
   )
 }

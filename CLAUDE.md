@@ -45,6 +45,9 @@ No backend, no login: all user data stays on the device.
 React, Vite, TypeScript (strict), Tailwind v4, react-router (hash routing, so deep links
 work on GitHub Pages), Zustand with `persist` (localStorage), Three.js via
 react-three-fiber, vite-plugin-pwa. Charts are custom SVG. GitHub Actions -> Pages.
+The version (Tetapan footer, "Created by Poji") is the last commit's date and time, set in vite.config.ts, so it changes
+with every push without a manual bump. The service worker waits: UpdateNotice shows "Versi baru tersedia" and reloads
+only when the user taps Kemas kini (never mid-workout by itself).
 
 ## Layout
 

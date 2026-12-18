@@ -3,6 +3,7 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router'
 import { loadVoice } from './lib/recorded'
 import { useSettings } from './store/settings'
 import { TabLayout } from './components/TabLayout'
+import { UpdateNotice } from './components/UpdateNotice'
 import { ExerciseScreen } from './screens/ExerciseScreen'
 import { FocusScreen } from './screens/FocusScreen'
 import { LibraryScreen } from './screens/LibraryScreen'
@@ -21,6 +22,7 @@ export function App() {
 
   return (
     <HashRouter>
+      <UpdateNotice />
       <Routes>
         <Route element={<TabLayout />}>
           <Route path="/latihan" element={<FocusScreen />} />

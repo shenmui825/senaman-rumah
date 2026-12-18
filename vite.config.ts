@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process'
 import { readdirSync } from 'node:fs'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -14,15 +15,34 @@ const focusImages = Object.fromEntries(
     .map((file) => [file.replace(/\..*$/, ''), `img/focus/${file}`]),
 )
 
+/** "2026.12.18-1220": the date and time of the last commit, so every push gets a new number by itself. */
+function appVersion() {
+  if (process.env.APP_VERSION) return process.env.APP_VERSION
+  try {
+    return execSync('git log -1 --format=%cd --date=format:%Y.%m.%d-%H%M', { encoding: 'utf8' }).trim()
+  } catch {
+    return new Date().toISOString().slice(0, 16).replace(/-/g, '.').replace('T', '-').replace(':', '')
+  }
+}
+const version = appVersion()
+
 export default defineConfig({
-  define: { __FOCUS_IMAGES__: JSON.stringify(focusImages) },
+  define: { __FOCUS_IMAGES__: JSON.stringify(focusImages), __APP_VERSION__: JSON.stringify(version) },
   base: repo ? `/${repo}/` : '/',
   build: { chunkSizeWarningLimit: 1000 }, // Three.js, loaded only with the player
   plugins: [
     react(),
+    {
+      // The update notice reads the new version's number from here.
+      name: 'version-file',
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ version }) })
+      },
+    },
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt', // the update notice asks before reloading, so a workout is never cut off
+      injectRegister: false, // UpdateNotice registers it
       includeManifestIcons: false, // globPatterns already covers them
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,jpg,jpeg,webp,woff2,bin,mp3}'],
