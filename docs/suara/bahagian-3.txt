@@ -1,59 +1,27 @@
-Pastikan lutut depan selari dengan jari kaki dan badan tegak.
-
-Turunkan lutut belakang dengan lembut tanpa menghentak lantai.
-
-Tahan sesaat di bahagian paling tinggi.
-
-Agihkan berat pada semua jari kaki.
-
-Rapatkan siku ke rusuk.
-
-Letakkan lutut di lantai jika terlalu sukar.
-
-Buka kaki sedikit supaya lebih stabil.
-
-Elakkan pinggul bergoyang ke kiri dan kanan.
-
-Kekalkan pinggul tinggi sepanjang pergerakan.
-
-Turun perlahan-lahan untuk melindungi kepala.
-
-Pastikan pinggul tidak bergoyang.
-
-Bergerak perlahan, bukan laju.
-
-Pandang ke lantai supaya leher tidak tegang.
-
-Angkat secara sederhana, tidak perlu terlalu tinggi.
-
-Jangan biarkan tangan menyentuh lantai.
-
-Rapatkan tulang belikat.
-
-Luruskan badan dari kepala hingga tumit.
-
-Ketatkan perut supaya pinggang tidak jatuh.
-
-Turun dengan terkawal.
-
-Jangan biarkan pinggul jatuh atau terlalu tinggi.
-
-Teruskan bernafas, jangan tahan nafas.
-
-Jangan tarik leher dengan tangan.
-
-Pusingkan bahu, bukan siku sahaja.
-
-Tolak lantai dengan lengan bawah.
-
-Bengkokkan lutut bawah jika terlalu sukar.
-
-Letakkan berat badan pada tumit.
-
-Ketatkan punggung di bahagian atas.
-
-Jangan melentikkan pinggang.
-
-Luruskan kaki yang tidak melangkah.
-
+Agihkan berat pada semua jari kaki. <break time="1.2s" />
+Rapatkan siku ke rusuk. <break time="1.2s" />
+Letakkan lutut di lantai jika terlalu sukar. <break time="1.2s" />
+Buka kaki sedikit supaya lebih stabil. <break time="1.2s" />
+Elakkan pinggul bergoyang ke kiri dan kanan. <break time="1.2s" />
+Kekalkan pinggul tinggi sepanjang pergerakan. <break time="1.2s" />
+Turun perlahan-lahan untuk melindungi kepala. <break time="1.2s" />
+Pastikan pinggul tidak bergoyang. <break time="1.2s" />
+Bergerak perlahan, bukan laju. <break time="1.2s" />
+Pandang ke lantai supaya leher tidak tegang. <break time="1.2s" />
+Angkat secara sederhana, tidak perlu terlalu tinggi. <break time="1.2s" />
+Jangan biarkan tangan menyentuh lantai. <break time="1.2s" />
+Rapatkan tulang belikat. <break time="1.2s" />
+Luruskan badan dari kepala hingga tumit. <break time="1.2s" />
+Ketatkan perut supaya pinggang tidak jatuh. <break time="1.2s" />
+Turun dengan terkawal. <break time="1.2s" />
+Jangan biarkan pinggul jatuh atau terlalu tinggi. <break time="1.2s" />
+Teruskan bernafas, jangan tahan nafas. <break time="1.2s" />
+Jangan tarik leher dengan tangan. <break time="1.2s" />
+Pusingkan bahu, bukan siku sahaja. <break time="1.2s" />
+Tolak lantai dengan lengan bawah. <break time="1.2s" />
+Bengkokkan lutut bawah jika terlalu sukar. <break time="1.2s" />
+Letakkan berat badan pada tumit. <break time="1.2s" />
+Ketatkan punggung di bahagian atas. <break time="1.2s" />
+Jangan melentikkan pinggang. <break time="1.2s" />
+Luruskan kaki yang tidak melangkah. <break time="1.2s" />
 Kekalkan kedua-dua tapak kaki rata di lantai.

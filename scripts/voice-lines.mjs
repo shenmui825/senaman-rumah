@@ -1,12 +1,14 @@
-// Writes every line the coach can say to docs/suara/, for recording: text files to read out or paste
-// into a text-to-speech site, and lines.json, which says which clip is which, in the same order.
+// Writes every line the coach can say to docs/suara/, the way the treadmill app's voice was made: text to
+// paste into the ElevenLabs website (model Eleven Multilingual v2), a pause tag between lines, one MP3 per
+// part. lines.json says which clip is which, in the same order; the app cuts clips out at the pauses.
 // Run: node scripts/voice-lines.mjs
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { createServer } from 'vite'
 
 const OUT = 'docs/suara'
-/** Text-to-speech sites limit one go to about 2,500 characters. */
-const MAX_CHARS = 2000
+/** The website limits one go to 2,500 characters on the free plan, pause tags included. */
+const MAX_CHARS = 2400
+const PAUSE = ' <break time="1.2s" />\n'
 
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
 const { EXERCISES } = await vite.ssrLoadModule('/src/data/exercises.ts')
@@ -43,20 +45,21 @@ const short = [
 ]
 const tips = [...new Set(EXERCISES.flatMap((e) => e.tips))].map((key) => ({ key, say: spell(key) }))
 
-const parts = [short, []]
+const parts = [[]]
 let size = 0
-for (const tip of tips) {
-  if (size + tip.say.length + 3 > MAX_CHARS * 0.75) {
+for (const line of [...short, ...tips]) {
+  const length = line.say.length + 1 + PAUSE.length
+  if (size + length > MAX_CHARS) {
     parts.push([])
     size = 0
   }
-  parts.at(-1).push(tip)
-  size += tip.say.length + 3
+  parts.at(-1).push(line)
+  size += length
 }
 
 mkdirSync(OUT, { recursive: true })
 parts.forEach((lines, i) => {
-  const text = lines.map(({ say }) => `${say}.`).join('\n\n')
+  const text = lines.map(({ say }) => `${say}.`).join(PAUSE)
   if (text.length > MAX_CHARS) throw new Error(`Part ${i + 1} is too long: ${text.length}`)
   writeFileSync(`${OUT}/bahagian-${i + 1}.txt`, text + '\n')
   console.log(`bahagian-${i + 1}.txt: ${lines.length} lines, ${text.length} characters`)

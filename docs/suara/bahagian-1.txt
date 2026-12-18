@@ -1,117 +1,59 @@
-Bersedia.
-
-Mula.
-
-Rehat, seterusnya.
-
-Tukar sisi.
-
-Lima ulangan setiap sisi.
-
-Enam ulangan setiap sisi.
-
-Tujuh ulangan setiap sisi.
-
-Lapan ulangan setiap sisi.
-
-Sepuluh ulangan.
-
-Sepuluh ulangan setiap sisi.
-
-Sebelas ulangan setiap sisi.
-
-Dua belas ulangan.
-
-Dua belas ulangan setiap sisi.
-
-Empat belas ulangan.
-
-Empat belas ulangan setiap sisi.
-
-Enam belas ulangan.
-
-Tujuh belas ulangan.
-
-Sembilan belas ulangan.
-
-Dua puluh ulangan.
-
-Dua puluh saat setiap sisi.
-
-Dua puluh dua ulangan.
-
-Dua puluh lima saat setiap sisi.
-
-Tiga puluh saat.
-
-Tiga puluh saat setiap sisi.
-
-Tiga puluh lima saat.
-
-Empat puluh saat.
-
-Bicep Curl.
-
-Hammer Curl.
-
-Overhead Tricep Extension.
-
-Tricep Kickback.
-
-Shoulder Press.
-
-Lateral Raise.
-
-Front Raise.
-
-Reverse Fly.
-
-Bent-over Row.
-
-Single-arm Row.
-
-Romanian Deadlift.
-
-Floor Press.
-
-Floor Fly.
-
-Squeeze Press.
-
-Weighted Crunch.
-
-Russian Twist.
-
-Goblet Squat.
-
-Backward Lunge.
-
-Calf Raise.
-
-Close-grip Push-up.
-
-Plank Up-down.
-
-Pike Push-up.
-
-Shoulder Tap.
-
-Superman.
-
-Reverse Snow Angel.
-
-Push-up.
-
-Wide Push-up.
-
-Plank.
-
-Bicycle Crunch.
-
-Side Plank.
-
-Squat.
-
-Glute Bridge.
-
+Bersedia. <break time="1.2s" />
+Mula. <break time="1.2s" />
+Rehat, seterusnya. <break time="1.2s" />
+Tukar sisi. <break time="1.2s" />
+Lima ulangan setiap sisi. <break time="1.2s" />
+Enam ulangan setiap sisi. <break time="1.2s" />
+Tujuh ulangan setiap sisi. <break time="1.2s" />
+Lapan ulangan setiap sisi. <break time="1.2s" />
+Sepuluh ulangan. <break time="1.2s" />
+Sepuluh ulangan setiap sisi. <break time="1.2s" />
+Sebelas ulangan setiap sisi. <break time="1.2s" />
+Dua belas ulangan. <break time="1.2s" />
+Dua belas ulangan setiap sisi. <break time="1.2s" />
+Empat belas ulangan. <break time="1.2s" />
+Empat belas ulangan setiap sisi. <break time="1.2s" />
+Enam belas ulangan. <break time="1.2s" />
+Tujuh belas ulangan. <break time="1.2s" />
+Sembilan belas ulangan. <break time="1.2s" />
+Dua puluh ulangan. <break time="1.2s" />
+Dua puluh saat setiap sisi. <break time="1.2s" />
+Dua puluh dua ulangan. <break time="1.2s" />
+Dua puluh lima saat setiap sisi. <break time="1.2s" />
+Tiga puluh saat. <break time="1.2s" />
+Tiga puluh saat setiap sisi. <break time="1.2s" />
+Tiga puluh lima saat. <break time="1.2s" />
+Empat puluh saat. <break time="1.2s" />
+Bicep Curl. <break time="1.2s" />
+Hammer Curl. <break time="1.2s" />
+Overhead Tricep Extension. <break time="1.2s" />
+Tricep Kickback. <break time="1.2s" />
+Shoulder Press. <break time="1.2s" />
+Lateral Raise. <break time="1.2s" />
+Front Raise. <break time="1.2s" />
+Reverse Fly. <break time="1.2s" />
+Bent-over Row. <break time="1.2s" />
+Single-arm Row. <break time="1.2s" />
+Romanian Deadlift. <break time="1.2s" />
+Floor Press. <break time="1.2s" />
+Floor Fly. <break time="1.2s" />
+Squeeze Press. <break time="1.2s" />
+Weighted Crunch. <break time="1.2s" />
+Russian Twist. <break time="1.2s" />
+Goblet Squat. <break time="1.2s" />
+Backward Lunge. <break time="1.2s" />
+Calf Raise. <break time="1.2s" />
+Close-grip Push-up. <break time="1.2s" />
+Plank Up-down. <break time="1.2s" />
+Pike Push-up. <break time="1.2s" />
+Shoulder Tap. <break time="1.2s" />
+Superman. <break time="1.2s" />
+Reverse Snow Angel. <break time="1.2s" />
+Push-up. <break time="1.2s" />
+Wide Push-up. <break time="1.2s" />
+Plank. <break time="1.2s" />
+Bicycle Crunch. <break time="1.2s" />
+Side Plank. <break time="1.2s" />
+Squat. <break time="1.2s" />
+Glute Bridge. <break time="1.2s" />
 Side Lunge.

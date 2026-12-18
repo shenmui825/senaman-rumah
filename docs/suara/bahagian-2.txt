@@ -1,67 +1,37 @@
-Kekalkan siku rapat di sisi badan.
-
-Jangan hayun badan untuk mengangkat dumbbell.
-
-Kekalkan pergelangan tangan lurus.
-
-Turunkan lebih perlahan daripada semasa mengangkat.
-
-Halakan siku ke depan, jangan biarkan terbuka luas.
-
-Ketatkan perut supaya pinggang tidak melentik.
-
-Hanya lengan bawah yang bergerak.
-
-Pandang ke lantai supaya leher kekal lurus.
-
-Ketatkan perut dan jangan melentikkan pinggang.
-
-Hembus nafas semasa menolak ke atas.
-
-Jangan angkat lebih tinggi daripada bahu.
-
-Jauhkan bahu daripada telinga.
-
-Gunakan pergerakan perlahan tanpa menghayun.
-
-Kekalkan siku bengkok sedikit.
-
-Rapatkan tulang belikat di bahagian atas.
-
-Pilih berat ringan supaya pergerakan terkawal.
-
-Tarik dengan siku, bukan dengan tangan.
-
-Kekalkan belakang lurus sepanjang masa.
-
-Pastikan pinggul tidak berpusing.
-
-Kekalkan leher selari dengan tulang belakang.
-
-Tolak pinggul ke belakang, jangan bongkokkan badan.
-
-Berhenti apabila terasa regangan di belakang paha.
-
-Condongkan siku kira-kira empat puluh lima darjah daripada badan.
-
-Sentuh lantai dengan lembut, jangan hentak siku.
-
-Bayangkan anda sedang memeluk pokok besar.
-
-Kekalkan sudut siku yang sama.
-
-Teruskan menekan dumbbell bersama-sama.
-
-Bergerak perlahan untuk rasa otot dada bekerja.
-
-Angkat dengan otot perut, bukan leher.
-
-Hembus nafas semasa naik.
-
-Pusing dari pinggang, bukan sekadar menggerakkan tangan.
-
-Kekalkan dada terbuka.
-
-Pastikan lutut sehala dengan jari kaki.
-
-Kekalkan dada tegak.
+Kekalkan siku rapat di sisi badan. <break time="1.2s" />
+Jangan hayun badan untuk mengangkat dumbbell. <break time="1.2s" />
+Kekalkan pergelangan tangan lurus. <break time="1.2s" />
+Turunkan lebih perlahan daripada semasa mengangkat. <break time="1.2s" />
+Halakan siku ke depan, jangan biarkan terbuka luas. <break time="1.2s" />
+Ketatkan perut supaya pinggang tidak melentik. <break time="1.2s" />
+Hanya lengan bawah yang bergerak. <break time="1.2s" />
+Pandang ke lantai supaya leher kekal lurus. <break time="1.2s" />
+Ketatkan perut dan jangan melentikkan pinggang. <break time="1.2s" />
+Hembus nafas semasa menolak ke atas. <break time="1.2s" />
+Jangan angkat lebih tinggi daripada bahu. <break time="1.2s" />
+Jauhkan bahu daripada telinga. <break time="1.2s" />
+Gunakan pergerakan perlahan tanpa menghayun. <break time="1.2s" />
+Kekalkan siku bengkok sedikit. <break time="1.2s" />
+Rapatkan tulang belikat di bahagian atas. <break time="1.2s" />
+Pilih berat ringan supaya pergerakan terkawal. <break time="1.2s" />
+Tarik dengan siku, bukan dengan tangan. <break time="1.2s" />
+Kekalkan belakang lurus sepanjang masa. <break time="1.2s" />
+Pastikan pinggul tidak berpusing. <break time="1.2s" />
+Kekalkan leher selari dengan tulang belakang. <break time="1.2s" />
+Tolak pinggul ke belakang, jangan bongkokkan badan. <break time="1.2s" />
+Berhenti apabila terasa regangan di belakang paha. <break time="1.2s" />
+Condongkan siku kira-kira empat puluh lima darjah daripada badan. <break time="1.2s" />
+Sentuh lantai dengan lembut, jangan hentak siku. <break time="1.2s" />
+Bayangkan anda sedang memeluk pokok besar. <break time="1.2s" />
+Kekalkan sudut siku yang sama. <break time="1.2s" />
+Teruskan menekan dumbbell bersama-sama. <break time="1.2s" />
+Bergerak perlahan untuk rasa otot dada bekerja. <break time="1.2s" />
+Angkat dengan otot perut, bukan leher. <break time="1.2s" />
+Hembus nafas semasa naik. <break time="1.2s" />
+Pusing dari pinggang, bukan sekadar menggerakkan tangan. <break time="1.2s" />
+Kekalkan dada terbuka. <break time="1.2s" />
+Pastikan lutut sehala dengan jari kaki. <break time="1.2s" />
+Kekalkan dada tegak. <break time="1.2s" />
+Pastikan lutut depan selari dengan jari kaki dan badan tegak. <break time="1.2s" />
+Turunkan lutut belakang dengan lembut tanpa menghentak lantai. <break time="1.2s" />
+Tahan sesaat di bahagian paling tinggi.
