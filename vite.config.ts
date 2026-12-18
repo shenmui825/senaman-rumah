@@ -25,7 +25,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeManifestIcons: false, // globPatterns already covers them
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,jpg,jpeg,webp,woff2,bin}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,jpeg,webp,woff2,bin,mp3}'],
+        // The coach's recorded voice is a few MP3s of under 2 MB each.
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         // Malay only needs the basic Latin subset.
         globIgnores: ['**/*-{cyrillic,greek,vietnamese,latin-ext,cyrillic-ext,greek-ext}-*'],
       },

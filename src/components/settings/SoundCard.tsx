@@ -1,12 +1,19 @@
 import { Volume2 } from 'lucide-react'
 import { useSyncExternalStore } from 'react'
+import { announce, leadIn, stopCoach, type VoiceSource } from '../../lib/coach'
+import { VOICE_CREDIT, VOICE_NAME } from '../../lib/recorded'
 import { playCue } from '../../lib/sound'
-import { currentVoice, isMale, onVoicesChange, speak, stopSpeaking, type Tone } from '../../lib/speech'
+import { currentVoice, isMale, onVoicesChange, type Tone } from '../../lib/speech'
 import { useSettings } from '../../store/settings'
 import { Button } from '../Button'
 import { Card } from '../Card'
 import { SegmentedControl } from '../SegmentedControl'
 import { Switch } from './Switch'
+
+const SOURCES: { value: VoiceSource; label: string }[] = [
+  { value: 'recorded', label: VOICE_NAME },
+  { value: 'device', label: 'Suara peranti' },
+]
 
 /** "Osman (Melayu)" for "Microsoft Osman Online (Natural) - Malay (Malaysia)". */
 function voiceLabel() {
@@ -30,15 +37,18 @@ const TONES: { value: Tone; label: string }[] = [
 ]
 
 export function SoundCard() {
-  const { beeps, voice, muted, tone, setSound, setTone } = useSettings()
+  const { beeps, voice, muted, tone, voiceSource, setSound, setTone, setVoiceSource } = useSettings()
   const label = useSyncExternalStore(onVoicesChange, voiceLabel)
-  const showTone = useSyncExternalStore(onVoicesChange, canDeepen)
+  const deepens = useSyncExternalStore(onVoicesChange, canDeepen)
+  const recorded = voiceSource === 'recorded'
+  const showTone = !recorded && deepens
   const beepsOn = beeps && !muted
   const voiceOn = voice && !muted
 
   const tryIt = () => {
     if (beepsOn) void playCue('set')
-    if (voiceOn) setTimeout(() => speak('Bersedia. Bicep Curl, 12 ulangan.', tone), beepsOn ? 600 : 0)
+    const line = leadIn('Bersedia', 'Bicep Curl', '12 ulangan')
+    if (voiceOn) setTimeout(() => void announce(line, voiceSource, tone), beepsOn ? 600 : 0)
   }
 
   return (
@@ -52,13 +62,29 @@ export function SoundCard() {
       <div className="border-t border-line" />
       <Switch
         label="Suara jurulatih"
-        hint={label}
+        hint={recorded ? `Suara: ${VOICE_NAME}` : label}
         on={voiceOn}
         onChange={(on) => {
-          if (!on) stopSpeaking()
+          if (!on) stopCoach()
           setSound('voice', on)
         }}
       />
+      {voiceOn && (
+        <div className="mt-1 mb-3 text-sm">
+          <p className="mb-1.5 text-[13px] text-muted" aria-hidden>
+            Jenis suara
+          </p>
+          <SegmentedControl
+            legend="Jenis suara"
+            value={voiceSource}
+            onChange={(source) => {
+              stopCoach()
+              setVoiceSource(source)
+            }}
+            options={SOURCES}
+          />
+        </div>
+      )}
       {voiceOn && showTone && (
         <div className="mt-1 mb-3 text-sm">
           <p className="mb-1.5 text-[13px] text-muted" aria-hidden>
@@ -76,6 +102,14 @@ export function SoundCard() {
         <Volume2 size={18} className="text-accent" aria-hidden />
         Cuba bunyi
       </Button>
+      {voiceOn && recorded && (
+        <p className="mb-2 text-xs text-muted">
+          Suara {VOICE_NAME} oleh{' '}
+          <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer" className="text-accent underline">
+            {VOICE_CREDIT}
+          </a>
+        </p>
+      )}
     </Card>
   )
 }

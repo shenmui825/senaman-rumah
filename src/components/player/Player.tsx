@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Info, Pause, Play, Plus, Volume2, VolumeOff, X }
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { EQUIPMENT } from '../../data/catalog'
+import { leadIn, says } from '../../lib/coach'
 import { useCoachVoice } from '../../hooks/useCoachVoice'
 import { usePlayer } from '../../hooks/usePlayer'
 import { useWakeLock } from '../../hooks/useWakeLock'
@@ -75,12 +76,12 @@ export function Player({ session, onMove, onClose }: Props) {
   const remaining = Math.ceil(phaseLength(state, context) - state.t)
 
   const announcement = secondSide
-    ? 'Tukar sisi'
+    ? says('Tukar sisi')
     : phase === 'work'
-      ? `Mula. ${tip}.`
+      ? says('Mula', tip)
       : phase === 'done'
-        ? ''
-        : `${resting ? 'Rehat. Seterusnya' : 'Bersedia'}. ${exercise.name}, ${speakAmount(item)}.`
+        ? undefined
+        : leadIn(resting ? 'Rehat. Seterusnya' : 'Bersedia', exercise.name, speakAmount(item))
   useCoachVoice(`${index}-${phase}-${secondSide}`, announcement, voice && !muted && running)
 
   const total = item.reps ?? item.seconds!

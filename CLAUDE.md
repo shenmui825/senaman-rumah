@@ -97,6 +97,13 @@ react-three-fiber, vite-plugin-pwa. Charts are custom SVG. GitHub Actions -> Pag
   Osman (Edge, needs internet) or Rizwan (Windows), else any Malay voice, else Indonesian, else the browser default.
   The user uses Chrome and wants a real man's voice, not a lowered one; lowering (`tone` in settings) is optional and off.
   Mesolitica's Malay voice models state no licence, so they cannot be used for bundled recordings.
+- The coach's main voice is Shahrul, recorded on the ElevenLabs website (free plan: credit ElevenLabs in Tetapan,
+  non-commercial), made the same way as the user's treadmill app. `node scripts/voice-lines.mjs` writes
+  docs/suara/bahagian-N.txt (lines with pause tags) and lines.json; each part is generated as one MP3 into
+  public/suara/shahrul-N.mp3; `scripts/voice/align.py` (needs numpy and the decoded audio) finds each line's time;
+  the result is src/data/voice-shahrul.json. `src/lib/recorded.ts` joins clips and `src/lib/coach.ts` falls back to
+  Web Speech for anything without a clip. A new exercise, tip or amount needs new recordings: recorded.test.ts fails
+  until every line has a clip. Never put an ElevenLabs API key in the repo or app.
 
 ## Commands
 

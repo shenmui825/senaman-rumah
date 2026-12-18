@@ -19,6 +19,9 @@ const LATE_MS = 300
 
 let context: AudioContext | undefined
 
+/** The shared audio context, once it exists (it is made on the first tap). */
+export const audioContext = () => context
+
 /** Browsers keep sound off until a tap, so this runs on every tap. */
 async function unlock() {
   if (typeof AudioContext === 'undefined') return undefined

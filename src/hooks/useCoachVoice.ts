@@ -1,22 +1,29 @@
 import { useEffect, useRef } from 'react'
-import { speak, stopSpeaking } from '../lib/speech'
+import { announce, stopCoach, type Announcement } from '../lib/coach'
+import { loadVoice } from '../lib/recorded'
 import { useSettings } from '../store/settings'
 
-/** Reads `text` once each time `cue` changes, while enabled. */
-export function useCoachVoice(cue: string, text: string, enabled: boolean) {
+/** Says `announcement` once each time `cue` changes, while enabled. */
+export function useCoachVoice(cue: string, announcement: Announcement | undefined, enabled: boolean) {
   const spoken = useRef('')
 
   useEffect(() => {
-    if (!enabled) return stopSpeaking()
+    void loadVoice()
+  }, [])
+
+  useEffect(() => {
+    if (!enabled) return stopCoach()
     if (spoken.current === cue) return
     spoken.current = cue
-    if (text) speak(text, useSettings.getState().tone)
-  }, [cue, text, enabled])
+    if (!announcement) return
+    const { voiceSource, tone } = useSettings.getState()
+    void announce(announcement, voiceSource, tone)
+  }, [cue, announcement, enabled])
 
   useEffect(
     () => () => {
       spoken.current = ''
-      stopSpeaking()
+      stopCoach()
     },
     [],
   )
