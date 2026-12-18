@@ -1,4 +1,7 @@
+import { useEffect } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router'
+import { loadVoice } from './lib/recorded'
+import { useSettings } from './store/settings'
 import { TabLayout } from './components/TabLayout'
 import { ExerciseScreen } from './screens/ExerciseScreen'
 import { FocusScreen } from './screens/FocusScreen'
@@ -9,6 +12,13 @@ import { SessionScreen } from './screens/SessionScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
 
 export function App() {
+  const wantsRecording = useSettings((s) => s.voice && !s.muted && s.voiceSource === 'recorded')
+
+  // The recordings take a while to download the first time, so start as the app opens, not at the first line.
+  useEffect(() => {
+    if (wantsRecording) void loadVoice()
+  }, [wantsRecording])
+
   return (
     <HashRouter>
       <Routes>
