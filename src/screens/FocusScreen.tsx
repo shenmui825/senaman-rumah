@@ -6,7 +6,7 @@ import { FocusCard } from '../components/FocusCard'
 import { DumbbellIcon } from '../components/icons'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { SegmentedControl } from '../components/SegmentedControl'
-import { EQUIPMENT, FOCUS, FOCUS_IDS } from '../data/catalog'
+import { EQUIPMENT, FOCUS, FOCUS_IDS, knownFocus } from '../data/catalog'
 import { focusLabel } from '../lib/plan'
 import { buildSession } from '../lib/session'
 import { usePlan } from '../store/plan'
@@ -87,7 +87,7 @@ export function FocusScreen() {
               {focus.length ? `${focus.length} fokus dipilih` : 'Pilih sekurang-kurangnya satu fokus'}
             </span>
             <span className="truncate text-xs text-muted">
-              {focus.map((f) => FOCUS[f].label).join(', ')}
+              {knownFocus(focus).map((f) => FOCUS[f].label).join(', ')}
             </span>
           </p>
           <Button disabled={!focus.length} onClick={start} className="mt-2.5 h-12 w-full">

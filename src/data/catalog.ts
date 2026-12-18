@@ -37,3 +37,7 @@ export type Focus = keyof typeof FOCUS
 export type Muscle = keyof typeof MUSCLES
 
 export const FOCUS_IDS = Object.keys(FOCUS) as Focus[]
+
+/** Drops ids this version does not know, e.g. from an edited backup file. */
+export const knownFocus = (focus: readonly string[]) =>
+  FOCUS_IDS.filter((id) => focus.includes(id))

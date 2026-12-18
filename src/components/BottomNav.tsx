@@ -21,7 +21,7 @@ export function BottomNav() {
             <NavLink
               to={to}
               className={({ isActive }) =>
-                `flex h-full flex-col items-center justify-center gap-1 text-xs transition-colors focus-visible:-outline-offset-2 ${
+                `flex h-full flex-col items-center justify-center gap-1 text-xs transition-colors active:bg-track/60 focus-visible:-outline-offset-2 ${
                   isActive ? 'font-medium text-accent' : 'text-muted'
                 }`
               }

@@ -48,7 +48,7 @@ export function WeekBars(props: Props) {
           />
         )}
       </div>
-      <div className="mt-1.5 flex text-[11px]" aria-hidden>
+      <div className="mt-1.5 flex text-xs" aria-hidden>
         {DAY_NAMES.map((name, day) => (
           <span
             key={name}

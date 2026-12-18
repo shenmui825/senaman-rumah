@@ -13,7 +13,7 @@ export function Switch({ label, hint, on, onChange }: Props) {
       aria-labelledby={id}
       aria-describedby={hint && `${id}-hint`}
       onClick={() => onChange(!on)}
-      className="flex min-h-touch w-full cursor-pointer items-center gap-3 py-2 text-left"
+      className="-mx-2 flex min-h-touch w-[calc(100%+16px)] cursor-pointer items-center gap-3 rounded-control px-2 py-2 text-left active:bg-track"
     >
       <span className="flex-1">
         <span id={id} className="block text-sm font-medium">

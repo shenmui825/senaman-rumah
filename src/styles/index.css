@@ -47,6 +47,12 @@
     color: var(--color-ink);
     color-scheme: dark;
     -webkit-tap-highlight-color: transparent;
+    /* No double-tap zoom delay; pinch zoom still works. */
+    touch-action: manipulation;
+    /* Keeps a focused control clear of the tab bar and the action bar above it. */
+    scroll-padding-bottom: calc(
+      var(--spacing-nav) + var(--spacing-action-bar) + env(safe-area-inset-bottom) + 16px
+    );
   }
 
   body {

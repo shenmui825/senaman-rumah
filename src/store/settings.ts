@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { FOCUS_IDS, type Equipment, type Focus } from '../data/catalog'
+import { FOCUS_IDS, knownFocus, type Equipment, type Focus } from '../data/catalog'
 import { READY_SECONDS } from '../lib/player'
 import type { Tone } from '../lib/speech'
 
@@ -35,6 +35,12 @@ type Settings = {
 export function migrateSettings(saved: unknown) {
   const old = saved as Settings
   return { ...old, beeps: true, voice: true, muted: old.voice === false }
+}
+
+/** What is stored over the defaults, keeping only focus ids that exist. */
+export function mergeSettings<T extends { focus: Focus[] }>(saved: unknown, current: T): T {
+  const state = { ...current, ...(saved as Partial<T>) }
+  return { ...state, focus: knownFocus(Array.isArray(state.focus) ? state.focus : []) }
 }
 
 export const useSettings = create<Settings>()(
@@ -76,6 +82,8 @@ export const useSettings = create<Settings>()(
       name: 'senaman-rumah:settings',
       version: 2,
       migrate: migrateSettings,
+      // Whatever is stored, the chosen focus is only ever ids that exist.
+      merge: mergeSettings,
     },
   ),
 )

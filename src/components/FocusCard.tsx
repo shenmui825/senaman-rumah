@@ -11,7 +11,7 @@ export function FocusCard({ focus, selected, onToggle }: Props) {
       type="button"
       aria-pressed={selected}
       onClick={onToggle}
-      className={`cursor-pointer rounded-card bg-card p-3 text-left ring-inset transition-shadow ${
+      className={`cursor-pointer rounded-card bg-card p-3 text-left ring-inset transition-[box-shadow,scale] active:scale-[0.98] ${
         selected ? 'ring-2 ring-accent' : 'ring-1 ring-line'
       }`}
     >

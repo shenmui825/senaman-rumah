@@ -1,4 +1,4 @@
-import { FOCUS, FOCUS_IDS, type Equipment, type Focus } from '../data/catalog'
+import { FOCUS, knownFocus, FOCUS_IDS, type Equipment, type Focus } from '../data/catalog'
 import { buildSession, type Level, type SessionSpec } from './session'
 
 export const PLAN_DAYS = 30
@@ -64,6 +64,6 @@ export function planSession({ level, equipment }: PlanConfig, day: number, focus
 }
 
 export const focusLabel = (focus: Focus[]) => {
-  const labels = focus.map((f) => FOCUS[f].label)
+  const labels = knownFocus(focus).map((f) => FOCUS[f].label)
   return labels.length > 2 ? labels.join(', ') : labels.join(' & ')
 }

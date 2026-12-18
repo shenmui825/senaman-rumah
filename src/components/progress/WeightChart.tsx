@@ -106,13 +106,13 @@ export function WeightChart({ points, start }: { points: WeightEntry[]; start: s
             <span className="font-medium text-ink">{current.kg.toFixed(1)} kg</span>
           </span>
         </div>
-        <div className="mt-1.5 flex justify-between text-[11px] text-muted" aria-hidden>
+        <div className="mt-1.5 flex justify-between text-xs text-muted" aria-hidden>
           {[0, 14, WEIGHT_DAYS - 1].map((day) => (
             <span key={day}>{shortDate(addDays(start, day))}</span>
           ))}
         </div>
       </div>
-      <div className="relative h-32 w-5 text-[11px] text-muted" aria-hidden>
+      <div className="relative h-32 w-5 text-xs text-muted" aria-hidden>
         {GRID.map((f) => (
           <span
             key={f}

@@ -53,7 +53,7 @@ function IconBox({ active, children }: { active?: boolean; children: ReactNode }
 }
 
 const RestBadge = () => (
-  <span className="rounded-md bg-warn px-2 py-1 text-[11px] font-semibold text-accent-ink uppercase">
+  <span className="rounded-md bg-warn px-2 py-1 text-xs font-semibold text-accent-ink uppercase">
     Rehat
   </span>
 )
@@ -71,7 +71,7 @@ export function CompletedDayCard({ day, result }: { day: PlanDay; result: Comple
       }
       lines={day.rest ? [REST_TEXT] : [focusLabel(result.focus), summary(result)]}
       status={
-        <span className="flex flex-col items-center gap-0.5 text-[10px] text-accent uppercase">
+        <span className="flex flex-col items-center gap-0.5 text-xs text-accent uppercase">
           <BadgeCheck size={22} className="fill-accent stroke-accent-ink" aria-hidden />
           Selesai
         </span>
@@ -127,7 +127,7 @@ export function CurrentDayCard({ day, estimate, equipment, progress, onAction }:
           <h3 className="font-display text-lg leading-tight font-semibold uppercase">
             Hari {day.day}
           </h3>
-          <span className="rounded bg-track px-1.5 py-0.5 text-[11px] font-medium">Hari ini</span>
+          <span className="rounded bg-track px-1.5 py-0.5 text-xs font-medium">Hari ini</span>
           {day.rest && <RestBadge />}
         </div>
         <p className="mt-1 text-sm">{day.rest ? REST_TEXT : focusLabel(day.focus)}</p>
@@ -139,7 +139,7 @@ export function CurrentDayCard({ day, estimate, equipment, progress, onAction }:
         {started && (
           <div className="mt-2 flex items-center gap-2">
             <ProgressBar value={progress} label={`Progres Hari ${day.day}`} className="w-20" />
-            <span className="text-[11px] text-muted">Progres: {Math.round(progress * 100)}%</span>
+            <span className="text-xs text-muted">Progres: {Math.round(progress * 100)}%</span>
           </div>
         )}
       </div>

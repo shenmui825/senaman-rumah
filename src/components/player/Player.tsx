@@ -194,7 +194,7 @@ export function Player({ session, onMove, onClose }: Props) {
         </button>
         <div>
           <p className="text-sm leading-snug">{tip}</p>
-          <p className="mt-0.5 text-[11px] font-semibold text-warn uppercase">Tip jurulatih</p>
+          <p className="mt-0.5 text-xs font-semibold text-warn uppercase">Tip jurulatih</p>
         </div>
       </section>
 

@@ -60,7 +60,7 @@ function ProfileCard() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex w-full cursor-pointer items-center gap-3.5 text-left"
+        className="-m-2 flex w-[calc(100%+16px)] cursor-pointer items-center gap-3.5 rounded-control p-2 text-left active:bg-track"
       >
         <span
           aria-hidden
@@ -136,7 +136,7 @@ function Row({ label, value, onClick }: { label: string; value: string; onClick:
     <button
       type="button"
       onClick={onClick}
-      className="flex min-h-12 w-full cursor-pointer items-center gap-2 text-left text-sm"
+      className="-mx-2 flex min-h-12 w-[calc(100%+16px)] cursor-pointer items-center gap-2 rounded-control px-2 text-left text-sm active:bg-track"
     >
       <span className="flex-1 font-medium">{label}</span>
       <span className="text-muted">{value}</span>
